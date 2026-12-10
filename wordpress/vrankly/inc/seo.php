@@ -63,6 +63,24 @@ function vrankly_clean_text( $text, $length = 160 ) {
 }
 
 /**
+ * First real paragraph of rendered HTML (skips short labels like eyebrows and pills).
+ *
+ * @param string $html Rendered HTML.
+ * @return string Plain text, or the whole text if no paragraph qualifies.
+ */
+function vrankly_first_paragraph( $html ) {
+	if ( preg_match_all( '#<p\b[^>]*>(.*?)</p>#is', (string) $html, $m ) ) {
+		foreach ( $m[1] as $p ) {
+			$text = vrankly_clean_text( $p, 1000 );
+			if ( mb_strlen( $text ) >= 60 && false === stripos( $text, 'To fill in' ) ) {
+				return $text;
+			}
+		}
+	}
+	return (string) $html;
+}
+
+/**
  * Meta description for the current request.
  *
  * @return string
@@ -79,7 +97,7 @@ function vrankly_meta_description() {
 			if ( has_excerpt( $post ) ) {
 				$desc = $post->post_excerpt;
 			} else {
-				$desc = do_blocks( $post->post_content );
+				$desc = vrankly_first_paragraph( do_blocks( $post->post_content ) );
 			}
 		}
 	} elseif ( is_category() || is_tag() || is_tax() ) {
@@ -163,6 +181,10 @@ function vrankly_output_meta() {
 		array( 'name', 'twitter:description', $desc ),
 		array( 'name', 'twitter:image', $image['url'] ),
 	);
+
+	if ( is_front_page() && ! is_singular() ) {
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( home_url( '/' ) ) );
+	}
 
 	foreach ( $tags as $tag ) {
 		printf( '<meta %s="%s" content="%s">' . "\n", esc_attr( $tag[0] ), esc_attr( $tag[1] ), esc_attr( $tag[2] ) );

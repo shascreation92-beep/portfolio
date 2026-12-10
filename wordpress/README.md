@@ -39,6 +39,35 @@ Anything in a striped, dashed box marked **To fill in** is a slot for real data 
 
 Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `contact@vrankly.com`.
 
+## SEO, AEO and GEO
+
+**Built into the theme**
+
+- One `h1` per page with headings in order (h1 → h2 → h3), on every template and page pattern.
+- Meta description, Open Graph and Twitter Card tags, plus a canonical link on the home page. These switch off on their own when Yoast, Rank Math, SEOPress, All in One SEO or The SEO Framework is active, so nothing is duplicated.
+- Pages have an **Excerpt** field. Whatever you write there becomes that page's meta description.
+- JSON-LD `Organization` (name, email, founder, services offered, logo from your Site Icon) and `WebSite` schema. These also switch off when an SEO plugin is active.
+- `FAQPage` schema built from the FAQ blocks that are actually on the page, so it always matches what visitors see.
+- An answer-first "What is Vrankly?" FAQ: a plain, quotable sentence that AI answer engines can lift.
+- `/llms.txt`: a plain-text summary of the agency, its services and your pages for AI tools. It updates itself when you add pages or posts.
+- No reviews, ratings or `aggregateRating` anywhere in the schema.
+- Speed: no theme JavaScript, self-hosted and preloaded fonts (about 90 KB), and one small stylesheet.
+- Every image has alt text, and decorative icons are hidden from screen readers.
+- WordPress core provides the sitemap at `/wp-sitemap.xml` (or your SEO plugin's sitemap once one is installed).
+
+**What you still need to do**
+
+1. Install **Rank Math** (free) or Yoast. Rank Math's free plan covers more schema types. Set titles and descriptions, and connect Search Console.
+2. Upload a **Site Icon** (Appearance → Editor → Styles, or Settings → General). It becomes the favicon and the logo in the schema.
+3. Write an excerpt for each page.
+4. Add your real profiles (LinkedIn, Google Business Profile) as `sameAs`, either in your SEO plugin or with the `vrankly_schema_organization` filter.
+5. Publish real case studies and blog posts. A theme makes a site easy to read for search engines; content and earned links are what make it rank.
+
+**Honest limits**
+
+- Since August 2023, Google only shows FAQ rich results for well-known government and health sites. The FAQ schema still helps search engines and AI tools read the page, but it won't add a dropdown in Google results.
+- `llms.txt` is a proposed standard. There's no public evidence that Google uses it, but it's cheap to have and some AI tools read it. Turn it off with `add_filter( 'vrankly_llms_txt', '__return_false' );`.
+
 ## How it maps to the old React site
 
 | Old React page | WordPress |
@@ -59,6 +88,7 @@ Old `#/about`-style URLs become `/about/`. If the old site was indexed, add 301s
 - `theme.json`: colors, fonts, spacing, button and block styles (the design system)
 - `style.css`: theme header and the few styles theme.json can't express
 - `functions.php`: loads the stylesheet, preloads fonts, registers pattern categories
+- `inc/seo.php`: meta, Open Graph, schema and llms.txt
 - `templates/`, `parts/`: page layouts
 - `patterns/`: every section, editable in the Site Editor
 - `assets/fonts/`: Inter and Syne (SIL Open Font License), self-hosted, no Google Fonts request
