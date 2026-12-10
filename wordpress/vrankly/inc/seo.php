@@ -86,7 +86,7 @@ function vrankly_first_paragraph( $html ) {
  * @return string
  */
 function vrankly_meta_description() {
-	$default = __( 'Vrankly is an SEO and digital growth agency: SEO, AEO and GEO, Google and Meta Ads, Shopify and WordPress builds, and AI automation that follows up with every lead.', 'vrankly' );
+	$default = __( 'Vrankly is an SEO and digital growth agency: SEO, AEO and GEO, Google and Meta Ads, Shopify and WordPress builds, and AI automation.', 'vrankly' );
 	$desc    = '';
 
 	if ( is_front_page() || is_home() ) {
