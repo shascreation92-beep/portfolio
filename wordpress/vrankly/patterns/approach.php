@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","minimumColumnWidth":"14rem"}} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","minimumColumnWidth":"13rem","columnCount":4}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:group {"className":"vr-step","style":{"spacing":{"padding":{"top":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group vr-step" style="padding-top:var(--wp--preset--spacing--40)">

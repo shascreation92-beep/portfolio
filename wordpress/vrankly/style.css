@@ -141,6 +141,7 @@ html { scroll-behavior: smooth; }
 /* Header and strip borders */
 .vr-header { border-bottom: 1px solid var(--wp--preset--color--line); }
 .vr-strip { border-block: 1px solid var(--wp--preset--color--line); }
+.vr-footer .vr-slot { padding: var(--wp--preset--spacing--30) !important; }
 
 /* Links on dark and accent backgrounds */
 :is(.has-ink-background-color, .has-ink-soft-background-color, .has-accent-background-color) a:not(.wp-element-button) {
@@ -172,3 +173,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 599px) {
 	.vr-header .wp-block-buttons { display: none; }
 }
+
+/* Header, main and footer sit flush */
+.wp-site-blocks > * + * { margin-block-start: 0; }
+.vr-channels p { margin: 0; }
+.vr-faq .wp-block-details summary::after { font-size: 1.6em; line-height: 1; }
