@@ -27,6 +27,13 @@
 <!-- wp:group {"className":"vr-faq","style":{"spacing":{"blockGap":"var:preset|spacing|0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group vr-faq">
 <!-- wp:details -->
+<details class="wp-block-details"><summary>What is Vrankly?</summary>
+<!-- wp:paragraph -->
+<p>Vrankly is an SEO and digital growth agency founded by Faizan Cheena. It helps businesses get found on Google and in AI answers, run Google and Meta ads, build Shopify and WordPress sites, and automate lead follow-up. It also provides content writing, virtual assistants, and calling and data operations.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+<!-- wp:details -->
 <details class="wp-block-details"><summary>What are AEO and GEO, and why do they matter?</summary>
 <!-- wp:paragraph -->
 <p>SEO gets you into Google's normal results. AEO (Answer Engine Optimization) targets featured snippets and voice answers. GEO (Generative Engine Optimization) helps AI tools like ChatGPT, Perplexity and Google's AI Overviews understand and cite your business. We work on all three.</p>

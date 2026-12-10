@@ -39,8 +39,8 @@
 <!-- wp:paragraph {"className":"vr-kicker","textColor":"cyan","fontSize":"small"} -->
 <p class="vr-kicker has-cyan-color has-text-color has-small-font-size">Own project</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3,"fontSize":"xx-large"} -->
-<h3 class="wp-block-heading has-xx-large-font-size">Printly Club</h3>
+<!-- wp:heading {"fontSize":"xx-large"} -->
+<h2 class="wp-block-heading has-xx-large-font-size">Printly Club</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">A free printables website. Vrankly runs its SEO.</p>
@@ -65,8 +65,8 @@
 <!-- wp:paragraph {"className":"vr-kicker","textColor":"cyan","fontSize":"small"} -->
 <p class="vr-kicker has-cyan-color has-text-color has-small-font-size">Client · SEO</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3,"fontSize":"xx-large"} -->
-<h3 class="wp-block-heading has-xx-large-font-size">Royal Rest Interiors</h3>
+<!-- wp:heading {"fontSize":"xx-large"} -->
+<h2 class="wp-block-heading has-xx-large-font-size">Royal Rest Interiors</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">SEO for a UK furniture store on Shopify.</p>
@@ -91,8 +91,8 @@
 <!-- wp:paragraph {"className":"vr-kicker","textColor":"lime","fontSize":"small"} -->
 <p class="vr-kicker has-lime-color has-text-color has-small-font-size">To fill in: case study</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3,"fontSize":"large"} -->
-<h3 class="wp-block-heading has-large-font-size">Next case study</h3>
+<!-- wp:heading {"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Next case study</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
 <p class="has-muted-color has-text-color has-small-font-size">Project name, what the client needed, what we did, and one verified result. Add one card per real project.</p>

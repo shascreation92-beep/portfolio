@@ -6,7 +6,10 @@
 		"author": "Vrankly"
 	},
 	"landingPage": "/",
-	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
 	"steps": [
 		{
 			"step": "installTheme",
@@ -17,7 +20,9 @@
 				"refType": "branch",
 				"path": "wordpress/vrankly"
 			},
-			"options": { "activate": true }
+			"options": {
+				"activate": true
+			}
 		},
 		{
 			"step": "setSiteOptions",
@@ -29,7 +34,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; wp_delete_post( 2, true ); $pages = array( array( 'Services', 'services', 'page-services', 1 ), array( 'Work', 'work', 'page-work', 2 ), array( 'About', 'about', 'page-about', 3 ), array( 'Contact', 'contact', 'page-contact', 4 ) ); foreach ( $pages as $p ) { wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $p[0], 'post_name' => $p[1], 'menu_order' => $p[3], 'page_template' => 'page-wide', 'post_content' => '<!-- wp:pattern {\"slug\":\"vrankly/' . $p[2] . '\"} /-->' ) ); } flush_rewrite_rules();"
+			"code": "<?php require '/wordpress/wp-load.php'; wp_delete_post( 2, true ); $pages = array(\narray( 'Services', 'services', 'page-services', 1, 'SEO, AEO and GEO, Google and Meta Ads, Shopify and WordPress builds, AI automation, content, virtual assistants and calling operations from Vrankly.' ),\narray( 'Work', 'work', 'page-work', 2, 'Projects Vrankly has worked on, including Printly Club and Royal Rest Interiors, with results taken from Search Console, GA4 and ad accounts.' ),\narray( 'About', 'about', 'page-about', 3, 'Vrankly is an SEO and digital growth agency founded by Faizan Cheena. How we work and the rules we do not bend.' ),\narray( 'Contact', 'contact', 'page-contact', 4, 'Contact Vrankly about SEO, Google Ads, Shopify or AI automation. Tell us what you want more of and we will reply with where we would start.' ) );\nforeach ( $pages as $p ) { wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $p[0], 'post_name' => $p[1], 'menu_order' => $p[3], 'post_excerpt' => $p[4], 'page_template' => 'page-wide', 'post_content' => '<!-- wp:pattern {\"slug\":\"vrankly/' . $p[2] . '\"} /-->' ) ); } flush_rewrite_rules();"
 		}
 	]
 }

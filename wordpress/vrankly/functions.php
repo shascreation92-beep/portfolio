@@ -61,3 +61,5 @@ function vrankly_pattern_categories() {
 	);
 }
 add_action( 'init', 'vrankly_pattern_categories' );
+
+require_once get_theme_file_path( 'inc/seo.php' );
