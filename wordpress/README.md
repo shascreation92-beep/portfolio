@@ -37,13 +37,13 @@ Anything in a striped, dashed box marked **To fill in** is a slot for real data 
 - Contact: a form (install WPForms Lite or Contact Form 7 and drop its block in), WhatsApp link, phone, city and hours.
 - Footer: WhatsApp, phone and LinkedIn links.
 
-Also confirm: the founder name (**Faizan Cheena**), the photo, and `contact@vrankly.com`.
+Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `contact@vrankly.com`.
 
 ## How it maps to the old React site
 
 | Old React page | WordPress |
 |---|---|
-| `#/` HomePage.jsx | `templates/front-page.html` (hero, channels, services, how we work, founder, results, FAQ, call to action) |
+| `#/` HomePage.jsx | `templates/front-page.html` (hero, channel marquee, services bento, process, why Vrankly, results, FAQ, call to action). No founder photo on the home page; it's on About. |
 | `#/services` | Services page pattern |
 | `#/portfolio` | Work page pattern |
 | `#/about` + `#/team` | About page pattern (team is a slot) |
@@ -61,4 +61,4 @@ Old `#/about`-style URLs become `/about/`. If the old site was indexed, add 301s
 - `functions.php`: loads the stylesheet, preloads fonts, registers pattern categories
 - `templates/`, `parts/`: page layouts
 - `patterns/`: every section, editable in the Site Editor
-- `assets/fonts/`: Inter and Bricolage Grotesque (SIL Open Font License), self-hosted, no Google Fonts request
+- `assets/fonts/`: Inter and Syne (SIL Open Font License), self-hosted, no Google Fonts request

@@ -159,7 +159,7 @@
 					"name": "Display",
 					"size": "4.75rem",
 					"fluid": {
-						"min": "2.5rem",
+						"min": "2.3rem",
 						"max": "4.75rem"
 					}
 				}
