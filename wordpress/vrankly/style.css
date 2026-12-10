@@ -1,0 +1,174 @@
+/*
+Theme Name: Vrankly
+Theme URI: https://vrankly.com/
+Author: Vrankly
+Description: Block theme for Vrankly, an SEO and digital growth agency. Editable in the Site Editor: front page, header, footer and page patterns.
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: vrankly
+*/
+
+/* Small additions that theme.json cannot express. Everything else lives in theme.json. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:where(a, button, summary):focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* Sticky, blurred header */
+.vr-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	backdrop-filter: saturate(160%) blur(12px);
+	-webkit-backdrop-filter: saturate(160%) blur(12px);
+	background-color: rgb(250 250 247 / 0.85) !important;
+}
+.admin-bar .vr-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .vr-header { top: 46px; } }
+
+/* Wordmark dot */
+.vr-logo a::after {
+	content: "";
+	display: inline-block;
+	width: 0.42em;
+	height: 0.42em;
+	margin-left: 0.12em;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent);
+}
+
+/* Highlighted word in headings */
+.vr-mark mark, mark.vr-mark {
+	background: linear-gradient(transparent 62%, var(--wp--preset--color--lime) 62%, var(--wp--preset--color--lime) 92%, transparent 92%);
+	color: inherit;
+	padding: 0 0.06em;
+}
+.has-ink-background-color .vr-mark mark { background: none; color: var(--wp--preset--color--lime); }
+
+/* Eyebrow label */
+.vr-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+}
+.vr-eyebrow::before {
+	content: "";
+	width: 0.5em;
+	height: 0.5em;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+/* Cards */
+.vr-card {
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	height: 100%;
+}
+.vr-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 18px 40px -24px rgb(14 17 22 / 0.35);
+	border-color: var(--wp--preset--color--accent) !important;
+}
+.vr-card .vr-num { font-variant-numeric: tabular-nums; }
+.wp-block-columns.vr-equal > .wp-block-column { display: flex; flex-direction: column; }
+
+/* Channel list strip */
+.vr-channels p { white-space: nowrap; }
+
+/* Founder photo */
+.vr-photo img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.vr-photo { position: relative; }
+
+/* Slots for data Faizan must supply: visible, obviously unfinished */
+.vr-slot {
+	border: 2px dashed var(--wp--preset--color--accent) !important;
+	background: repeating-linear-gradient(135deg, var(--wp--preset--color--accent-soft) 0 12px, transparent 12px 24px);
+}
+.has-ink-background-color .vr-slot,
+.vr-slot.is-dark {
+	background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 12px, transparent 12px 24px);
+	border-color: var(--wp--preset--color--lime) !important;
+}
+
+/* FAQ (core/details) */
+.vr-faq .wp-block-details {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--40);
+}
+.vr-faq .wp-block-details summary {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.vr-faq .wp-block-details summary::-webkit-details-marker { display: none; }
+.vr-faq .wp-block-details summary::after {
+	content: "+";
+	font-weight: 400;
+	color: var(--wp--preset--color--accent);
+	transition: transform 0.2s ease;
+}
+.vr-faq .wp-block-details[open] summary::after { transform: rotate(45deg); }
+.vr-faq .wp-block-details > p { color: var(--wp--preset--color--muted); max-width: 70ch; }
+
+/* Arrow links */
+.vr-arrow a { text-decoration: none; }
+.vr-arrow a::after { content: " →"; transition: margin 0.2s ease; }
+.vr-arrow a:hover::after { margin-left: 0.25em; }
+
+/* Process steps */
+.vr-step { border-top: 2px solid var(--wp--preset--color--ink); }
+.has-ink-background-color .vr-step { border-top-color: var(--wp--preset--color--lime); }
+
+/* Mobile spacing tweaks */
+@media (max-width: 781px) {
+	.vr-hero-cols { gap: var(--wp--preset--spacing--60) !important; }
+}
+
+/* Header and strip borders */
+.vr-header { border-bottom: 1px solid var(--wp--preset--color--line); }
+.vr-strip { border-block: 1px solid var(--wp--preset--color--line); }
+
+/* Links on dark and accent backgrounds */
+:is(.has-ink-background-color, .has-ink-soft-background-color, .has-accent-background-color) a:not(.wp-element-button) {
+	color: inherit;
+}
+.has-accent-background-color .wp-element-button:hover,
+.has-accent-background-color .wp-element-button:focus {
+	background-color: var(--wp--preset--color--ink) !important;
+	color: var(--wp--preset--color--paper) !important;
+	border-color: var(--wp--preset--color--ink);
+}
+.is-style-outline > .wp-element-button:hover { border-color: var(--wp--preset--color--accent); }
+
+/* Footer links */
+.vr-footer-links { list-style: none; padding-left: 0; }
+.vr-footer-links li + li { margin-top: 0.4rem; }
+.vr-footer-links a { text-decoration: none; }
+.vr-footer-links a:hover { text-decoration: underline; }
+
+/* Mobile navigation overlay */
+.wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--preset--color--paper);
+	padding: var(--wp--preset--spacing--50);
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--x-large);
+}
+@media (max-width: 599px) {
+	.vr-header .wp-block-buttons { display: none; }
+}
