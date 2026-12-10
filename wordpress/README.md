@@ -66,7 +66,7 @@ Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `c
 **Honest limits**
 
 - Since August 2023, Google only shows FAQ rich results for well-known government and health sites. The FAQ schema still helps search engines and AI tools read the page, but it won't add a dropdown in Google results.
-- `llms.txt` is a proposed standard. There's no public evidence that Google uses it, but it's cheap to have and some AI tools read it. Turn it off with `add_filter( 'vrankly_llms_txt', '__return_false' );`.
+- `llms.txt` is a proposed standard. Google says Google Search ignores it, and that it [neither helps nor harms](https://developers.google.com/search/docs/appearance/ai-features) rankings there. It's kept for other AI tools that may read it. Turn it off with `add_filter( 'vrankly_llms_txt', '__return_false' );`.
 
 ## How it maps to the old React site
 
