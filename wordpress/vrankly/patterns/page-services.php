@@ -43,8 +43,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Search, AEO & GEO</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Search, AEO & GEO</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">SEO for Google, plus Answer Engine and Generative Engine Optimization so ChatGPT, Perplexity and Google AI Overviews can find and cite you.</p>
@@ -109,8 +109,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Google & Meta Ads</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Google & Meta Ads</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">Search, Performance Max, Shopping, Facebook and Instagram campaigns built around conversion tracking, not clicks.</p>
@@ -172,8 +172,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Web, Shopify & AI automation</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Web, Shopify & AI automation</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">Fast Shopify, WordPress and custom sites, wired to automations that answer, qualify and route every lead.</p>
@@ -238,8 +238,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Content & copywriting</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Content & copywriting</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">Researched SEO articles and landing page copy written for people first and search engines second.</p>
@@ -298,8 +298,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Virtual assistants</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Virtual assistants</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">Trained remote assistants for inbox, calendar, customer support and client onboarding.</p>
@@ -361,8 +361,8 @@
 <!-- wp:html -->
 <div class="vr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
 <!-- /wp:html -->
-<!-- wp:heading {"fontSize":"xx-large"} -->
-<h2 class="wp-block-heading has-xx-large-font-size">Calling, surveillance & data</h2>
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Calling, surveillance & data</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"muted"} -->
 <p class="has-muted-color has-text-color">Inbound and outbound calling agents, remote CCTV monitoring and data entry, managed and reported daily.</p>

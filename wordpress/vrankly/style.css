@@ -125,7 +125,7 @@ body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 	opacity: .55;
 	pointer-events: none;
 }
-.vr-hero::before { width: 46vw; height: 46vw; left: -12vw; top: -18vw; background: #5B3DF5; }
+.vr-hero::before { width: 46vw; height: 46vw; left: -14vw; top: -22vw; background: #5B3DF5; opacity: .42; }
 .vr-hero::after { width: 38vw; height: 38vw; right: -10vw; top: 8vw; background: #0E9FB8; opacity: .35; }
 .vr-gridbg {
 	position: absolute; inset: 0; z-index: -1;
@@ -136,7 +136,8 @@ body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 	mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
 	-webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
 }
-.vr-hero h1 { max-width: 14ch; }
+.vr-hero h1 { overflow-wrap: normal; word-break: normal; hyphens: none; }
+h1, h2, h3 { overflow-wrap: normal; hyphens: none; }
 
 /* Hero panel: a stylised "growth stack" made of the services, no numbers */
 .vr-stack { position: relative; display: grid; gap: 14px; }
@@ -211,8 +212,8 @@ body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 	background: var(--vr-brand);
 }
 .vr-step .vr-num {
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 3rem; font-weight: 800; line-height: 1;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
 	background: var(--vr-brand); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -269,6 +270,9 @@ body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 .vr-footer-links { list-style: none; padding-left: 0; }
 .vr-footer-links li + li { margin-top: .45rem; }
 .vr-wordmark {
+	font-family: var(--wp--preset--font-family--heading) !important;
+	font-weight: 800 !important;
+	margin: 0;
 	font-size: clamp(4rem, 17vw, 15rem) !important;
 	line-height: .85 !important;
 	letter-spacing: -0.06em !important;

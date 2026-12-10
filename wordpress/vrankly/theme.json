@@ -157,10 +157,10 @@
 				{
 					"slug": "display",
 					"name": "Display",
-					"size": "5.75rem",
+					"size": "4.75rem",
 					"fluid": {
-						"min": "2.75rem",
-						"max": "5.75rem"
+						"min": "2.5rem",
+						"max": "4.75rem"
 					}
 				}
 			]
@@ -256,7 +256,7 @@
 				"typography": {
 					"fontSize": "var:preset|font-size|display",
 					"lineHeight": "0.98",
-					"letterSpacing": "-0.045em",
+					"letterSpacing": "-0.04em",
 					"fontWeight": "800"
 				}
 			},
