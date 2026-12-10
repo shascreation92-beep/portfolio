@@ -23,17 +23,20 @@ html { scroll-behavior: smooth; }
 	border-radius: 4px;
 }
 
-/* Sticky, blurred header */
-.vr-header {
+/* Sticky, blurred header (the template-part wrapper is what sticks) */
+.wp-site-blocks > header {
 	position: sticky;
 	top: 0;
 	z-index: 50;
+}
+.admin-bar .wp-site-blocks > header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .wp-site-blocks > header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .wp-site-blocks > header { top: 0; } }
+.vr-header {
 	backdrop-filter: saturate(160%) blur(12px);
 	-webkit-backdrop-filter: saturate(160%) blur(12px);
-	background-color: rgb(250 250 247 / 0.85) !important;
+	background-color: rgb(250 250 247 / 0.85);
 }
-.admin-bar .vr-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar .vr-header { top: 46px; } }
 
 /* Wordmark dot */
 .vr-logo a::after {
