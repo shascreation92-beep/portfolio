@@ -37,7 +37,7 @@ add_action( 'wp_enqueue_scripts', 'vrankly_enqueue_styles' );
  * Preload the two variable fonts used above the fold.
  */
 function vrankly_preload_fonts() {
-	$fonts = array( 'bricolage-grotesque-variable.woff2', 'inter-variable.woff2' );
+	$fonts = array( 'syne-variable.woff2', 'inter-variable.woff2' );
 	foreach ( $fonts as $font ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

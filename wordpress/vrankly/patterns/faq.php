@@ -12,18 +12,18 @@
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns alignwide">
-<!-- wp:column {"width":"35%"} -->
-<div class="wp-block-column" style="flex-basis:35%">
-<!-- wp:paragraph {"className":"vr-eyebrow","style":{"typography":{"fontWeight":"600","textTransform":"uppercase","letterSpacing":"0.08em"}},"textColor":"accent","fontSize":"small"} -->
-<p style="font-weight:600;letter-spacing:0.08em;text-transform:uppercase" class="vr-eyebrow has-accent-color has-text-color has-small-font-size">FAQ</p>
+<!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%">
+<!-- wp:paragraph {"className":"vr-kicker","textColor":"violet","fontSize":"small"} -->
+<p class="vr-kicker has-violet-color has-text-color has-small-font-size">FAQ</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Questions people ask first.</h2>
+<!-- wp:heading {"className":"vr-grad"} -->
+<h2 class="wp-block-heading vr-grad">Questions people <mark>ask first</mark>.</h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"65%"} -->
-<div class="wp-block-column" style="flex-basis:65%">
+<!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%">
 <!-- wp:group {"className":"vr-faq","style":{"spacing":{"blockGap":"var:preset|spacing|0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group vr-faq">
 <!-- wp:details -->
