@@ -379,7 +379,7 @@ h1, h2, h3 { overflow-wrap: normal; hyphens: none; }
 		box-shadow: 0 18px 40px -12px rgb(0 0 0 / .7);
 		margin: 0 !important;
 	}
-	.vr-mbar a { text-decoration: none !important; text-align: center; border-radius: 999px; padding: .8em 1em; font-weight: 700; font-size: .95rem; }
+	.vr-mbar a { margin: 0 !important; display: flex; align-items: center; justify-content: center; line-height: 1.2; text-decoration: none !important; text-align: center; border-radius: 999px; padding: .8em 1em; font-weight: 700; font-size: .95rem; }
 	.vr-mbar-main { flex: 1; color: #07080C !important; background: var(--vr-brand); }
 	.vr-mbar-alt { color: var(--wp--preset--color--text) !important; border: 1px solid var(--vr-line); }
 	body { padding-bottom: 84px; }
@@ -389,3 +389,12 @@ h1, h2, h3 { overflow-wrap: normal; hyphens: none; }
 .vr-rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
 .vr-rv.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .vr-rv { opacity: 1; transform: none; transition: none; } }
+
+/* Grids collapse on small screens on every WordPress version (6.6 keeps a fixed column count). */
+@media (max-width: 781px) {
+	.wp-block-group.is-layout-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)) !important; }
+	.wp-block-group.is-layout-grid > * { grid-column: auto !important; }
+	/* The quick-contact bar waits until the hero buttons have scrolled away. */
+	.vr-js .vr-mbar { transform: translateY(160%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+	.vr-js.vr-past-hero .vr-mbar { transform: none; }
+}

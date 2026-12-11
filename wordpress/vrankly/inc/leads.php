@@ -371,11 +371,32 @@ function vrankly_lead_column_value( $col, $post_id ) {
 add_action( 'manage_vrankly_lead_posts_custom_column', 'vrankly_lead_column_value', 10, 2 );
 
 /**
- * Lead pages are never indexed or cached with the status message.
+ * Keep form-status URLs (?lead=...) out of search results.
+ *
+ * @param array $robots Robots directives.
+ * @return array
  */
-function vrankly_lead_noindex_status() {
+function vrankly_lead_noindex_status( $robots ) {
 	if ( isset( $_GET['lead'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		echo '<meta name="robots" content="noindex">' . "\n";
+		$robots['noindex'] = true;
 	}
+	return $robots;
 }
-add_action( 'wp_head', 'vrankly_lead_noindex_status', 1 );
+add_filter( 'wp_robots', 'vrankly_lead_noindex_status' );
+
+/**
+ * Run the lead form shortcode wherever its block appears. Block templates such as
+ * front-page.html never pass through the_content, so core leaves shortcodes there as text.
+ *
+ * @param string $content Rendered block.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function vrankly_render_lead_form_block( $content, $block ) {
+	$raw = isset( $block['innerHTML'] ) ? trim( $block['innerHTML'] ) : '';
+	if ( 0 !== strpos( $raw, '[vrankly_lead_form' ) ) {
+		return $content;
+	}
+	return do_shortcode( $raw );
+}
+add_filter( 'render_block_core/shortcode', 'vrankly_render_lead_form_block', 10, 2 );

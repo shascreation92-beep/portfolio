@@ -34,10 +34,23 @@ Anything in a striped, dashed box marked **To fill in** is a slot for real data 
 - Home: your story with one real number; three results; one client quote.
 - Work: results for Printly Club and Royal Rest Interiors (and the client's OK to be named); real case studies.
 - About: team (real people, photos and LinkedIn links, with their consent) or delete the section.
-- Contact: a form (install WPForms Lite or Contact Form 7 and drop its block in), WhatsApp link, phone, city and hours.
+- Contact: WhatsApp link, phone, city and hours. (The form is built in; see Leads below.)
+- Growth audit: decide whether it is free or paid, then say so on the home page if you want to.
+- Privacy policy: publish one under Settings → Privacy so the form's consent line links to it.
 - Footer: WhatsApp, phone and LinkedIn links.
 
 Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `contact@vrankly.com`.
+
+## Leads (built-in form)
+
+The home hero and the Contact page carry a lead form. Nothing extra to install.
+
+- Every submission is saved under **Leads** in wp-admin (private, never public) and emailed to the address in Settings → General → Administration Email Address.
+- To send leads to GoHighLevel (or n8n, Make, Zapier), paste an **inbound webhook URL** into Settings → General → **Lead webhook URL**. Each lead is posted there as JSON: name, email, website, goal, service, message, page URL and `source: website`.
+- WordPress email on many hosts lands in spam. Install an SMTP plugin (for example WP Mail SMTP) and send through your real mailbox.
+- Spam protection with no CAPTCHA: a hidden honeypot field, a signed timestamp (forms sent in under 3 seconds are dropped), and a limit of 3 submissions per 10 minutes per visitor. IP addresses are never stored.
+- Use the form anywhere with the shortcode `[vrankly_lead_form]`, or `[vrankly_lead_form variant="compact"]` for the short version.
+- Developers: hook `vrankly_lead_received` to act on each lead, and filter `vrankly_lead_recipient` to change who gets the email.
 
 ## SEO, AEO and GEO
 
@@ -51,7 +64,7 @@ Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `c
 - An answer-first "What is Vrankly?" FAQ: a plain, quotable sentence that AI answer engines can lift.
 - `/llms.txt`: a plain-text summary of the agency, its services and your pages for AI tools. It updates itself when you add pages or posts.
 - No reviews, ratings or `aggregateRating` anywhere in the schema.
-- Speed: no theme JavaScript, self-hosted and preloaded fonts (about 90 KB), and one small stylesheet.
+- Speed: one small deferred script (scroll animations, about 2 KB, skipped for visitors who prefer reduced motion), self-hosted and preloaded fonts (about 90 KB), and one stylesheet.
 - Every image has alt text, and decorative icons are hidden from screen readers.
 - WordPress core provides the sitemap at `/wp-sitemap.xml` (or your SEO plugin's sitemap once one is installed).
 
@@ -76,7 +89,7 @@ Also confirm: the founder name (**Faizan Cheena**), the About page photo, and `c
 | `#/services` | Services page pattern |
 | `#/portfolio` | Work page pattern |
 | `#/about` + `#/team` | About page pattern (team is a slot) |
-| `#/contact` | Contact page pattern + a form plugin |
+| `#/contact` | Contact page pattern with the built-in lead form |
 | Navbar / Footer | `parts/header.html`, `parts/footer.html` |
 | `portfolioData.js` | Content lives in the editor now |
 | Admin CMS, visitor tracker, particles, cursor glow | Dropped: WordPress admin, Site Kit/GA4 and plain CSS replace them |
@@ -87,8 +100,10 @@ Old `#/about`-style URLs become `/about/`. If the old site was indexed, add 301s
 
 - `theme.json`: colors, fonts, spacing, button and block styles (the design system)
 - `style.css`: theme header and the few styles theme.json can't express
-- `functions.php`: loads the stylesheet, preloads fonts, registers pattern categories
+- `functions.php`: loads the stylesheet and script, preloads fonts, registers pattern categories
 - `inc/seo.php`: meta, Open Graph, schema and llms.txt
+- `inc/leads.php`: lead form, Leads menu, email and webhook
+- `assets/js/reveal.js`: scroll animations and the mobile contact bar
 - `templates/`, `parts/`: page layouts
 - `patterns/`: every section, editable in the Site Editor
 - `assets/fonts/`: Inter and Syne (SIL Open Font License), self-hosted, no Google Fonts request

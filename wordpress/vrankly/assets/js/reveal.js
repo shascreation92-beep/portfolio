@@ -1,6 +1,24 @@
 /* Vrankly: fade sections in as they scroll into view. Skipped for reduced motion or old browsers. */
 ( function () {
 	'use strict';
+	var root = document.documentElement;
+	root.classList.add( 'vr-js' );
+
+	// Mobile quick-contact bar: show it once the visitor scrolls past most of the first screen.
+	var ticking = false;
+	function onScroll() {
+		if ( ticking ) {
+			return;
+		}
+		ticking = true;
+		window.requestAnimationFrame( function () {
+			root.classList.toggle( 'vr-past-hero', window.scrollY > window.innerHeight * 0.7 );
+			ticking = false;
+		} );
+	}
+	window.addEventListener( 'scroll', onScroll, { passive: true } );
+	onScroll();
+
 	if ( ! ( 'IntersectionObserver' in window ) ) {
 		return;
 	}
