@@ -5,6 +5,10 @@ An elite, high-performance web application showcasing VRankly's full-spectrum di
 
 ---
 
+> **WordPress version:** a redesigned WordPress block theme lives in [`wordpress/`](wordpress/README.md). That is the version to launch; the React app below is the old site.
+
+---
+
 ## ✨ Features & Architecture
 
 - **Multi-Page Structure**:
