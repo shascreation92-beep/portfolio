@@ -6,7 +6,7 @@ Description: Dark, modern block theme for Vrankly, an SEO and digital growth age
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 2.0.0
+Version: 2.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: vrankly
@@ -288,3 +288,104 @@ h1, h2, h3 { overflow-wrap: normal; hyphens: none; }
 @media (max-width: 781px) {
 	.vr-hero-cols { gap: var(--wp--preset--spacing--60) !important; }
 }
+
+/* ---------- Hero trust row ---------- */
+.vr-trust { list-style: none; margin: var(--wp--preset--spacing--40) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.vr-trust li { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; color: var(--wp--preset--color--muted); }
+.vr-trust svg { color: var(--wp--preset--color--lime); flex: none; }
+
+/* ---------- Lead form ---------- */
+.vr-anchor { display: block; position: relative; top: -110px; visibility: hidden; height: 0; margin: 0 !important; }
+.vr-formcard {
+	position: relative;
+	background: linear-gradient(180deg, rgb(22 25 37 / .92), rgb(15 17 24 / .92)) !important;
+	backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+	box-shadow: 0 30px 80px -30px rgb(139 108 255 / .45);
+}
+.vr-formcard::before {
+	content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+	background: var(--vr-brand);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor; mask-composite: exclude;
+	opacity: .7;
+}
+.vr-formcard h2 { margin: 0; }
+.vr-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; }
+.vr-form.is-compact { grid-template-columns: 1fr; }
+.vr-form .is-wide, .vr-form .vr-form-notice { grid-column: 1 / -1; }
+.vr-field { display: grid; gap: 6px; }
+.vr-field label { font-size: .8rem; font-weight: 600; color: var(--wp--preset--color--muted); }
+.vr-form input[type="text"], .vr-form input[type="email"], .vr-form select, .vr-form textarea {
+	width: 100%; box-sizing: border-box;
+	font: inherit; font-size: 1rem; color: var(--wp--preset--color--text);
+	background: rgb(7 8 12 / .6);
+	border: 1px solid var(--vr-line); border-radius: 12px;
+	padding: .8em .95em;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.vr-form select {
+	appearance: none; -webkit-appearance: none; padding-right: 2.4em;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239BA2B0' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 1em center;
+}
+.vr-form select option { background: #0F1118; color: #F3F4F7; }
+.vr-form textarea { resize: vertical; min-height: 7rem; }
+.vr-form ::placeholder { color: #5E6475; }
+.vr-form input:focus, .vr-form select:focus, .vr-form textarea:focus {
+	outline: none; border-color: var(--wp--preset--color--violet);
+	box-shadow: 0 0 0 3px rgb(139 108 255 / .3);
+}
+.vr-consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .82rem; color: var(--wp--preset--color--muted); line-height: 1.45; }
+.vr-consent input { margin-top: .2em; width: 1rem; height: 1rem; accent-color: var(--wp--preset--color--violet); flex: none; }
+.vr-consent a { color: var(--wp--preset--color--text); }
+.vr-submit {
+	border: 0; cursor: pointer; width: 100%;
+	padding: 1em 1.4em; border-radius: 999px;
+	font: inherit; font-weight: 700; font-size: 1rem;
+	color: #07080C !important; background: var(--vr-brand) !important;
+	transition: transform .15s ease, box-shadow .2s ease;
+}
+.vr-submit:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -10px rgb(45 212 238 / .6); }
+.vr-submit:focus-visible { outline: 2px solid var(--wp--preset--color--lime); outline-offset: 3px; }
+.vr-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.vr-form-notice { margin: 0; padding: .8em 1em; border-radius: 12px; font-size: .9rem; font-weight: 600; }
+.vr-form-notice.is-ok { background: rgb(198 255 74 / .12); color: var(--wp--preset--color--lime); border: 1px solid rgb(198 255 74 / .4); }
+.vr-form-notice.is-error { background: rgb(255 92 92 / .12); color: #FF9C9C; border: 1px solid rgb(255 92 92 / .4); }
+@media (max-width: 600px) { .vr-form { grid-template-columns: 1fr; } }
+
+/* ---------- Who we help ---------- */
+.vr-who .vr-icon svg { width: 36px; height: 36px; }
+
+/* ---------- How it connects ---------- */
+.vr-flow { list-style: none; counter-reset: flow; margin: var(--wp--preset--spacing--40) 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.vr-flow li { counter-increment: flow; display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .9rem; row-gap: .15rem; }
+.vr-flow li::before {
+	content: counter(flow); grid-row: span 2;
+	display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+	background: var(--vr-brand); color: #07080C; font-weight: 800;
+}
+.vr-flow strong { font-size: 1.1rem; }
+.vr-flow span { color: var(--wp--preset--color--muted); }
+
+/* ---------- Mobile sticky CTA bar ---------- */
+.vr-mbar { display: none; }
+@media (max-width: 781px) {
+	.vr-mbar {
+		display: flex; gap: 8px;
+		position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 90;
+		padding: 8px; border-radius: 999px;
+		background: rgb(15 17 24 / .88); border: 1px solid var(--vr-line);
+		backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+		box-shadow: 0 18px 40px -12px rgb(0 0 0 / .7);
+		margin: 0 !important;
+	}
+	.vr-mbar a { text-decoration: none !important; text-align: center; border-radius: 999px; padding: .8em 1em; font-weight: 700; font-size: .95rem; }
+	.vr-mbar-main { flex: 1; color: #07080C !important; background: var(--vr-brand); }
+	.vr-mbar-alt { color: var(--wp--preset--color--text) !important; border: 1px solid var(--vr-line); }
+	body { padding-bottom: 84px; }
+}
+
+/* ---------- Scroll reveal (only classes added by assets/js/reveal.js) ---------- */
+.vr-rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.vr-rv.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .vr-rv { opacity: 1; transform: none; transition: none; } }

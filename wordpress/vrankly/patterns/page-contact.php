@@ -42,16 +42,9 @@
 <!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
 <p class="has-muted-color has-text-color has-large-font-size">Tell us what you sell, who you sell to, and what you want more of. We reply with where we'd start.</p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"className":"vr-slot","style":{"border":{"radius":"20px","width":"1px"},"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group vr-slot" style="border-width:1px;border-radius:20px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">
-<!-- wp:paragraph {"className":"vr-kicker","textColor":"lime","fontSize":"small"} -->
-<p class="vr-kicker has-lime-color has-text-color has-small-font-size">To fill in: contact form</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">Install a form plugin (for example WPForms Lite or Contact Form 7), create a form, then replace this box with its block or shortcode.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
+<!-- wp:shortcode -->
+[vrankly_lead_form variant="full"]
+<!-- /wp:shortcode -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"width":"42%"} -->

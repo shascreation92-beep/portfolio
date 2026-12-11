@@ -34,6 +34,23 @@ function vrankly_enqueue_styles() {
 add_action( 'wp_enqueue_scripts', 'vrankly_enqueue_styles' );
 
 /**
+ * Scroll-reveal. Content stays visible if the script never runs.
+ */
+function vrankly_enqueue_scripts() {
+	wp_enqueue_script(
+		'vrankly-reveal',
+		get_theme_file_uri( 'assets/js/reveal.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'vrankly_enqueue_scripts' );
+
+/**
  * Preload the two variable fonts used above the fold.
  */
 function vrankly_preload_fonts() {
@@ -63,3 +80,4 @@ function vrankly_pattern_categories() {
 add_action( 'init', 'vrankly_pattern_categories' );
 
 require_once get_theme_file_path( 'inc/seo.php' );
+require_once get_theme_file_path( 'inc/leads.php' );

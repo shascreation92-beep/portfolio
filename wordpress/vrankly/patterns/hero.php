@@ -15,8 +15,8 @@
 <!-- /wp:html -->
 <!-- wp:columns {"align":"wide","verticalAlignment":"center","className":"vr-hero-cols","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center vr-hero-cols">
-<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
+<!-- wp:column {"verticalAlignment":"center","width":"56%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%">
 <!-- wp:paragraph {"className":"vr-pill","textColor":"muted","fontSize":"small"} -->
 <p class="vr-pill has-muted-color has-text-color has-small-font-size">SEO · AEO · Google Ads · AI automation</p>
 <!-- /wp:paragraph -->
@@ -29,20 +29,39 @@
 <!-- wp:buttons {"className":"vr-hero-btns","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-buttons vr-hero-btns" style="margin-top:var(--wp--preset--spacing--50)">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Start a project</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#get-audit">Get a growth audit</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Explore services</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+<!-- wp:html -->
+<ul class="vr-trust"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Founder-led</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Reports from your own GA4 and Search Console</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Account-safe methods</li></ul>
+<!-- /wp:html -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
+<!-- wp:column {"verticalAlignment":"center","width":"44%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:44%">
+<!-- wp:group {"className":"vr-card vr-formcard","style":{"border":{"radius":"20px","width":"1px"},"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|30"}},"borderColor":"line","backgroundColor":"surface","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group vr-card vr-formcard has-border-color has-line-border-color has-surface-background-color has-background" style="border-width:1px;border-radius:20px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">
 <!-- wp:html -->
-<div class="vr-stack" role="list"><div class="row" role="listitem"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><span><span class="t">Search, AEO &amp; GEO</span><br><span class="s">Google, AI Overviews, ChatGPT, Perplexity</span></span><span class="tag">Organic</span></div><div class="row" role="listitem"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span><span class="t">Google &amp; Meta Ads</span><br><span class="s">Search, Performance Max, Facebook, Instagram</span></span><span class="tag">Paid</span></div><div class="row" role="listitem"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><span><span class="t">Speed-to-lead automation</span><br><span class="s">Every new lead gets a reply and a follow-up</span></span><span class="tag">AI</span></div><div class="row" role="listitem"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span><span class="t">Shopify &amp; WordPress</span><br><span class="s">Fast sites built to convert</span></span><span class="tag">Build</span></div></div>
+<span id="get-audit" class="vr-anchor"></span>
 <!-- /wp:html -->
+<!-- wp:paragraph {"className":"vr-kicker","textColor":"cyan","fontSize":"small"} -->
+<p class="vr-kicker has-cyan-color has-text-color has-small-font-size">Growth audit</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Where is your growth leaking?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">Four fields. We look at your site, ads and lead flow, then reply within one working day with where we'd start.</p>
+<!-- /wp:paragraph -->
+<!-- wp:shortcode -->
+[vrankly_lead_form variant="compact"]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:column -->
 </div>

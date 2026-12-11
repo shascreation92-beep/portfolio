@@ -208,7 +208,7 @@
 <h3 class="wp-block-heading has-x-large-font-size">We start with an audit, then a plan tied to one number you care about.</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"vr-arrow","fontSize":"large"} -->
-<p class="vr-arrow has-large-font-size"><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Ask for an audit</a></p>
+<p class="vr-arrow has-large-font-size"><a href="#get-audit">Get a growth audit</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
