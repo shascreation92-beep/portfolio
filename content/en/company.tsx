@@ -194,6 +194,12 @@ export const about: Page = {
       intro: "Use one service or several. We send the price in writing once we know the size of the job.",
       items: serviceLines,
     },
+    {
+      kind: "extras",
+      heading: "Smaller jobs we can add",
+      intro: "These go with a service above. They are too small to need a page of their own.",
+      ids: ["business-profile", "other-ad-platforms", "local-services-ads", "ad-tracking", "ad-creative", "ai-consulting", "writing-jobs"],
+    },
     { kind: "services", heading: "More services", intro: "Each of these has its own page, with what is included and what is not.", ids: [...addedServiceIds] },
     {
       kind: "prose",

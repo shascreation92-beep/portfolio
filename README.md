@@ -47,6 +47,8 @@ A service with `status: "draft"` in `content/en/catalog.ts` shows in the preview
 3. Fill in its open answers in `config/facts.ts`. Open answers stay hidden on the live site, and `npm run launch-check` lists them.
 4. Run `npm run build`.
 
+Smaller services without a page are in `extras` in the same file and use the same `status`.
+
 ## Forms
 
 A valid form is saved first, then emailed, then sent to the CRM if one is set. The visitor only sees a success message when the save and the email both worked. A CRM failure is logged and marked in the saved record.

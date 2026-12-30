@@ -133,6 +133,8 @@ export const answers = {
   socialPosts: null as string | null,
   socialVideos: null as string | null,
   ecommercePlatforms: null as string | null,
+  nativeLanguages: null as string | null,
+  otherAdPlatforms: null as string | null,
 };
 
 /** Answers that only matter once the service is live. */
@@ -148,6 +150,7 @@ export const answerService: Partial<Record<AnswerId, AddedServiceId>> = {
   socialPosts: "social-media",
   socialVideos: "social-media",
   ecommercePlatforms: "ecommerce-seo",
+  nativeLanguages: "international-seo",
 };
 
 export const answerLabels: Record<keyof typeof answers, string> = {
@@ -173,6 +176,8 @@ export const answerLabels: Record<keyof typeof answers, string> = {
   socialPosts: "posts a month (your report suggests 12)",
   socialVideos: "short videos a month (your report suggests 4)",
   ecommercePlatforms: "store platforms you work on (your report suggests WooCommerce, Magento and BigCommerce)",
+  nativeLanguages: "languages somebody on your team can check",
+  otherAdPlatforms: "which of YouTube, LinkedIn, Pinterest, TikTok and Microsoft ads you can run",
 };
 
 /** Promises the draft copy makes. Set to true only if it is what really happens. */

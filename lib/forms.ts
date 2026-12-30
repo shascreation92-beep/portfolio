@@ -26,6 +26,12 @@ export const addedServiceIds = [
   "white-label-ppc",
   "social-media",
   "ecommerce-seo",
+  "seo-migration",
+  "international-seo",
+  "b2b-saas-seo",
+  "ai-agents",
+  "website-redesign",
+  "google-shopping",
 ] as const;
 
 export type AddedServiceId = (typeof addedServiceIds)[number];

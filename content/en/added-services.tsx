@@ -1,23 +1,32 @@
+import { canShowExtra, Extra } from "@/components/Blocks";
 import { site } from "@/config/site";
 import { addedServiceIds, type AddedServiceId } from "@/lib/forms";
 import { isShown, relatedServices } from "@/lib/services";
 import type { Block, Page } from "../types";
 import { added, catalog, type Section } from "./catalog";
 
-function sectionBlock(section: Section): Block {
+function sectionBlock(section: Section): Block | null {
   if ("rows" in section) return { kind: "table", heading: section.heading, intro: section.intro, head: section.head, rows: section.rows };
+  const parts = section.parts.filter((part) => !("extra" in part) || canShowExtra(part.extra));
+  if (parts.length === 0) return null;
   return {
     kind: "prose",
     heading: section.heading,
     body: (
       <>
         {section.intro && <p>{section.intro}</p>}
-        {section.parts.map((part) => (
-          <div key={part.title}>
-            <h3>{part.title}</h3>
-            <p>{part.text}</p>
-          </div>
-        ))}
+        {parts.map((part) =>
+          "extra" in part ? (
+            <div key={part.extra}>
+              <Extra id={part.extra} />
+            </div>
+          ) : (
+            <div key={part.title}>
+              <h3>{part.title}</h3>
+              <p>{part.text}</p>
+            </div>
+          ),
+        )}
       </>
     ),
   };
@@ -37,7 +46,7 @@ function toPage(id: AddedServiceId): Page {
     answerMore: service.answerMore,
     form: "quote",
     service: { id, name: service.h1, area: "United States and United Kingdom", covers: service.description },
-    otherVersion: service.instead && { text: service.instead.text, label: catalog[service.instead.to].name, path: catalog[service.instead.to].path },
+    otherVersion: service.instead && isShown(service.instead.to) ? { text: service.instead.text, label: catalog[service.instead.to].name, path: catalog[service.instead.to].path } : undefined,
     blocks: [
       {
         kind: "prose",
@@ -51,9 +60,9 @@ function toPage(id: AddedServiceId): Page {
         ),
       },
       { kind: "scope", heading: "What you get", included: service.included, excluded: service.excluded },
-      ...service.sections.map(sectionBlock),
+      ...service.sections.map(sectionBlock).filter((block) => block !== null),
       { kind: "steps", heading: "How it works", steps: service.steps },
-      { kind: "quote", heading: "What it costs", id, dependsOn: service.priceDependsOn },
+      { kind: "quote", heading: "What it costs", id, dependsOn: service.priceDependsOn, context: service.priceContext },
       { kind: "proof", heading: "Proof", samples: ["service-result"] },
       { kind: "faq", heading: "Common questions", items: service.faqs },
       { kind: "services", heading: "Related services", ids: relatedServices(id) },

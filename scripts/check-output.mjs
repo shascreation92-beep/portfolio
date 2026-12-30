@@ -4,7 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { added, catalog } from "../content/en/catalog.ts";
+import { added, catalog, extras } from "../content/en/catalog.ts";
 
 const preview = process.env.SITE_ENV === "preview";
 const root = ".next/server/app";
@@ -103,7 +103,8 @@ for (const [address, html] of pages) {
     if (words > 50) fail(address, `the opening answer has ${words} words`);
     const service = Object.values(added).find((entry) => entry.path === address);
     if (!service && !/[$£]\d/.test(answer)) fail(address, "the opening answer has no price");
-    if (service && !service.priceConfirmed && /[$£]\d/.test(body)) fail(address, "shows a price that is not confirmed");
+    // Prices of others and worked examples are written in the catalog on purpose. Our own unconfirmed price is not.
+    if (service?.price && !service.priceConfirmed && (/[$£]\d/.test(body) || html.includes(service.price))) fail(address, "shows a price that is not confirmed");
   }
   if (process.argv.includes("--words")) console.log(String(body.split(" ").length).padStart(6), address);
 }
@@ -120,6 +121,12 @@ for (const [address, versions] of languages) {
 }
 
 const keywords = Object.values(catalog).flatMap((service) => service.keyword ?? []);
+if (!preview) {
+  for (const { status, title } of Object.values(extras)) {
+    if (status === "live") continue;
+    for (const [address, html] of pages) if (html.includes(`<h3>${title}</h3>`)) fail(address, `shows the draft section "${title}"`);
+  }
+}
 if (new Set(keywords).size !== keywords.length) fail("catalog", "two services share one main keyword");
 
 for (const service of Object.values(added)) {

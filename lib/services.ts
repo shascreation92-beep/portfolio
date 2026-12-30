@@ -1,9 +1,11 @@
 import { isPreview } from "@/config/site";
-import { added, catalog, problems, type AddedService, type CatalogId } from "@/content/en/catalog";
+import { added, catalog, extras, problems, type AddedService, type CatalogId, type ExtraId } from "@/content/en/catalog";
 import { addedServiceIds, type AddedServiceId } from "./forms";
 
 /** Drafts exist in the preview only. */
 export const isShown = (id: CatalogId) => isPreview || catalog[id].status === "live";
+
+export const isExtraShown = (id: ExtraId) => isPreview || extras[id].status === "live";
 
 export const isDraft = (id: CatalogId) => catalog[id].status === "draft";
 

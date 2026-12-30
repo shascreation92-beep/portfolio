@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { AnswerId, ClaimId, Currency, ServiceId } from "@/config/facts";
 import type { IconName } from "@/components/Icon";
 import type { AddedServiceId, FormId } from "@/lib/forms";
-import type { CatalogId } from "./en/catalog";
+import type { CatalogId, ExtraId } from "./en/catalog";
 import type { SampleId } from "./samples";
 import type { Ui } from "./en/ui";
 
@@ -36,7 +36,9 @@ export type Block =
   | { kind: "services"; heading: string; intro?: string; ids: CatalogId[] }
   /** Problems in the buyer's words, each with a link to the page that solves it. */
   | { kind: "problems"; heading: string; intro?: string }
-  | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string }
+  | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string; context?: { text: string; source: { label: string; url: string } } }
+  /** Smaller services without a page. Drafts are left out of the live site. */
+  | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
   | { kind: "faq"; heading: string; items: Question[] };

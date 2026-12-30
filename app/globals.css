@@ -384,8 +384,9 @@ a:hover {
   font-weight: 500;
 }
 
-.cards .draft {
-  margin: 14px 0 0;
+.cards .draft,
+.prose .draft {
+  margin: 10px 0 0;
 }
 
 .small-only {
@@ -403,6 +404,28 @@ a:hover {
   .menu-panel {
     max-height: calc(100vh - 100px);
     overflow-y: auto;
+  }
+
+  /* The problem list fills the space under the short last column. */
+  .menu-columns {
+    grid-template-rows: auto 1fr;
+  }
+
+  .menu-columns > :not(.menu-problems) {
+    grid-row: span 2;
+  }
+
+  .menu-columns > :nth-last-child(2) {
+    grid-row: 1;
+    grid-column: 5;
+  }
+
+  .menu-problems {
+    grid-column: 5;
+  }
+
+  .menu-problems ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -931,6 +954,11 @@ ul.body {
 
 .problems span::after {
   content: " →" / "";
+}
+
+.context {
+  color: var(--soft);
+  font-size: 0.95rem;
 }
 
 .quote-price {

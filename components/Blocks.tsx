@@ -1,10 +1,10 @@
 import { claimLabels, claims, answerLabels, answers, services } from "@/config/facts";
 import { isPreview } from "@/config/site";
-import { catalog } from "@/content/en/catalog";
+import { catalog, extras, type ExtraId } from "@/content/en/catalog";
 import type { Block, Gated, Question } from "@/content/types";
 import { ui } from "@/content/en/ui";
 import { priceIsVisible, priceLabel } from "@/lib/prices";
-import { confirmedPrice, isDraft, shownProblems, shownServices } from "@/lib/services";
+import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } from "@/lib/services";
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
@@ -42,6 +42,23 @@ function GatedList({ items, className }: { items: Gated[]; className: string }) 
     </ul>
   );
 }
+
+/** Title and text of a smaller service, or nothing when it may not show yet. */
+export function Extra({ id, icon }: { id: ExtraId; icon?: boolean }) {
+  const item = extras[id];
+  const text = resolve(item.text);
+  return (
+    <>
+      {icon && <Icon name={item.icon} />}
+      <h3>{item.title}</h3>
+      {text.text && <p>{text.text}</p>}
+      {text.pending && <Pending what={text.pending} />}
+      {item.status === "draft" && <span className="draft">{ui.draft}</span>}
+    </>
+  );
+}
+
+export const canShowExtra = (id: ExtraId) => isExtraShown(id) && canShow(resolve(extras[id].text));
 
 export function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
@@ -211,6 +228,27 @@ export function BlockView({ block }: { block: Block }) {
       ) : null;
     }
 
+    case "extras": {
+      const ids = block.ids.filter(canShowExtra);
+      return ids.length > 0 ? (
+        <section className="block cards-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            {block.intro && <p>{block.intro}</p>}
+            <ul className="cards">
+              {ids.map((id) => (
+                <li key={id}>
+                  <Extra id={id} icon />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null;
+    }
+
     case "problems":
       return (
         <section className="block problems-block">
@@ -242,6 +280,11 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body">
             <p className="quote-price">{confirmedPrice(block.id) ?? ui.getQuote}</p>
             <p>{block.dependsOn}</p>
+            {block.context && (
+              <p className="context">
+                {block.context.text} <a href={block.context.source.url}>{block.context.source.label}</a>
+              </p>
+            )}
             <a className="button" href="#form">
               {ui.getQuote}
             </a>

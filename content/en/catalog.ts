@@ -32,6 +32,8 @@ export interface AddedService extends Entry {
   price: string | null;
   priceConfirmed: boolean;
   priceDependsOn: string;
+  /** What others charge, with its source. */
+  priceContext?: PriceContext;
   title: string;
   description: string;
   h1: string;
@@ -48,9 +50,98 @@ export interface AddedService extends Entry {
   related: CatalogId[];
 }
 
+interface PriceContext {
+  text: string;
+  source: { label: string; url: string };
+}
+
 export type Section =
-  | { heading: string; intro?: string; parts: { title: string; text: string }[] }
+  | { heading: string; intro?: string; parts: ({ title: string; text: string } | { extra: ExtraId })[] }
   | { heading: string; intro?: string; head: string[]; rows: string[][] };
+
+const seoProjectPrices: PriceContext = {
+  text: "For comparison: in a survey of 439 SEO providers, the most common price for a one-time project was $2,501 to $5,000. That is what others charge, not our price.",
+  source: { label: "Ahrefs, updated August 2024", url: "https://ahrefs.com/blog/seo-pricing" },
+};
+
+/**
+ * Smaller services that get a section on another page and no page of their own.
+ * "draft" works the same way as above.
+ */
+export type ExtraId =
+  | "other-ad-platforms"
+  | "local-services-ads"
+  | "ad-tracking"
+  | "ad-creative"
+  | "writing-jobs"
+  | "business-profile"
+  | "ai-consulting"
+  | "youtube-seo"
+  | "website-design"
+  | "wordpress-sites";
+
+export const extras: Record<ExtraId, { status: Status; icon: IconName; title: string; text: Gated }> = {
+  "other-ad-platforms": {
+    status: "draft",
+    icon: "megaphone",
+    title: "Other ad platforms",
+    text: { needs: "otherAdPlatforms", text: (value) => `Besides Google, Facebook and Instagram, we run ads on ${value}. We suggest one only when your buyers are there.` },
+  },
+  "local-services-ads": {
+    status: "draft",
+    icon: "shield",
+    title: "Local Services Ads",
+    text: "Google's pay-per-lead ads for local trades and services. You need a public, verified Google Business Profile, and some trades need license or identity checks. We help you prepare the papers and manage the leads.",
+  },
+  "ad-tracking": {
+    status: "draft",
+    icon: "chart",
+    title: "Analytics and tracking",
+    text: "We check that calls, forms and orders are counted once, in Google Analytics and in the ad accounts. Without that, nobody knows which ad paid for itself.",
+  },
+  "ad-creative": {
+    status: "draft",
+    icon: "pen",
+    title: "Ad pictures and short video",
+    text: "We turn your photos and footage into ad pictures and short clips, with a few versions to compare. We do not film at your place.",
+  },
+  "writing-jobs": {
+    status: "draft",
+    icon: "pen",
+    title: "Blog, page, product and press release writing",
+    text: "One team writes all four, so they sound like one company. We write press releases for real news. We do not send them out to collect keyword links, because Google treats that as link spam.",
+  },
+  "business-profile": {
+    status: "draft",
+    icon: "search",
+    title: "Google Business Profile posts and fixes",
+    text: "We correct hours, categories and services, add photos and posts, and write draft replies to reviews. We never write or buy reviews.",
+  },
+  "ai-consulting": {
+    status: "draft",
+    icon: "bolt",
+    title: "AI consulting",
+    text: "A look at how your team works, and a short list of tasks where AI saves time, where it does not and what each would cost. You can build the list with us or with someone else.",
+  },
+  "youtube-seo": {
+    status: "draft",
+    icon: "search",
+    title: "YouTube SEO",
+    text: "Titles, descriptions, chapters and thumbnails for videos you already have, based on what people search for on YouTube.",
+  },
+  "website-design": {
+    status: "draft",
+    icon: "layout",
+    title: "Website design from zero",
+    text: "No old site to protect? Then we start with your buyers' questions, plan the pages and design around real text.",
+  },
+  "wordpress-sites": {
+    status: "draft",
+    icon: "code",
+    title: "WordPress",
+    text: "We redesign and build WordPress sites with as few plugins as we can, so there is less to update and less to break.",
+  },
+};
 
 const launch = {
   "shopify-seo": {
@@ -129,6 +220,13 @@ const launch = {
     keyword: "white label seo",
     line: "SEO work under your agency's name",
     column: "For agencies",
+  },
+  "lead-generation": {
+    name: "Ads and lead generation",
+    path: "/about/#ads",
+    status: "live",
+    icon: "megaphone",
+    line: "Leads from Google, Meta and outreach",
   },
   "customer-support": {
     name: "Customer support",
@@ -230,7 +328,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { q: "Can you move orders and customers?", a: "Yes, in most cases. Passwords cannot be moved." },
       { q: "What do you need from me?", a: "Admin access to both stores, your domain login and one person who can approve things." },
     ],
-    related: ["shopify-seo", "shopify-development", "product-upload"],
+    related: ["shopify-seo", "seo-migration", "shopify-development", "product-upload"],
   },
 
   "technical-seo": {
@@ -306,7 +404,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { q: "Do you change my live site directly?", a: "No. Changes are tested on a copy or theme duplicate first." },
       { q: "How soon will I see a change?", a: "Fixes can be checked at once. Google needs time to crawl the site again." },
     ],
-    related: ["audit", "shopify-seo", "website-maintenance"],
+    related: ["audit", "seo-migration", "shopify-seo", "website-maintenance"],
   },
 
   "email-marketing": {
@@ -686,7 +784,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { q: "Do visitors know it is a bot?", a: "Yes. We always say so." },
       { q: "Do I need a custom bot?", a: "Usually not at the start." },
     ],
-    related: ["automation", "customer-support", "ai-search"],
+    related: ["ai-agents", "automation", "customer-support"],
   },
 
   "white-label-ppc": {
@@ -805,6 +903,8 @@ export const added: Record<AddedServiceId, AddedService> = {
           { title: "LinkedIn", text: "Posts for B2B firms, written from what you know, in the voice of a person at your company." },
           { title: "Pinterest", text: "Pins that link to your products. It suits home, fashion, food and craft." },
           { title: "Short video", text: "We cut and caption clips from footage you send. One clip can serve several platforms." },
+          { extra: "youtube-seo" },
+          { extra: "ad-creative" },
           {
             title: "Customer-style video",
             text: "Videos that look like a customer filmed them. If a creator is paid or gets the product free, the post says so. We never pass an actor off as a real customer.",
@@ -915,7 +1015,463 @@ export const added: Record<AddedServiceId, AddedService> = {
       { q: "How long does it take?", a: "Usually months. It depends on your site and rivals." },
       { q: "Will you use AI for product text?", a: "As a draft at most. A person checks every fact." },
     ],
-    related: ["shopify-seo", "technical-seo", "ecommerce-cro"],
+    related: ["shopify-seo", "technical-seo", "ecommerce-cro", "international-seo"],
+  },
+
+  "seo-migration": {
+    name: "SEO migration",
+    path: "/services/seo-migration/",
+    status: "draft",
+    icon: "shield",
+    keyword: "seo migration services",
+    line: "Change domain or design without losing pages",
+    column: "SEO",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on how many addresses change, how many of them get visits and who puts the redirects in place.",
+    priceContext: seoProjectPrices,
+    title: "SEO Migration Services",
+    description: "New domain, redesign or new platform? We list your pages, map every redirect, check launch day and watch your traffic for 30 days.",
+    h1: "SEO migration services",
+    answer:
+      "We protect your search traffic when a site gets a new domain, a new design or a new platform. We list your pages, map old addresses to new ones, check everything on launch day and watch the numbers for 30 days.",
+    instead: { text: "Do you want us to move the store itself to Shopify? See", to: "shopify-migration" },
+    whoFor: [
+      "Firms that change their name or domain",
+      "Sites that get a new design with new addresses",
+      "Teams whose developer moves the site and wants someone to own the SEO part",
+    ],
+    included: [
+      "A list of every page on the old site",
+      "The pages that bring visits and links, marked",
+      "A redirect map, old address to new address",
+      "Checks on the test site before launch",
+      "Launch-day checks",
+      "A 30-day watch with a short report each week",
+    ],
+    excluded: ["Building or designing the new site", "Moving products, orders or customers", "Domain and hosting fees", "New page text, unless we quote it"],
+    sections: [
+      {
+        heading: "Which kind of move is yours?",
+        head: ["Move", "What usually goes wrong", "What we do"],
+        rows: [
+          ["New domain", "Old addresses all point to the new home page", "Send each page to its own match and tell Google in Search Console"],
+          ["Redesign", "Pages that rank are cut because nobody checked", "Mark the pages to keep before anyone designs"],
+          ["New platform", "Every address changes shape", "Build redirect rules and test them on the full list"],
+          ["Two sites into one", "Two pages compete for one topic", "Pick the stronger page and redirect the other"],
+        ],
+      },
+      {
+        heading: "Launch-day checks",
+        parts: [
+          { title: "Can Google get in?", text: "Test sites are often blocked on purpose. We check that the block is gone, because it is easy to forget and expensive to miss." },
+          { title: "Does each redirect land?", text: "We run the whole list. Each old address should reach its final page in one step." },
+          { title: "Are the basics still there?", text: "Titles, main headings, canonical addresses, structured data, the sitemap and your analytics." },
+        ],
+      },
+      {
+        heading: "What Google says about moves",
+        parts: [
+          {
+            title: "Change one thing at a time",
+            text: "Google's guide suggests moving first and redesigning later, or the other way round. If you must do both at once, we plan for more checks.",
+          },
+          { title: "Keep the redirects", text: "Google advises keeping them for as long as you can, and generally for at least a year." },
+          { title: "Expect some movement", text: "Rankings can go up and down while Google reads the new addresses. For a medium site that can take a few weeks or more." },
+        ],
+      },
+    ],
+    steps: [
+      { title: "List the pages", text: "We combine a crawl, your sitemap, Search Console and your analytics." },
+      { title: "Map the redirects", text: "Each old address gets the closest new page. You approve the map." },
+      { title: "Check the test site", text: "We look for missing pages, lost text and blocked sections." },
+      { title: "Launch day", text: "We run the checks as soon as the new site is up." },
+      { title: "Watch for 30 days", text: "We follow errors, indexed pages and visits, and fix what we find." },
+    ],
+    faqs: [
+      { q: "What is an SEO migration?", a: "The search part of a site move. It makes sure that visitors and Google find the new page when they ask for the old one." },
+      { q: "Will my traffic drop?", a: "It can move for some weeks, even when everything is done well. Good redirects and kept content lower the risk. Nobody can promise zero change." },
+      { q: "When should I bring you in?", a: "Before the new site is designed. Pages are easy to keep at that point and hard to bring back later." },
+      { q: "We already launched and lost traffic. Can you help?", a: "Often. We compare the old pages with the new site and look for missing redirects, blocked pages and lost text. What we can recover depends on what is left of the old site." },
+      { q: "Can our own developer add the redirects?", a: "Yes. We hand over the map in the format they need and test it after they are done." },
+    ],
+    related: ["shopify-migration", "technical-seo", "website-redesign", "audit"],
+  },
+
+  "international-seo": {
+    name: "International SEO",
+    path: "/services/international-seo/",
+    status: "draft",
+    icon: "globe",
+    keyword: "international seo services",
+    line: "The right page for each country and language",
+    column: "SEO",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on how many countries and languages you serve and how much text each one needs.",
+    priceContext: seoProjectPrices,
+    title: "International SEO Services",
+    description: "Country and language pages, hreflang, local currency and local keywords, with text checked by someone who speaks the language.",
+    h1: "International SEO services",
+    answer:
+      "International SEO helps each visitor find the page made for their country and language. We plan the addresses, set up hreflang, research local searches and have the text checked by someone who speaks the language.",
+    whoFor: [
+      "Stores that ship to more than one country",
+      "Firms whose UK buyers land on the US page",
+      "Sites that added a translation and got no visits from it",
+    ],
+    included: [
+      "A plan for countries, languages and addresses",
+      "Hreflang setup and testing",
+      "Local keyword research for each market",
+      "Advice on currency, delivery and return details",
+      "A native check of the text",
+      "A report by country",
+    ],
+    excluded: ["Languages that nobody on our team can check", "Legal or tax advice for each country", "Paid translation software", "Local offices or addresses you do not have"],
+    sections: [
+      {
+        heading: "How to set up the addresses",
+        head: ["Option", "Example", "Good to know"],
+        rows: [
+          ["Folders", "store.com/uk/", "One site to run. A good start for most small firms"],
+          ["Subdomains", "uk.store.com", "Easy to host apart, and more to look after"],
+          ["Country domains", "store.co.uk", "A clear signal for one country, and each site needs its own work"],
+        ],
+      },
+      {
+        heading: "What hreflang does",
+        parts: [
+          { title: "It connects versions of a page", text: "Hreflang tells Google that two pages are the same page for different countries or languages. It helps Google show the right one. It does not make a page rank higher by itself." },
+          { title: "It only works in pairs", text: "Every version has to list itself and all the others. If one page forgets to link back, Google may ignore the tags. We test the full set." },
+        ],
+      },
+      {
+        heading: "Same language, different buyers",
+        parts: [
+          { title: "UK and US English", text: "People in the UK search for trainers and sofas, and people in the US search for sneakers and couches. Prices, sizes, delivery and return rules differ too. A copy with a new currency sign is not enough." },
+          { title: "No forced redirects", text: "Google advises against sending visitors to another version by guessing where they are. We add a clear link to the other version and let people choose." },
+        ],
+      },
+      {
+        heading: "Languages we can check",
+        parts: [{ title: "Only what we can read", text: "We do not publish text in a language that nobody on the team can check. A page with odd wording costs you more trust than no page." }],
+      },
+    ],
+    steps: [
+      { title: "Pick the markets", text: "We look at where visits and orders already come from." },
+      { title: "Plan the addresses", text: "You get one structure that still works when you add the next country." },
+      { title: "Research local searches", text: "We start from what people type there, not from a translation." },
+      { title: "Write and check", text: "A person who speaks the language reads every page." },
+      { title: "Set up hreflang", text: "We test every pair before and after launch." },
+      { title: "Report by country", text: "You see each market on its own." },
+    ],
+    faqs: [
+      { q: "What are international SEO services?", a: "Work that helps search engines show each visitor the version of your site made for their country or language." },
+      { q: "Do I need a separate domain for each country?", a: "Usually not. Folders on one domain are easier to run. A country domain makes sense when you have a team and budget for that market." },
+      { q: "Can I use automatic translation?", a: "As a first draft at most. A person who speaks the language has to correct it before it goes live." },
+      { q: "Which languages can you work in?", a: { needs: "nativeLanguages", text: (value) => `We can check text in ${value}.` } },
+      { q: "Do I need hreflang for the UK and the USA?", a: "If you have a page for each, yes. Both are in English, so the tags help Google tell them apart." },
+    ],
+    related: ["ecommerce-seo", "technical-seo", "shopify-seo", "audit"],
+  },
+
+  "b2b-saas-seo": {
+    name: "B2B and SaaS SEO",
+    path: "/services/b2b-saas-seo/",
+    status: "draft",
+    icon: "briefcase",
+    keyword: "b2b seo agency",
+    line: "Pages that lead to demo requests",
+    column: "SEO",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on how many pages you need, how technical the topic is and how much your own experts can help.",
+    priceContext: seoProjectPrices,
+    title: "B2B and SaaS SEO Agency",
+    description: "SEO for software and B2B firms with a long buying time: comparison pages, use-case pages and demo requests as the goal.",
+    h1: "B2B and SaaS SEO agency",
+    answer:
+      "We do SEO for software and B2B firms whose buyers take weeks or months to decide. We build comparison pages, use-case pages and clear answers, and we measure demo requests, not only visits.",
+    instead: { text: "Do you need leads from ads or outreach? See", to: "lead-generation" },
+    whoFor: [
+      "SaaS firms that get blog visits and few demo requests",
+      "B2B firms where several people have to agree before buying",
+      "Founders who still write every page themselves",
+    ],
+    included: [
+      "A map of what buyers search at each stage",
+      "Comparison and alternative pages",
+      "Use-case and industry pages, where you have something real to say",
+      "Interviews with your team, so the text is right",
+      "Technical fixes",
+      "Tracking of demo requests by page",
+    ],
+    excluded: ["Bought contact lists", "Cold calls", "Paid links", "Invented reviews or ratings on comparison pages"],
+    sections: [
+      {
+        heading: "Pages that help a long decision",
+        head: ["Page", "The question it answers"],
+        rows: [
+          ["Use case", "Can this solve my problem, in my kind of firm?"],
+          ["Comparison", "How does it differ from the tool I already know?"],
+          ["Alternative", "I want to leave my current tool. What else is there?"],
+          ["Integration", "Does it work with what we already use?"],
+          ["Pricing", "Can I take a number to my boss?"],
+          ["Security and setup", "What will our IT team ask?"],
+        ],
+      },
+      {
+        heading: "Fair comparison pages",
+        parts: [
+          { title: "Say where the other tool is better", text: "Buyers check. A page that admits one real weakness is easier to believe than a table where you win every row. We date the facts and link to the source." },
+        ],
+      },
+      {
+        heading: "Demo requests as the goal",
+        parts: [
+          { title: "Visits are a step, not the result", text: "A page with 50 visits and three demo requests beats one with 5,000 visits and none. We set up tracking so you can see which page the request came from." },
+          { title: "Your sales team has the best keywords", text: "We ask them what buyers say in calls. Those questions often have few searches and strong intent." },
+        ],
+      },
+    ],
+    steps: [
+      { title: "Talk to sales", text: "We collect the real questions and objections." },
+      { title: "Map the stages", text: "From the first problem to the final comparison." },
+      { title: "Fix what blocks you", text: "Technical problems and pages that compete with each other." },
+      { title: "Write near the sale first", text: "Comparison, use-case and pricing pages before general articles." },
+      { title: "Measure requests", text: "Each month you see which pages led to a demo." },
+    ],
+    faqs: [
+      { q: "How is B2B SEO different?", a: "Fewer people search, each sale is worth more and several people decide. Pages have to help a buyer convince colleagues." },
+      { q: "How long does SaaS SEO take?", a: "Usually months, and the buying time comes on top. Pages close to the decision tend to show results first." },
+      { q: "Do you write about technical products?", a: "Yes, with help from your experts. We interview them, write the draft and they check the facts." },
+      { q: "Should we name competitors on our site?", a: "You can, if the facts are correct, dated and fair. Ask your lawyer if you are unsure about a trademark." },
+      { q: "Do you promise a number of demos?", a: "No. We show which pages bring requests and work on more of those." },
+    ],
+    related: ["technical-seo", "ai-search", "audit", "lead-generation"],
+  },
+
+  "ai-agents": {
+    name: "AI agents",
+    path: "/services/ai-agent-development/",
+    status: "draft",
+    icon: "robot",
+    keyword: "ai agent development services",
+    line: "Software that does small tasks, with your approval",
+    column: "AI",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on the task, how many systems the agent has to reach and how much checking it needs. Tool and usage fees are separate.",
+    title: "AI Agent Development Services",
+    description: "Small AI agents for small firms: one task at a time, with human approval, a log of every action and clear limits.",
+    h1: "AI agent development services",
+    answer:
+      "We build small AI agents that do one task for you, such as sorting enquiries or preparing a report. A person approves what matters, every action is logged and the agent has clear limits. We work with small firms, not large enterprises.",
+    instead: { text: "Do you want something that answers questions from visitors? See", to: "ai-chatbots" },
+    whoFor: [
+      "Small firms with one task that eats hours every week",
+      "Teams that copy the same data between two or three tools",
+      "Owners who want to try an agent on something low-risk first",
+    ],
+    included: [
+      "A check of whether you need an agent at all",
+      "One task, written down step by step",
+      "Links to the tools the task needs",
+      "Human approval before anything is sent, paid or deleted",
+      "A log of every action",
+      "Limits on access, spending and number of actions",
+    ],
+    excluded: ["Tool and usage fees", "Agents that send cold messages", "Decisions about hiring, credit, health or law", "Large systems that need a software company"],
+    sections: [
+      {
+        heading: "Agent, chatbot or simple automation?",
+        head: ["Tool", "What it does", "Pick it when"],
+        rows: [
+          ["Simple automation", "Follows fixed rules", "The steps are always the same. It is cheaper and easier to trust"],
+          ["Chatbot", "Answers questions", "Visitors ask the same things again and again"],
+          ["AI agent", "Does a task and chooses the next step", "The input differs each time and needs some judgment"],
+        ],
+      },
+      {
+        heading: "Three small tasks to start with",
+        parts: [
+          { title: "Sort new enquiries", text: "The agent reads each message, adds a label, looks up the sender in your CRM and writes a draft reply. A person reads the draft and presses send." },
+          { title: "Check product data", text: "The agent compares a supplier's file with your store and lists missing sizes, odd prices and empty fields. You decide what to change." },
+          { title: "Prepare the weekly report", text: "The agent collects numbers from your tools and writes a first summary with a link to each source. You correct it before it goes out." },
+        ],
+      },
+      {
+        heading: "How we keep it under control",
+        parts: [
+          { title: "Approval", text: "Anything that reaches a customer, spends money or deletes data waits for a person." },
+          { title: "Logs", text: "You can see what the agent read, what it did and when. If something goes wrong, you can trace it." },
+          { title: "Limits", text: "The agent gets access to the tools it needs and nothing else. It stops when it reaches a set number of actions or a set cost." },
+          { title: "What can still go wrong", text: "Agents make mistakes, and text from outside can try to trick them. That is why we start with tasks where a mistake is cheap." },
+        ],
+      },
+    ],
+    steps: [
+      { title: "Pick one task", text: "We look for one that is frequent, dull and low-risk." },
+      { title: "Write it down", text: "If the steps are not clear to a person, an agent will not guess them." },
+      { title: "Build a small version", text: "It works on copies of your data first." },
+      { title: "Test on old cases", text: "We compare its work with what your team did." },
+      { title: "Run with approval", text: "A person checks every action in the first weeks." },
+      { title: "Review", text: "We read the log and decide what to loosen, fix or stop." },
+    ],
+    faqs: [
+      { q: "What is an AI agent?", a: "Software that uses an AI model to carry out a task in several steps, with access to tools such as your inbox or CRM." },
+      { q: "What is the difference between an agent and a chatbot?", a: "A chatbot answers questions. An agent does things, so it needs tighter limits." },
+      { q: "Can it act without a person?", a: "For harmless steps, yes. Anything that sends, pays or deletes waits for approval." },
+      { q: "Is my data safe?", a: "We limit what the agent can open and tell you which outside services see the data before we connect them. No system is free of risk." },
+      { q: "Will it replace my staff?", a: "That is not the aim. It takes over parts of a task, and a person still has to check the work." },
+    ],
+    related: ["ai-chatbots", "automation", "customer-support"],
+  },
+
+  "website-redesign": {
+    name: "Website redesign",
+    path: "/services/website-redesign/",
+    status: "draft",
+    icon: "layout",
+    keyword: "website redesign services",
+    line: "Keep what ranks and fix what confuses",
+    column: "Store and website",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on the number of page types, how much text changes and which platform the site runs on.",
+    title: "Website Redesign Services",
+    description: "A new design that keeps the pages people already find, fixes what confuses visitors and moves old addresses safely.",
+    h1: "Website redesign services",
+    answer:
+      "We redesign websites without throwing away what works. We keep the pages people already find, fix the parts that confuse visitors and move old addresses safely. You approve the design before we build it.",
+    instead: { text: "Is another team designing the site? For the traffic part only, see", to: "seo-migration" },
+    whoFor: [
+      "Sites that look dated and still bring enquiries",
+      "Firms whose visitors call to ask what is already on the site",
+      "Owners who cannot change a page without a developer",
+    ],
+    included: [
+      "A review of what visitors use and what they skip",
+      "A list of pages to keep, merge or remove",
+      "Design for phone and desktop",
+      "Build and testing",
+      "Redirects for every address that changes",
+      "A short handover so your team can edit pages",
+    ],
+    excluded: ["Logo and brand design", "Photography and video", "Hosting and domain fees", "Paid themes, plugins and fonts"],
+    sections: [
+      {
+        heading: "Keep, fix or remove?",
+        head: ["What we find", "What we do"],
+        rows: [
+          ["A page that ranks and brings enquiries", "Keep the address, the topic and the main text. Change the layout with care"],
+          ["A page that ranks and confuses people", "Keep the address and rewrite the unclear part"],
+          ["Two pages on one topic", "Merge them and redirect the weaker one"],
+          ["A page nobody visits or needs", "Remove it, and redirect it if there is a close match"],
+        ],
+      },
+      {
+        heading: "What usually confuses visitors",
+        parts: [
+          { title: "They cannot tell what you do", text: "The first screen should say what you sell, for whom and what to do next." },
+          { title: "The menu uses your words, not theirs", text: "Internal names for departments and packages mean nothing to a new visitor." },
+          { title: "The next step is hidden", text: "Each page needs one clear action, on a phone too." },
+        ],
+      },
+      { heading: "New sites and WordPress", parts: [{ extra: "website-design" }, { extra: "wordpress-sites" }] },
+    ],
+    steps: [
+      { title: "Review the old site", text: "We look at visits, enquiries, searches and the questions your staff hear." },
+      { title: "Decide page by page", text: "You see what stays, what merges and what goes." },
+      { title: "Design the key pages", text: "Real text goes in from the start, so the design fits it." },
+      { title: "Build and test", text: "We test on phones, by keyboard and on slow connections." },
+      { title: "Move the addresses", text: "Redirects are ready before launch." },
+      { title: "Launch and check", text: "We test forms, links and redirects on the live site." },
+    ],
+    faqs: [
+      { q: "Will a redesign hurt my SEO?", a: "It can, if pages, text or addresses disappear without a plan. We mark what brings visits before any design work starts." },
+      { q: "How long does a website redesign take?", a: "It depends on the number of page types and how fast you can approve. You get dates with the quote." },
+      { q: "Can I keep my platform?", a: "Often, yes. We only suggest a change if the platform is what holds you back." },
+      { q: "Do I have to write the text?", a: "No. We can rewrite it from your current pages and a call with you. You check the facts." },
+      { q: "Do I need a full redesign?", a: "Not always. If a few pages cause the trouble, fixing those costs less. We tell you if that is the case." },
+    ],
+    related: ["seo-migration", "website-maintenance", "ecommerce-cro", "audit"],
+  },
+
+  "google-shopping": {
+    name: "Google Shopping",
+    path: "/services/google-shopping-ads/",
+    status: "draft",
+    icon: "tag",
+    keyword: "google shopping agency",
+    line: "Product feed fixes and Shopping campaigns",
+    column: "Ads and email",
+    price: null,
+    priceConfirmed: false,
+    priceDependsOn: "The price depends on how many products you sell, the state of your product feed and how many countries you advertise in. You pay Google for the ads.",
+    title: "Google Shopping Ads Management",
+    description: "Product feed fixes, Merchant Center problems, product groups and profit per product for stores that sell with Google Shopping ads.",
+    h1: "Google Shopping ads management",
+    answer:
+      "We run Google Shopping ads for online stores. We fix the product feed, clear Merchant Center problems, group products by what they earn and look at profit per product, not only sales.",
+    instead: { text: "Do you want text ads on search results? See", to: "google-ads" },
+    whoFor: [
+      "Stores with products refused in Merchant Center",
+      "Owners whose ads bring sales and no profit",
+      "Shops where a few products use up most of the budget",
+    ],
+    included: [
+      "A check of Merchant Center and your product feed",
+      "Better product titles, types and details in the feed",
+      "Fixes for refused products",
+      "Product groups based on margin and sales",
+      "Weekly checks of searches and spend",
+      "A monthly report with profit by product group",
+    ],
+    excluded: ["Ad spend", "Product photos", "Feed app fees", "A promise that Google will lift a suspension"],
+    sections: [
+      {
+        heading: "Common Merchant Center problems",
+        head: ["Problem", "What we check"],
+        rows: [
+          ["The price does not match", "The feed, the product page and the structured data must show the same price and currency. Google may refuse the product, and repeated problems can lead to a suspension"],
+          ["Missing product codes", "Barcodes and brand names, where the maker gives them"],
+          ["Wrong stock", "How often the feed updates, and what happens when an item sells out"],
+          ["Unclear delivery or returns", "Whether the store and Merchant Center say the same thing"],
+          ["Account suspended", "What the notice says, what is wrong on the site, and a fix before anyone asks for a review"],
+        ],
+      },
+      {
+        heading: "Profit per product",
+        parts: [
+          { title: "Sales can hide a loss", text: "Take a product that sells for $40 and costs $25 to buy, pack and send. It leaves $15. If the ad cost per sale is $18, each order loses $3. This is an example, not a client result." },
+          { title: "Group by what you keep", text: "Products with a good margin get room to spend. Products with a thin margin get a tighter limit, or none." },
+        ],
+      },
+      {
+        heading: "Shopping and Performance Max",
+        parts: [
+          { title: "Two ways to show products", text: "Standard Shopping gives you more control over searches and products. Performance Max also shows ads on YouTube, Gmail and other places, and Google decides more of it. We pick one for each product group and tell you why." },
+        ],
+      },
+    ],
+    steps: [
+      { title: "Check the feed", text: "We compare it with your store and list what is wrong." },
+      { title: "Fix Merchant Center", text: "Refused products and account problems come first." },
+      { title: "Get your costs", text: "You share margins, so we can judge profit." },
+      { title: "Group the products", text: "By margin, price and past sales." },
+      { title: "Run and check weekly", text: "We block searches that waste money and move the budget." },
+      { title: "Report monthly", text: "What you spent, what sold and what was left." },
+    ],
+    faqs: [
+      { q: "What does a Google Shopping agency do?", a: "It looks after your product feed, Merchant Center account and Shopping campaigns." },
+      { q: "Why are my products disapproved?", a: "Common reasons are a price that does not match the page, missing product codes and unclear delivery or return details. Merchant Center names the reason for each product." },
+      { q: "Can you fix a suspended account?", a: "We can find the likely cause, fix the site and prepare the review request. Google makes the decision." },
+      { q: "Do I need to share my margins?", a: "It helps a lot. Without them we can only judge sales, not profit." },
+      { q: "Does it work with Shopify?", a: "Yes. Shopify can send products to Merchant Center through an app. We check what arrives there." },
+    ],
+    related: ["google-ads", "ecommerce-cro", "product-upload"],
   },
 };
 
@@ -925,22 +1481,29 @@ export const catalog: Record<CatalogId, Entry> = {
   "ecommerce-seo": added["ecommerce-seo"],
   "technical-seo": added["technical-seo"],
   audit: launch.audit,
+  "seo-migration": added["seo-migration"],
+  "international-seo": added["international-seo"],
+  "b2b-saas-seo": added["b2b-saas-seo"],
   "local-seo": launch["local-seo"],
   "ai-search": launch["ai-search"],
   "ai-chatbots": added["ai-chatbots"],
+  "ai-agents": added["ai-agents"],
   automation: launch.automation,
   "google-ads": launch["google-ads"],
+  "google-shopping": added["google-shopping"],
   "meta-ads": launch["meta-ads"],
   "email-marketing": added["email-marketing"],
   "social-media": added["social-media"],
   "shopify-development": added["shopify-development"],
   "shopify-migration": added["shopify-migration"],
   "ecommerce-cro": added["ecommerce-cro"],
+  "website-redesign": added["website-redesign"],
   "website-maintenance": added["website-maintenance"],
   "product-upload": launch["product-upload"],
   "white-label": launch["white-label"],
   "white-label-ppc": added["white-label-ppc"],
   "customer-support": launch["customer-support"],
+  "lead-generation": launch["lead-generation"],
 };
 
 export const problems: { text: string; to: CatalogId }[] = [
