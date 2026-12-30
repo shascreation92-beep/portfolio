@@ -88,55 +88,55 @@ export const extras: Record<ExtraId, { status: Status; icon: IconName; title: st
     text: { needs: "otherAdPlatforms", text: (value) => `Besides Google, Facebook and Instagram, we run ads on ${value}. We suggest one only when your buyers are there.` },
   },
   "local-services-ads": {
-    status: "draft",
+    status: "live",
     icon: "shield",
     title: "Local Services Ads",
     text: "Google's pay-per-lead ads for local trades and services. You need a public, verified Google Business Profile, and some trades need license or identity checks. We help you prepare the papers and manage the leads.",
   },
   "ad-tracking": {
-    status: "draft",
+    status: "live",
     icon: "chart",
     title: "Analytics and tracking",
     text: "We check that calls, forms and orders are counted once, in Google Analytics and in the ad accounts. Without that, nobody knows which ad paid for itself.",
   },
   "ad-creative": {
-    status: "draft",
+    status: "live",
     icon: "pen",
     title: "Ad pictures and short video",
     text: "We turn your photos and footage into ad pictures and short clips, with a few versions to compare. We do not film at your place.",
   },
   "writing-jobs": {
-    status: "draft",
+    status: "live",
     icon: "pen",
     title: "Blog, page, product and press release writing",
     text: "One team writes all four, so they sound like one company. We write press releases for real news. We do not send them out to collect keyword links, because Google treats that as link spam.",
   },
   "business-profile": {
-    status: "draft",
+    status: "live",
     icon: "search",
     title: "Google Business Profile posts and fixes",
     text: "We correct hours, categories and services, add photos and posts, and write draft replies to reviews. We never write or buy reviews.",
   },
   "ai-consulting": {
-    status: "draft",
+    status: "live",
     icon: "bolt",
     title: "AI consulting",
     text: "A look at how your team works, and a short list of tasks where AI saves time, where it does not and what each would cost. You can build the list with us or with someone else.",
   },
   "youtube-seo": {
-    status: "draft",
+    status: "live",
     icon: "search",
     title: "YouTube SEO",
     text: "Titles, descriptions, chapters and thumbnails for videos you already have, based on what people search for on YouTube.",
   },
   "website-design": {
-    status: "draft",
+    status: "live",
     icon: "layout",
     title: "Website design from zero",
     text: "No old site to protect? Then we start with your buyers' questions, plan the pages and design around real text.",
   },
   "wordpress-sites": {
-    status: "draft",
+    status: "live",
     icon: "code",
     title: "WordPress",
     text: "We redesign and build WordPress sites with as few plugins as we can, so there is less to update and less to break.",
@@ -243,7 +243,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "shopify-migration": {
     name: "Shopify migration",
     path: "/services/shopify-migration/",
-    status: "draft",
+    status: "live",
     icon: "move",
     keyword: "shopify migration services",
     line: "Move your store and keep your traffic safe",
@@ -334,7 +334,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "technical-seo": {
     name: "Technical SEO",
     path: "/services/technical-seo/",
-    status: "draft",
+    status: "live",
     icon: "tool",
     keyword: "technical seo services",
     line: "Crawling, speed and duplicate pages, fixed",
@@ -410,7 +410,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "email-marketing": {
     name: "Email and Klaviyo",
     path: "/services/ecommerce-email-marketing/",
-    status: "draft",
+    status: "live",
     icon: "mail",
     keyword: "ecommerce email marketing agency",
     line: "Welcome, cart and repeat-order emails",
@@ -496,7 +496,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "ecommerce-cro": {
     name: "Conversion rate (CRO)",
     path: "/services/ecommerce-cro/",
-    status: "draft",
+    status: "live",
     icon: "chart",
     keyword: "ecommerce conversion rate optimization services",
     line: "Turn more visitors into buyers",
@@ -578,7 +578,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "shopify-development": {
     name: "Shopify development",
     path: "/services/shopify-development/",
-    status: "draft",
+    status: "live",
     icon: "code",
     keyword: "custom shopify development services",
     line: "Theme changes, sections and speed fixes",
@@ -639,7 +639,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "website-maintenance": {
     name: "Maintenance",
     path: "/services/website-maintenance/",
-    status: "draft",
+    status: "live",
     icon: "shield",
     keyword: "website maintenance services",
     line: "Monthly checks, updates and small fixes",
@@ -717,7 +717,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "ai-chatbots": {
     name: "AI chatbots",
     path: "/services/ai-chatbot-development/",
-    status: "draft",
+    status: "live",
     icon: "answer",
     keyword: "ai chatbot development services",
     line: "Answers from your own content, day and night",
@@ -790,7 +790,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "white-label-ppc": {
     name: "White label PPC",
     path: "/services/white-label-ppc/",
-    status: "draft",
+    status: "live",
     icon: "megaphone",
     keyword: "white label ppc",
     line: "Google and Meta ads under your brand",
@@ -865,7 +865,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "social-media": {
     name: "Social media",
     path: "/services/social-media-management/",
-    status: "draft",
+    status: "live",
     icon: "share",
     keyword: "social media management services",
     line: "Posts, short videos and replies each month",
@@ -941,7 +941,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "ecommerce-seo": {
     name: "E-commerce SEO",
     path: "/services/ecommerce-seo/",
-    status: "draft",
+    status: "live",
     icon: "search",
     keyword: "ecommerce seo services",
     line: "For stores that are not on Shopify",
@@ -1021,7 +1021,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "seo-migration": {
     name: "SEO migration",
     path: "/services/seo-migration/",
-    status: "draft",
+    status: "live",
     icon: "shield",
     keyword: "seo migration services",
     line: "Change domain or design without losing pages",
@@ -1179,7 +1179,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "b2b-saas-seo": {
     name: "B2B and SaaS SEO",
     path: "/services/b2b-saas-seo/",
-    status: "draft",
+    status: "live",
     icon: "briefcase",
     keyword: "b2b seo agency",
     line: "Pages that lead to demo requests",
@@ -1255,7 +1255,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "ai-agents": {
     name: "AI agents",
     path: "/services/ai-agent-development/",
-    status: "draft",
+    status: "live",
     icon: "robot",
     keyword: "ai agent development services",
     line: "Software that does small tasks, with your approval",
@@ -1332,7 +1332,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "website-redesign": {
     name: "Website redesign",
     path: "/services/website-redesign/",
-    status: "draft",
+    status: "live",
     icon: "layout",
     keyword: "website redesign services",
     line: "Keep what ranks and fix what confuses",
@@ -1402,7 +1402,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "google-shopping": {
     name: "Google Shopping",
     path: "/services/google-shopping-ads/",
-    status: "draft",
+    status: "live",
     icon: "tag",
     keyword: "google shopping agency",
     line: "Product feed fixes and Shopping campaigns",
