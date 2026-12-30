@@ -9,9 +9,6 @@ import { NewsletterForm } from "./NewsletterForm";
 function Logo() {
   return (
     <span className="logo">
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-        <path d="M5 27V13a8 8 0 0 1 8-8h6a8 8 0 0 1 0 16h-6" fill="none" stroke="currentColor" strokeWidth="6" />
-      </svg>
       {site.name}
     </span>
   );
@@ -33,7 +30,7 @@ export function Header({ ui, path }: { ui: Ui; path: string }) {
         <nav className="wide-nav" aria-label={ui.mainNav}>
           {links}
         </nav>
-        <a className="button quiet" href="/contact/">
+        <a className="button brand" href="/contact/">
           {ui.navButton}
         </a>
         <details className="small-nav">
@@ -93,6 +90,7 @@ export function Footer({ ui }: { ui: Ui }) {
         </nav>
         <NewsletterForm text={ui.newsletter} sending={ui.form.sending} />
       </div>
+      <div className="wordmark" aria-hidden="true" data-name={site.name} />
     </footer>
   );
 }

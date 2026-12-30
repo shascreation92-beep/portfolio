@@ -209,6 +209,23 @@ export const questions = {
     q: "Who will work on my account?",
     a: { needs: "accountLead", text: (value) => value },
   },
+  adsAndLeads: {
+    q: "Can you run paid ads and lead generation together?",
+    a: "Yes. Google Search ads reach people who are ready to buy. Meta ads on Facebook and Instagram build interest. Landing pages and follow-up turn both into enquiries.",
+  },
+  automation: {
+    q: "What does AI automation for a business look like?",
+    a: "Repeat work done by tools such as n8n, Make, Zapier and AI agents. They can sort new enquiries, update your CRM, send SMS or WhatsApp alerts, copy data between sheets and build reports.",
+  },
+  remoteStaff: {
+    q: "How do virtual assistants and calling agents work?",
+    a: "We provide trained remote staff and manage them for you. Assistants handle your email and calendar. Calling agents dial leads or answer your support line. You get a daily report.",
+  },
+  specialists: {
+    q: "How does your team cover so many skills?",
+    a: "The work is split by skill: search, paid ads, websites and automation, content, assistants, and calling and data. A specialist looks after each part.",
+    claim: "specialistPerSkill",
+  },
   ownership: {
     q: "Who owns the website, ad accounts and data?",
     a: "You do. Everything is in your name.",

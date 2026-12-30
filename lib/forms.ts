@@ -14,7 +14,7 @@ const url: FieldRule = { name: "url", type: "url", required: true, max: 300 };
 const optionalMessage: FieldRule = { name: "message", type: "textarea", required: false, max: 3000 };
 const requiredMessage: FieldRule = { ...optionalMessage, required: true };
 
-export const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "not-sure"] as const;
+export const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "ads", "web", "content", "assistants", "calling", "not-sure"] as const;
 
 export const forms = {
   "site-review": [name, email, url, optionalMessage],
@@ -32,7 +32,13 @@ export const forms = {
   ],
   plan: [name, email, { name: "plan", type: "select", required: true, max: 40, options: planOptions }, url, optionalMessage],
   call: [name, email, { name: "callTime", type: "text", required: true, max: 150 }, { ...url, required: false }, optionalMessage],
-  contact: [name, email, { ...url, required: false }, requiredMessage],
+  contact: [
+    name,
+    email,
+    { name: "plan", type: "select", required: false, max: 40, options: planOptions },
+    { ...url, required: false },
+    requiredMessage,
+  ],
 } as const satisfies Record<string, readonly FieldRule[]>;
 
 export type FormId = keyof typeof forms;

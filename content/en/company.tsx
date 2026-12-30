@@ -4,6 +4,7 @@ import { isPreview, site } from "@/config/site";
 import { priceIsVisible } from "@/lib/prices";
 import type { Page } from "../types";
 import { questions as q } from "./questions";
+import { serviceLines } from "./services";
 
 const allServices: ServiceId[] = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload"];
 
@@ -37,6 +38,7 @@ export const pricing: Page = {
         ["You do not know what is wrong yet", <a key="audit" href="/services/seo-audit/">SEO audit</a>],
         ["AI tools name your competitors and not you", <a key="ai" href="/services/ai-search-optimization/">Answer engine optimization</a>],
         ["You have a sheet of products to add", <a key="up" href="/services/shopify-product-upload/">Shopify product upload</a>],
+        ["You want ads, a website, content, assistants or calling agents", <a key="all" href="/about/#services">All services, quoted per job</a>],
       ],
     },
     {
@@ -176,10 +178,36 @@ export const about: Page = {
         <>
           <p>{site.summary}</p>
           <p>
-            We chose a short list on purpose. An agency that offers everything is hard to check. You can read exactly what we do on the{" "}
-            <a href="/services/shopify-seo/">Shopify SEO</a>, <a href="/services/white-label-seo/">white label SEO</a>, <a href="/services/seo-audit/">audit</a>,{" "}
-            <a href="/services/ai-search-optimization/">AI search</a> and <a href="/services/shopify-product-upload/">product upload</a> pages.
+            SEO for online stores and agencies is our main work, and it has its own pages: <a href="/services/shopify-seo/">Shopify SEO</a>,{" "}
+            <a href="/services/white-label-seo/">white label SEO</a>, <a href="/services/seo-audit/">audits</a>,{" "}
+            <a href="/services/ai-search-optimization/">AI search</a> and <a href="/services/shopify-product-upload/">product upload</a>.
           </p>
+        </>
+      ),
+    },
+    {
+      kind: "cards",
+      heading: "All our services",
+      id: "services",
+      intro: "Use one service or several. We send the price in writing once we know the size of the job.",
+      items: serviceLines,
+    },
+    {
+      kind: "prose",
+      heading: "Company details",
+      ready: false,
+      body: (
+        <>
+          <p>These come from your earlier site. They stay off the live site until you confirm them.</p>
+          <ul>
+            <li>Founder and CEO: Faizan Cheena</li>
+            <li>Founded in 2021, starting with SEO</li>
+            <li>2023: added Google Ads, Meta Ads and web development</li>
+            <li>2024: added AI automation, AEO and GEO</li>
+            <li>2026: added calling agents and virtual assistants</li>
+            <li>Based in Lahore, Pakistan, with a remote team</li>
+          </ul>
+          <Pending what="founder name, dates and city" />
         </>
       ),
     },
@@ -223,7 +251,7 @@ export const about: Page = {
         ),
     },
     { kind: "proof", heading: "How a team profile will look", samples: ["person"] },
-    { kind: "faq", heading: "Questions about us", items: [q.teamPlace, q.whoWorks] },
+    { kind: "faq", heading: "Questions about us", items: [q.adsAndLeads, q.automation, q.remoteStaff, q.seoAeoGeo, q.specialists, q.teamPlace, q.whoWorks] },
   ],
 };
 

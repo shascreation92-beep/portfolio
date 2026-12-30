@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/Chrome";
 import { localeOf, pageAt } from "@/content/registry";
-import { font } from "@/lib/font";
+import { fontClasses } from "@/lib/font";
 import { slugToPath } from "@/lib/paths";
 import "../globals.css";
 
@@ -15,7 +15,7 @@ export default async function RootLayout({ children, params }: Props) {
   const page = pageAt(path) ?? pageAt("/")!;
   const { ui } = localeOf(page);
   return (
-    <html lang={page.lang} className={font.variable}>
+    <html lang={page.lang} className={fontClasses}>
       <body>
         <a className="skip" href="#content">
           {ui.skip}

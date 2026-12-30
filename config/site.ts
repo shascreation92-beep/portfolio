@@ -5,7 +5,7 @@
 export const site = {
   name: "Pipelvo",
   domain: "pipelvo.com",
-  summary: "Pipelvo does SEO for Shopify and e-commerce stores, and white label SEO for agencies.",
+  summary: "Pipelvo does SEO for online stores and white label SEO for agencies. We also run ads, build websites, write content and provide remote staff.",
 } as const;
 
 export const siteUrl = `https://${site.domain}`;

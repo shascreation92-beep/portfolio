@@ -335,7 +335,7 @@ export const guidesHub: Page = {
     {
       kind: "links",
       heading: "Shopify SEO",
-      items: articles.map((article) => ({ title: article.h1, text: article.description, path: article.path })),
+      items: articles.map((article) => ({ title: article.h1, text: article.description, path: article.path, icon: "answer" as const })),
     },
     {
       kind: "prose",

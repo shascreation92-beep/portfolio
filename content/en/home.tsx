@@ -2,6 +2,7 @@ import { Claim, Pending } from "@/components/gates";
 import { claims } from "@/config/facts";
 import type { Page } from "../types";
 import { questions as q } from "./questions";
+import { serviceLines } from "./services";
 
 export const home: Page = {
   path: "/",
@@ -18,36 +19,34 @@ export const home: Page = {
   ),
   form: "site-review",
   secondLink: { label: "See prices", path: "/pricing/" },
-  glance: {
-    title: "What we check first on a store",
-    rows: [
-      { label: "Can Google reach it?", value: "Blocked pages, broken links and old addresses with no redirect" },
-      { label: "Do collections say anything?", value: "Collection pages with a title and a grid, and no text to rank" },
-      { label: "Is one product on many addresses?", value: "Copies made by filters, tags and collection links" },
-      { label: "What slows the theme?", value: "Scripts from apps, including apps you removed" },
-      { label: "Do pages answer buyers?", value: "Size, delivery, returns and fit, in plain words" },
-    ],
-  },
+  formFirst: true,
+  h1Phrase: "online stores",
+  tagline: "Shopify SEO and white label SEO",
+  strip: { label: "Where your buyers look", names: ["Google Search", "AI Overviews", "ChatGPT", "Gemini", "Perplexity"] },
   blocks: [
     {
       kind: "links",
       heading: "Who we help",
+      wideFirst: true,
       items: [
         {
           title: "Shopify stores in the USA",
           text: "Technical fixes, collection pages and product pages, priced in dollars.",
           path: "/services/shopify-seo/",
+          icon: "bag",
           price: "shopify-seo",
         },
         {
           title: "Shopify stores in the UK",
           text: "The same kind of work, priced in pounds and written for UK shoppers, delivery and returns.",
           path: "/uk/shopify-seo-agency/",
+          icon: "search",
         },
         {
           title: "Agencies that need an SEO team",
           text: "We do the audits, content and reports under your name. Your client stays your client.",
           path: "/services/white-label-seo/",
+          icon: "people",
           price: "white-label",
         },
       ],
@@ -57,19 +56,39 @@ export const home: Page = {
       heading: "Smaller jobs you can start with",
       intro: "You do not have to sign up for monthly work. These three stand on their own.",
       items: [
-        { title: "SEO audit", text: "One fixed price for a ranked fix list your developer can use.", path: "/services/seo-audit/", price: "audit" },
+        { title: "SEO audit", text: "One fixed price for a ranked fix list your developer can use.", path: "/services/seo-audit/", icon: "chart", price: "audit" },
         {
           title: "Answer engine optimization",
           text: "We track the questions your buyers ask in Google, ChatGPT, Gemini and Perplexity, and work on getting you named.",
           path: "/services/ai-search-optimization/",
+          icon: "answer",
           price: "ai-search",
         },
         {
           title: "Shopify product upload",
           text: "Send a sheet and images. We check, format and import the products.",
           path: "/services/shopify-product-upload/",
+          icon: "box",
           price: "product-upload",
         },
+      ],
+    },
+    {
+      kind: "cards",
+      heading: "Everything else we do",
+      intro: "SEO for stores and agencies is our main work. We can also run these for you, one at a time or together.",
+      items: serviceLines.map(({ id, icon, title, text, tools }) => ({ icon, title, text, tools: tools.slice(0, 4), path: `/about/#${id}` })),
+    },
+    {
+      kind: "cards",
+      heading: "What we check first on a store",
+      items: [
+        { icon: "search", title: "Can Google reach it?", text: "Blocked pages, broken links and old addresses with no redirect" },
+        { icon: "pen", title: "Do collections say anything?", text: "Collection pages with a title and a grid, and no text to rank" },
+        { icon: "copies", title: "Is one product on many addresses?", text: "Copies made by filters, tags and collection links" },
+        { icon: "bolt", title: "What slows the theme?", text: "Scripts from apps, including apps you removed" },
+        { icon: "answer", title: "Do pages answer buyers?", text: "Size, delivery, returns and fit, in plain words" },
+        { icon: "chart", title: "Do AI tools name you?", text: "Whether ChatGPT, Gemini and Perplexity mention you for the questions that matter" },
       ],
     },
     {

@@ -6,6 +6,7 @@ import { forms } from "@/lib/forms";
 import { structuredData } from "@/lib/structured-data";
 import { BlockView } from "./Blocks";
 import { Pending } from "./gates";
+import { GradientText } from "./Heading";
 import { LeadForm } from "./LeadForm";
 
 function WhatsApp({ label }: { label: string }) {
@@ -31,6 +32,18 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
   const formText = page.form && ui.forms[page.form];
   const bookingLink = page.form === "call" ? contact.bookingUrl : null;
 
+  const leadForm = page.form && formText && (
+    <LeadForm
+      form={page.form}
+      page={page.path}
+      rules={forms[page.form]}
+      button={formText.button}
+      text={ui.form}
+      replyTime={claims.repliesInOneBusinessDay ? ui.form.replyTime : null}
+      whatsapp={contact.whatsapp}
+    />
+  );
+
   return (
     <main id="content" className={page.article || page.legalDraft ? "reading" : undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(page, trail) }} />
@@ -47,7 +60,10 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
                 </ol>
               </nav>
             )}
-            <h1>{page.h1}</h1>
+            {page.tagline && <p className="tagline">{page.tagline}</p>}
+            <h1>
+              <GradientText text={page.h1} phrase={page.h1Phrase} />
+            </h1>
             <div className="answer">{page.answer}</div>
             {page.article && (
               <p className="byline">
@@ -79,6 +95,13 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
               </p>
             )}
           </div>
+          {page.formFirst && leadForm && (
+            <div className="hero-form" id="form">
+              <h2>{formText?.title}</h2>
+              <p>{formText?.text}</p>
+              {leadForm}
+            </div>
+          )}
           {page.glance && (
             <div className="glance">
               <h2>{page.glance.title}</h2>
@@ -94,6 +117,19 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
           )}
         </div>
       </div>
+
+      {page.strip && (
+        <div className="strip">
+          <div className="wrap">
+            <p>{page.strip.label}</p>
+            <ul>
+              {page.strip.names.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       <div className="wrap blocks">
         {page.legalDraft && !business.privacyAndTermsReviewed && isPreview && (
@@ -119,22 +155,20 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
       </div>
 
       {page.form && formText && (
-        <section className="form-band" id="form">
+        <section className={page.formFirst ? "form-band short" : "form-band"} id={page.formFirst ? undefined : "form"}>
           <div className="wrap">
             <div>
               <h2>{formText.title}</h2>
               <p>{formText.text}</p>
               <WhatsApp label={ui.whatsapp} />
             </div>
-            <LeadForm
-              form={page.form}
-              page={page.path}
-              rules={forms[page.form]}
-              button={formText.button}
-              text={ui.form}
-              replyTime={claims.repliesInOneBusinessDay ? ui.form.replyTime : null}
-              whatsapp={contact.whatsapp}
-            />
+            {page.formFirst ? (
+              <a className="button" href="#form">
+                {formText.button}
+              </a>
+            ) : (
+              leadForm
+            )}
           </div>
         </section>
       )}

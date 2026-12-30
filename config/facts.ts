@@ -148,6 +148,7 @@ export const claims = {
   auditDeliverables: false,
   fixesQuotedSeparately: false,
   sampleBatchFirst: false,
+  specialistPerSkill: false,
   founderStory: false,
   ownSiteAuditPublic: false,
 };
@@ -163,6 +164,7 @@ export const claimLabels: Record<keyof typeof claims, string> = {
   auditDeliverables: "what the audit delivers",
   fixesQuotedSeparately: "audit fixes are a separate quote",
   sampleBatchFirst: "a sample batch and a second-person check on every upload",
+  specialistPerSkill: "a specialist looks after each service",
   founderStory: "the short About story",
   ownSiteAuditPublic: "publishing the audit of your own old site",
 };
