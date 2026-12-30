@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { AnswerId, ClaimId, Currency, ServiceId } from "@/config/facts";
 import type { IconName } from "@/components/Icon";
-import type { FormId } from "@/lib/forms";
+import type { AddedServiceId, FormId } from "@/lib/forms";
+import type { CatalogId } from "./en/catalog";
 import type { SampleId } from "./samples";
 import type { Ui } from "./en/ui";
 
@@ -12,6 +13,9 @@ export interface Question {
   /** Set when the answer makes a promise Faizan must confirm first. */
   claim?: ClaimId;
 }
+
+/** Text that may wait for a fact or a promise. It stays off the live site until then. */
+export type Gated = string | { text: string | ((value: string) => string); needs?: AnswerId; claim?: ClaimId };
 
 export type Block =
   /** Set ready to false to keep a section off the live site until the facts behind it are supplied. */
@@ -26,8 +30,13 @@ export type Block =
       items: { title: string; text: string; icon: IconName; id?: string; path?: string; points?: string[]; tools?: string[] }[];
     }
   | { kind: "table"; heading: string; intro?: ReactNode; head: string[]; rows: ReactNode[][]; after?: ReactNode }
-  | { kind: "scope"; heading: string; included: string[]; excluded: string[] }
-  | { kind: "steps"; heading: string; intro?: string; steps: { when: string; title: string; text: string }[] }
+  | { kind: "scope"; heading: string; included: Gated[]; excluded: string[] }
+  | { kind: "steps"; heading: string; intro?: string; steps: { when?: string; title: string; text: Gated }[] }
+  /** Cards for services, by id. Drafts are left out of the live site. */
+  | { kind: "services"; heading: string; intro?: string; ids: CatalogId[] }
+  /** Problems in the buyer's words, each with a link to the page that solves it. */
+  | { kind: "problems"; heading: string; intro?: string }
+  | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
   | { kind: "faq"; heading: string; items: Question[] };
@@ -61,7 +70,10 @@ export interface Page {
   glance?: { title: string; rows: { label: string; value: ReactNode; ready?: boolean }[] };
   otherVersion?: { text: string; label: string; path: string };
   blocks: Block[];
-  service?: { id: ServiceId; name: string; area: string; currency: Currency };
+  /** Set covers for a service that has no entry in config/facts.ts. */
+  service?: { name: string; area: string } & ({ id: ServiceId; currency: Currency } | { id: AddedServiceId; covers: string });
+  /** A second part of the opening answer that waits for a promise. */
+  answerMore?: Gated;
   article?: { checked: string; sources: { label: string; url: string }[] };
   legalDraft?: boolean;
 }

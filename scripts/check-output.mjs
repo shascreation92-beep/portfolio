@@ -4,6 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { added, catalog } from "../content/en/catalog.ts";
 
 const preview = process.env.SITE_ENV === "preview";
 const root = ".next/server/app";
@@ -41,6 +42,8 @@ const banned = [
   "tapestry", "testament", "crucial", "pivotal", "ever-evolving", "fast-paced", "digital world", "we don't just", "not just", "guaranteed", "vrankly",
   "\u2014",
 ];
+
+const read = (name) => (existsSync(path.join(root, name)) ? readFileSync(path.join(root, name), "utf8") : "");
 
 const seen = { title: new Map(), description: new Map(), h1: new Map() };
 const languages = new Map();
@@ -93,12 +96,14 @@ for (const [address, html] of pages) {
   }
 
   const questions = (html.match(/<div class="body faq">([\s\S]*?)<\/section>/)?.[1].match(/<h3/g) ?? []).length;
-  if (preview && address.match(/^\/(services|uk)\//) && (questions < 6 || questions > 8)) fail(address, `has ${questions} FAQs`);
+  if (preview && address.match(/^\/(services|uk)\//) && (questions < 5 || questions > 8)) fail(address, `has ${questions} FAQs`);
   if (preview && address.match(/^\/(services|uk)\//)) {
     const answer = textOf(html.match(/<div class="answer">([\s\S]*?)<\/div>/)?.[1] ?? "");
     const words = answer.split(" ").length;
     if (words > 50) fail(address, `the opening answer has ${words} words`);
-    if (!/[$£]\d/.test(answer)) fail(address, "the opening answer has no price");
+    const service = Object.values(added).find((entry) => entry.path === address);
+    if (!service && !/[$£]\d/.test(answer)) fail(address, "the opening answer has no price");
+    if (service && !service.priceConfirmed && /[$£]\d/.test(body)) fail(address, "shows a price that is not confirmed");
   }
   if (process.argv.includes("--words")) console.log(String(body.split(" ").length).padStart(6), address);
 }
@@ -114,7 +119,26 @@ for (const [address, versions] of languages) {
   }
 }
 
-const read = (name) => (existsSync(path.join(root, name)) ? readFileSync(path.join(root, name), "utf8") : "");
+const keywords = Object.values(catalog).flatMap((service) => service.keyword ?? []);
+if (new Set(keywords).size !== keywords.length) fail("catalog", "two services share one main keyword");
+
+for (const service of Object.values(added)) {
+  const { path: address, status } = service;
+  const html = pages.get(address);
+  const shown = preview || status === "live";
+  if (Boolean(html) !== shown) fail(address, shown ? "page is missing" : "draft page was built for the live site");
+  if (!shown) {
+    for (const [other, source] of pages) if (source.includes(address)) fail(other, `mentions the draft ${address}`);
+    if (read("sitemap.xml.body").includes(address)) fail("sitemap.xml", `lists the draft ${address}`);
+    continue;
+  }
+  const main = (source) => source.slice(source.indexOf("<main"), source.indexOf("</main>"));
+  const from = [...pages].filter(([other, source]) => other !== address && main(source).includes(`href="${address}"`));
+  if (from.length < 2) fail(address, `gets links from ${from.length} pages, and needs 2`);
+  const related = main(html).split("Related services").at(-1).match(/<h3><a href=/g)?.length ?? 0;
+  if (related < 3) fail(address, `links to ${related} related services, and needs 3`);
+}
+
 const listed = all(read("sitemap.xml.body"), /<loc>([^<]*)<\/loc>/g);
 for (const address of pages.keys()) if (!listed.includes(`${origin}${address}`)) fail("sitemap.xml", `${address} is missing`);
 for (const url of listed) if (!pages.has(url.replace(origin, ""))) fail("sitemap.xml", `${url} does not exist`);

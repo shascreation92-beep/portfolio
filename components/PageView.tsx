@@ -2,9 +2,10 @@ import { business, claims, contact } from "@/config/facts";
 import { isPreview, site } from "@/config/site";
 import { pageAt } from "@/content/registry";
 import type { Locale, Page } from "@/content/types";
-import { forms } from "@/lib/forms";
+import { forms, type FieldRule } from "@/lib/forms";
 import { structuredData } from "@/lib/structured-data";
-import { BlockView } from "./Blocks";
+import { isAddedService, isDraft, isOfferedPlan } from "@/lib/services";
+import { BlockView, resolve } from "./Blocks";
 import { Pending } from "./gates";
 import { GradientText } from "./Heading";
 import { LeadForm } from "./LeadForm";
@@ -32,13 +33,21 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
   const formText = page.form && ui.forms[page.form];
   const bookingLink = page.form === "call" ? contact.bookingUrl : null;
 
-  const leadForm = page.form && formText && (
+  const service = page.service && isAddedService(page.service.id) ? page.service.id : undefined;
+  const more = page.answerMore && resolve(page.answerMore);
+
+  // Drafts must not reach the browser of a live visitor, not even as a form option.
+  const rules = page.form && forms[page.form].map((rule: FieldRule) => (rule.options ? { ...rule, options: rule.options.filter(isOfferedPlan) } : rule));
+  const formUi = { ...ui.form, plans: Object.fromEntries(Object.entries(ui.form.plans).filter(([plan]) => isOfferedPlan(plan))) };
+
+  const leadForm = page.form && rules && formText && (
     <LeadForm
       form={page.form}
       page={page.path}
-      rules={forms[page.form]}
+      rules={rules}
+      service={service}
       button={formText.button}
-      text={ui.form}
+      text={formUi}
       replyTime={claims.repliesInOneBusinessDay ? ui.form.replyTime : null}
       whatsapp={contact.whatsapp}
     />
@@ -64,7 +73,15 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
             <h1>
               <GradientText text={page.h1} phrase={page.h1Phrase} />
             </h1>
-            <div className="answer">{page.answer}</div>
+            <div className="answer">
+              {page.answer}
+              {more && (isPreview || !more.pending) && (
+                <p>
+                  {more.text} {more.pending && <Pending what={more.pending} />}
+                </p>
+              )}
+            </div>
+            {service && isDraft(service) && <Pending what={ui.draftPage} />}
             {page.article && (
               <p className="byline">
                 {ui.writtenBy} {business.publicName ?? site.name}

@@ -34,8 +34,18 @@ In production, samples and unconfirmed facts are left out. The build fails if on
 | Domain and site name | `config/site.ts` |
 | Phone, email, prices, team, confirmed promises | `config/facts.ts` |
 | Page text | `content/en/` |
+| Services added after launch, the menu and the "What is going wrong?" links | `content/en/catalog.ts` |
 | Sample content | `content/samples.ts` |
 | Form fields and rules | `lib/forms.ts` |
+
+## Put a draft service live
+
+A service with `status: "draft"` in `content/en/catalog.ts` shows in the preview only. The live menu, sitemap, forms and links leave it out.
+
+1. Set `status` to `"live"`.
+2. To show its price, set `priceConfirmed` to `true`. Until then the page says "Get a quote".
+3. Fill in its open answers in `config/facts.ts`. Open answers stay hidden on the live site, and `npm run launch-check` lists them.
+4. Run `npm run build`.
 
 ## Forms
 

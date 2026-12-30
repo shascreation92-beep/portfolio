@@ -24,12 +24,14 @@ export async function POST(request: Request) {
     return reply(request, 400, text.blocked);
   }
 
+  const service = text.plans[checked.values.plan];
   const id = randomUUID();
   const lead = {
     id,
     receivedAt: new Date().toISOString(),
     form,
     page: (data.get("page") ?? "").slice(0, 200),
+    ...(service && { service }),
     ...checked.values,
     consent: text.consent,
   };
@@ -43,7 +45,7 @@ export async function POST(request: Request) {
 
   const [email, crm] = await Promise.allSettled([
     emailOwner({
-      subject: `New ${form} request from ${checked.values.name}`,
+      subject: `New ${form} request${service ? `, ${service},` : ""} from ${checked.values.name}`,
       replyTo: checked.values.email,
       text: Object.entries(lead)
         .map(([key, value]) => `${key}: ${value}`)

@@ -1,4 +1,5 @@
 import type { Locale } from "../types";
+import { addedServicePages } from "./added-services";
 import { aiSearch } from "./ai-search";
 import { audit } from "./audit";
 import { about, contactPage, pricing, privacy, terms, work } from "./company";
@@ -20,6 +21,7 @@ export const en: Locale = {
     audit,
     aiSearch,
     productUpload,
+    ...addedServicePages,
     pricing,
     work,
     about,

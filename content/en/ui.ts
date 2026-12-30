@@ -1,14 +1,18 @@
-import type { FormId } from "@/lib/forms";
+import { addedServiceIds, type FormId } from "@/lib/forms";
+import { added } from "./catalog";
 
 export const ui = {
   skip: "Skip to the content",
   menu: "Menu",
+  servicesMenu: "Services",
+  problemsTitle: "What is going wrong?",
+  draft: "Draft",
+  draftPage: "this service. The page is a draft and stays off the live site until you say yes",
+  getQuote: "Get a quote",
   mainNav: "Main",
   breadcrumbs: "You are here",
   home: "Home",
   nav: [
-    { label: "Shopify SEO", path: "/services/shopify-seo/" },
-    { label: "White label SEO", path: "/services/white-label-seo/" },
     { label: "Pricing", path: "/pricing/" },
     { label: "Work", path: "/work/" },
     { label: "Guides", path: "/guides/" },
@@ -112,6 +116,7 @@ export const ui = {
       content: "Content writing",
       assistants: "Virtual assistants and client handling",
       calling: "Calling agents and data entry",
+      ...Object.fromEntries(addedServiceIds.map((id) => [id, added[id].name])),
       "not-sure": "Not sure yet",
     } as Record<string, string>,
   },
@@ -124,6 +129,7 @@ export const ui = {
     "ai-visibility": { title: "Check my AI visibility", text: "Give us your site and a few questions your buyers ask. We check who gets named in the answers.", button: "Check my AI visibility" },
     "sample-file": { title: "Send a sample file", text: "Share a link to 5 to 10 products. We check the file and tell you what is missing before you pay for anything.", button: "Send a sample file" },
     plan: { title: "Choose a plan", text: "Pick the service you are thinking about. We reply with what it would include for your site. You pay nothing on this page.", button: "Send my choice" },
+    quote: { title: "Get a quote", text: "Tell us what you need. We reply with a price in writing before any work starts.", button: "Get a quote" },
     call: { title: "Book a call", text: "Tell us when you are free. We reply with a time and a meeting link.", button: "Book a call" },
     contact: { title: "Send us a message", text: "Ask a question, or tell us what you need help with.", button: "Send message" },
   } satisfies Record<FormId, { title: string; text: string; button: string }>,

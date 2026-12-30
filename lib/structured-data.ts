@@ -21,23 +21,23 @@ export function structuredData(page: Page, trail: Page[]) {
   ];
 
   if (page.service) {
-    const { id, name, area, currency } = page.service;
-    const { priceConfirmed, from, unit, covers } = services[id];
+    const { name, area } = page.service;
+    const priced = "currency" in page.service ? { ...services[page.service.id], currency: page.service.currency } : undefined;
     graph.push({
       "@type": "Service",
       name,
-      description: covers,
+      description: "covers" in page.service ? page.service.covers : services[page.service.id].covers,
       url: absoluteUrl(page.path),
       areaServed: area,
       provider: { "@id": organizationId },
-      ...(priceConfirmed && {
+      ...(priced?.priceConfirmed && {
         offers: {
           "@type": "Offer",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
-            [from ? "minPrice" : "price"]: services[id][currency],
-            priceCurrency: currency.toUpperCase(),
-            unitText: unit,
+            [priced.from ? "minPrice" : "price"]: priced[priced.currency],
+            priceCurrency: priced.currency.toUpperCase(),
+            unitText: priced.unit,
           },
         },
       }),

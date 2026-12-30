@@ -1,20 +1,46 @@
 import { claimLabels, claims, answerLabels, answers, services } from "@/config/facts";
 import { isPreview } from "@/config/site";
-import type { Block, Question } from "@/content/types";
+import { catalog } from "@/content/en/catalog";
+import type { Block, Gated, Question } from "@/content/types";
 import { ui } from "@/content/en/ui";
 import { priceIsVisible, priceLabel } from "@/lib/prices";
+import { confirmedPrice, isDraft, shownProblems, shownServices } from "@/lib/services";
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
 import { SampleBlock } from "./Sample";
 
-function resolveAnswer(item: Question): { text: string | null; pending: string | null } {
-  if (typeof item.a !== "string") {
-    const value = answers[item.a.needs];
-    return value ? { text: item.a.text(value), pending: null } : { text: null, pending: answerLabels[item.a.needs] };
-  }
-  const waiting = item.claim && !claims[item.claim];
-  return { text: item.a, pending: waiting ? claimLabels[item.claim!] : null };
+interface Resolved {
+  text: string | null;
+  pending: string | null;
+}
+
+export function resolve(item: Gated): Resolved {
+  if (typeof item === "string") return { text: item, pending: null };
+  const value = item.needs ? answers[item.needs] : "";
+  if (item.needs && !value) return { text: typeof item.text === "string" ? item.text : null, pending: answerLabels[item.needs] };
+  const text = typeof item.text === "string" ? item.text : item.text(value ?? "");
+  return { text, pending: item.claim && !claims[item.claim] ? claimLabels[item.claim] : null };
+}
+
+const resolveAnswer = ({ a, claim }: Question) => resolve(typeof a === "string" ? { text: a, claim } : a);
+
+/** Production leaves out everything that still waits for an answer. */
+const canShow = (item: Resolved) => isPreview || !item.pending;
+
+function GatedList({ items, className }: { items: Gated[]; className: string }) {
+  return (
+    <ul className={className}>
+      {items
+        .map(resolve)
+        .filter(canShow)
+        .map((item) => (
+          <li key={item.text ?? item.pending}>
+            {item.text} {item.pending && <Pending what={item.pending} />}
+          </li>
+        ))}
+    </ul>
+  );
 }
 
 export function BlockView({ block }: { block: Block }) {
@@ -116,11 +142,7 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body scope">
             <div>
               <h3>{ui.included}</h3>
-              <ul className="yes">
-                {block.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <GatedList className="yes" items={block.included} />
             </div>
             <div>
               <h3>{ui.notIncluded}</h3>
@@ -143,14 +165,86 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ol className="steps">
-              {block.steps.map((step) => (
-                <li key={step.title}>
-                  <span className="when">{step.when}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+              {block.steps
+                .map((step) => ({ ...step, ...resolve(step.text) }))
+                .filter(canShow)
+                .map((step) => (
+                  <li key={step.title}>
+                    {step.when && <span className="when">{step.when}</span>}
+                    <h3>{step.title}</h3>
+                    {step.text && <p>{step.text}</p>}
+                    {step.pending && <Pending what={step.pending} />}
+                  </li>
+                ))}
+            </ol>
+          </div>
+        </section>
+      );
+
+    case "services": {
+      const ids = shownServices(block.ids);
+      return ids.length > 0 ? (
+        <section className="block cards-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            {block.intro && <p>{block.intro}</p>}
+            <ul className="cards">
+              {ids.map((id) => {
+                const price = confirmedPrice(id);
+                return (
+                  <li key={id}>
+                    <Icon name={catalog[id].icon} />
+                    <h3>
+                      <a href={catalog[id].path}>{catalog[id].name}</a>
+                    </h3>
+                    <p>{catalog[id].line}</p>
+                    {price && <p className="small price">{price}</p>}
+                    {isDraft(id) && <span className="draft">{ui.draft}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      ) : null;
+    }
+
+    case "problems":
+      return (
+        <section className="block problems-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            {block.intro && <p>{block.intro}</p>}
+            <ul className="problems">
+              {shownProblems().map(({ text, to }) => (
+                <li key={text}>
+                  <a href={catalog[to].path}>
+                    <strong>{text}</strong>
+                    <span>{catalog[to].name}</span>
+                  </a>
                 </li>
               ))}
-            </ol>
+            </ul>
+          </div>
+        </section>
+      );
+
+    case "quote":
+      return (
+        <section className="block prices-block" id="prices">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p className="quote-price">{confirmedPrice(block.id) ?? ui.getQuote}</p>
+            <p>{block.dependsOn}</p>
+            <a className="button" href="#form">
+              {ui.getQuote}
+            </a>
           </div>
         </section>
       );
@@ -206,7 +300,7 @@ export function BlockView({ block }: { block: Block }) {
     case "faq": {
       const items = block.items
         .map((item) => ({ q: item.q, ...resolveAnswer(item) }))
-        .filter((item) => isPreview || !item.pending);
+        .filter(canShow);
       return items.length > 0 ? (
         <section className="block faq-block">
           <h2>

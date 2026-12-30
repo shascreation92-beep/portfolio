@@ -1,5 +1,6 @@
 /** Lists everything that is still missing. Exits with an error until the site is ready to go live. */
-import { answerLabels, answers, business, claimLabels, claims, contact, services, team } from "../config/facts.ts";
+import { answerLabels, answerService, answers, business, claimLabels, claims, contact, services, team } from "../config/facts.ts";
+import { added } from "../content/en/catalog.ts";
 
 const missing: string[] = [];
 const need = (value: unknown, label: string) => {
@@ -21,9 +22,15 @@ for (const service of Object.values(services)) {
   need(service.deliverable, `${service.name}: confirm you can deliver the scope and timeline on the page`);
   need(service.priceConfirmed, `${service.name}: confirm the price ($${service.usd} / £${service.gbp})`);
 }
-for (const [id, value] of Object.entries(answers)) need(value, answerLabels[id as keyof typeof answers]);
+for (const [id, value] of Object.entries(answers)) {
+  const service = answerService[id as keyof typeof answers];
+  if (!service || added[service].status === "live") need(value, answerLabels[id as keyof typeof answers]);
+}
 for (const [id, value] of Object.entries(claims)) need(value, `Confirm: ${claimLabels[id as keyof typeof claims]}`);
 for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) need(process.env[name], `server setting ${name}`);
+
+const drafts = Object.values(added).filter((service) => service.status === "draft");
+if (drafts.length > 0) console.log(`Drafts, not on the live site: ${drafts.map((service) => service.name).join(", ")}\n`);
 
 if (missing.length > 0) {
   console.error(`Not ready to go live. ${missing.length} item(s) missing:\n- ${missing.join("\n- ")}`);

@@ -5,6 +5,8 @@
  * and the production site leaves the item out. `npm run launch-check` lists what is missing.
  */
 
+import type { AddedServiceId } from "../lib/forms";
+
 export type Currency = "usd" | "gbp";
 export type ServiceId = "shopify-seo" | "white-label" | "audit" | "ai-search" | "product-upload";
 
@@ -120,6 +122,32 @@ export const answers = {
   supplierDataPrivacy: null as string | null,
   accountLead: null as string | null,
   leadRetention: null as string | null,
+  technicalPlatforms: null as string | null,
+  emailTools: null as string | null,
+  buildsNewStores: null as string | null,
+  fixDays: null as string | null,
+  unusedHours: null as string | null,
+  maintenanceReply: null as string | null,
+  maintenanceNotice: null as string | null,
+  ppcMinimum: null as string | null,
+  socialPosts: null as string | null,
+  socialVideos: null as string | null,
+  ecommercePlatforms: null as string | null,
+};
+
+/** Answers that only matter once the service is live. */
+export const answerService: Partial<Record<AnswerId, AddedServiceId>> = {
+  technicalPlatforms: "technical-seo",
+  emailTools: "email-marketing",
+  buildsNewStores: "shopify-development",
+  fixDays: "shopify-development",
+  unusedHours: "website-maintenance",
+  maintenanceReply: "website-maintenance",
+  maintenanceNotice: "website-maintenance",
+  ppcMinimum: "white-label-ppc",
+  socialPosts: "social-media",
+  socialVideos: "social-media",
+  ecommercePlatforms: "ecommerce-seo",
 };
 
 export const answerLabels: Record<keyof typeof answers, string> = {
@@ -134,6 +162,17 @@ export const answerLabels: Record<keyof typeof answers, string> = {
   supplierDataPrivacy: "who can open a client's product file and when it is deleted",
   accountLead: "name and role of the person who runs client accounts",
   leadRetention: "how long form messages are kept",
+  technicalPlatforms: "platforms you fix (your report suggests Shopify, WordPress and Next.js)",
+  emailTools: "email tools besides Klaviyo (your report suggests Mailchimp, Omnisend and Shopify Email)",
+  buildsNewStores: "whether you build new Shopify stores",
+  fixDays: "days of free fixes after launch (your report suggests 14)",
+  unusedHours: "whether unused maintenance hours roll over",
+  maintenanceReply: "maintenance reply time, with hours and time zone",
+  maintenanceNotice: "notice period for maintenance",
+  ppcMinimum: "minimum number of white label ad accounts",
+  socialPosts: "posts a month (your report suggests 12)",
+  socialVideos: "short videos a month (your report suggests 4)",
+  ecommercePlatforms: "store platforms you work on (your report suggests WooCommerce, Magento and BigCommerce)",
 };
 
 /** Promises the draft copy makes. Set to true only if it is what really happens. */

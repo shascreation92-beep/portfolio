@@ -29,6 +29,11 @@ export const samples = {
     "Problem: [what was wrong]. Work: [3 to 5 tasks]. Result: [number] from [date] to [date].",
     "Company, Search Console screenshot and written permission",
   ),
+  "service-result": sample(
+    "case",
+    "Problem: [what was wrong]. Work: [what we did]. Result: [number] from [date] to [date].",
+    "One real job for this service, with the client's written permission",
+  ),
   logos: sample("logos", "Logo 1, Logo 2, Logo 3, Logo 4", "Logo files and permission to use them"),
   numbers: sample("numbers", "00 stores helped, 00 audits done, since 0000", "Real counts you can prove if asked"),
   person: sample("person", "[Name], [Role]", "Photo, LinkedIn address and the person's agreement"),

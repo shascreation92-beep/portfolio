@@ -1,0 +1,64 @@
+import { site } from "@/config/site";
+import { addedServiceIds, type AddedServiceId } from "@/lib/forms";
+import { isShown, relatedServices } from "@/lib/services";
+import type { Block, Page } from "../types";
+import { added, catalog, type Section } from "./catalog";
+
+function sectionBlock(section: Section): Block {
+  if ("rows" in section) return { kind: "table", heading: section.heading, intro: section.intro, head: section.head, rows: section.rows };
+  return {
+    kind: "prose",
+    heading: section.heading,
+    body: (
+      <>
+        {section.intro && <p>{section.intro}</p>}
+        {section.parts.map((part) => (
+          <div key={part.title}>
+            <h3>{part.title}</h3>
+            <p>{part.text}</p>
+          </div>
+        ))}
+      </>
+    ),
+  };
+}
+
+/** Turns one entry of the catalog into a page. Every page keeps the same order of sections. */
+function toPage(id: AddedServiceId): Page {
+  const service = added[id];
+  return {
+    path: service.path,
+    lang: "en",
+    title: `${service.title} | ${site.name}`,
+    description: service.description,
+    h1: service.h1,
+    crumb: service.name,
+    answer: <p>{service.answer}</p>,
+    answerMore: service.answerMore,
+    form: "quote",
+    service: { id, name: service.h1, area: "United States and United Kingdom", covers: service.description },
+    otherVersion: service.instead && { text: service.instead.text, label: catalog[service.instead.to].name, path: catalog[service.instead.to].path },
+    blocks: [
+      {
+        kind: "prose",
+        heading: "Who it is for",
+        body: (
+          <ul>
+            {service.whoFor.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ),
+      },
+      { kind: "scope", heading: "What you get", included: service.included, excluded: service.excluded },
+      ...service.sections.map(sectionBlock),
+      { kind: "steps", heading: "How it works", steps: service.steps },
+      { kind: "quote", heading: "What it costs", id, dependsOn: service.priceDependsOn },
+      { kind: "proof", heading: "Proof", samples: ["service-result"] },
+      { kind: "faq", heading: "Common questions", items: service.faqs },
+      { kind: "services", heading: "Related services", ids: relatedServices(id) },
+    ],
+  };
+}
+
+export const addedServicePages: Page[] = addedServiceIds.filter(isShown).map(toPage);

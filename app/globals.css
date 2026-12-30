@@ -224,7 +224,7 @@ a:hover {
   text-align: center;
 }
 
-.site-header .wrap {
+.site-header > .wrap {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -257,26 +257,138 @@ a:hover {
   background: var(--brand);
 }
 
-.wide-nav {
+.main-nav,
+.page-links {
   display: flex;
+  align-items: center;
   gap: 4px 26px;
   font-size: 0.95rem;
   font-weight: 500;
 }
 
 .site-header nav a {
-  padding-block: 12px;
   text-decoration: none;
 }
 
-.site-header nav a:hover,
-.site-header nav a[aria-current] {
+.page-links a {
+  padding-block: 12px;
+}
+
+.page-links a:hover,
+.page-links a[aria-current],
+.menu-pages a[aria-current],
+.menu-panel li a:hover strong,
+.menu-panel li a[aria-current] strong,
+.menu-problems a:hover {
   text-decoration: underline;
   text-decoration-color: var(--cyan);
   text-decoration-thickness: 2px;
 }
 
-.small-nav {
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid var(--cyan);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.menu[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 80%);
+}
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 28px;
+  padding-block: 26px;
+}
+
+.menu-title {
+  margin-bottom: 8px;
+  color: var(--violet-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.menu-panel ul {
+  padding: 0;
+  list-style: none;
+}
+
+.menu-panel li a {
+  display: block;
+  padding-block: 7px;
+  line-height: 1.35;
+}
+
+.menu-panel li strong {
+  display: block;
+  font-weight: 600;
+}
+
+.menu-panel li a > span {
+  color: var(--soft);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.menu-problems {
+  grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.menu-problems ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 28px;
+}
+
+.draft {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--note);
+  color: var(--lime);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.cards .draft {
+  margin: 14px 0 0;
+}
+
+.small-only {
   display: none;
 }
 
@@ -285,35 +397,36 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 5;
-    background: rgb(7 8 12 / 88%);
-    backdrop-filter: blur(16px);
+    background: rgb(7 8 12 / 94%);
+  }
+
+  .menu-panel {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
   }
 }
 
 @media (max-width: 960px) {
-  .wide-nav {
-    display: none;
+  .site-header {
+    position: relative;
+    z-index: 5;
   }
 
-  .site-header .wrap {
+  .site-header > .wrap {
     gap: 10px 8px;
   }
 
-  .small-nav {
-    display: block;
+  .wide-only {
+    display: none;
   }
 
-  .small-nav[open] {
-    flex-basis: 100%;
+  span.small-only {
+    display: inline;
   }
 
-  .small-nav summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding-inline: 6px;
+  .menu summary {
+    padding-inline: 8px;
     font-weight: 600;
-    cursor: pointer;
   }
 
   .site-header .button {
@@ -324,9 +437,21 @@ a:hover {
     font-size: 1.25rem;
   }
 
-  .small-nav nav a {
-    display: block;
-    border-top: 1px solid var(--line);
+  .menu-columns {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+
+  .menu-pages {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-pages a {
+    padding-block: 12px;
+    font-weight: 600;
   }
 }
 
@@ -545,6 +670,7 @@ a:hover {
 
 @media (min-width: 960px) {
   .prose,
+  .problems-block,
   .table-block,
   .faq-block,
   .reading .block {
@@ -554,6 +680,7 @@ a:hover {
 
 .links-block .body > p,
 .cards-block .body > p,
+.problems-block .body > p,
 .steps-block .body > p {
   color: var(--soft);
   font-size: 1.1rem;
@@ -764,6 +891,53 @@ ul.body {
 .scope .no li::before {
   content: "×";
   color: var(--soft);
+}
+
+.problems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.body .problems li {
+  margin-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.problems a {
+  display: block;
+  padding-block: 18px;
+  text-decoration: none;
+}
+
+.problems strong {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.problems a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+}
+
+.problems span {
+  color: var(--cyan);
+  font-size: 0.95rem;
+}
+
+.problems span::after {
+  content: " →" / "";
+}
+
+.quote-price {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* Steps */

@@ -2,6 +2,7 @@ import { Answer, Claim, Pending } from "@/components/gates";
 import { business, claims, contact, team, type ServiceId } from "@/config/facts";
 import { isPreview, site } from "@/config/site";
 import { priceIsVisible } from "@/lib/prices";
+import { addedServiceIds } from "@/lib/forms";
 import type { Page } from "../types";
 import { questions as q } from "./questions";
 import { serviceLines } from "./services";
@@ -80,6 +81,7 @@ export const pricing: Page = {
         </>
       ),
     },
+    { kind: "services", heading: "Priced by quote", intro: "These jobs differ too much for one price. Tell us what you need, and we send the price in writing.", ids: [...addedServiceIds] },
     { kind: "faq", heading: "Questions about pricing", items: [q.report, q.ownership, q.cancel] },
   ],
 };
@@ -192,6 +194,7 @@ export const about: Page = {
       intro: "Use one service or several. We send the price in writing once we know the size of the job.",
       items: serviceLines,
     },
+    { kind: "services", heading: "More services", intro: "Each of these has its own page, with what is included and what is not.", ids: [...addedServiceIds] },
     {
       kind: "prose",
       heading: "Company details",

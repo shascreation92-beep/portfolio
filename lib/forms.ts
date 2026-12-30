@@ -14,7 +14,23 @@ const url: FieldRule = { name: "url", type: "url", required: true, max: 300 };
 const optionalMessage: FieldRule = { name: "message", type: "textarea", required: false, max: 3000 };
 const requiredMessage: FieldRule = { ...optionalMessage, required: true };
 
-export const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "ads", "web", "content", "assistants", "calling", "not-sure"] as const;
+/** Services added after launch. Their text, status and price are in content/en/catalog.ts. */
+export const addedServiceIds = [
+  "shopify-migration",
+  "technical-seo",
+  "email-marketing",
+  "ecommerce-cro",
+  "shopify-development",
+  "website-maintenance",
+  "ai-chatbots",
+  "white-label-ppc",
+  "social-media",
+  "ecommerce-seo",
+] as const;
+
+export type AddedServiceId = (typeof addedServiceIds)[number];
+
+export const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "ads", "web", "content", "assistants", "calling", ...addedServiceIds, "not-sure"] as const;
 
 export const forms = {
   "site-review": [name, email, url, optionalMessage],
@@ -31,6 +47,7 @@ export const forms = {
     optionalMessage,
   ],
   plan: [name, email, { name: "plan", type: "select", required: true, max: 40, options: planOptions }, url, optionalMessage],
+  quote: [name, email, { name: "plan", type: "select", required: true, max: 40, options: planOptions }, { ...url, required: false }, optionalMessage],
   call: [name, email, { name: "callTime", type: "text", required: true, max: 150 }, { ...url, required: false }, optionalMessage],
   contact: [
     name,

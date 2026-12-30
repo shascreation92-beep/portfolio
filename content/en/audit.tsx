@@ -1,6 +1,8 @@
 import { Answer, PriceSentence } from "@/components/gates";
 import { answers } from "@/config/facts";
+import { isShown } from "@/lib/services";
 import type { Page } from "../types";
+import { catalog } from "./catalog";
 import { questions as q } from "./questions";
 
 export const audit: Page = {
@@ -139,7 +141,15 @@ export const audit: Page = {
           <p>You have three good options, and none of them locks you in:</p>
           <ul>
             <li>Give the list to your own developer. It is written for that.</li>
-            <li>Ask us to make the fixes for a separate price.</li>
+            <li>
+              Ask us to make the fixes for a separate price.
+              {isShown("technical-seo") && (
+                <>
+                  {" "}
+                  That is our <a href={catalog["technical-seo"].path}>technical SEO service</a>.
+                </>
+              )}
+            </li>
             <li>
               Move to monthly work. For stores, that is our <a href="/services/shopify-seo/">Shopify SEO service</a>.
             </li>

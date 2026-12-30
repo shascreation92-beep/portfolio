@@ -4,6 +4,7 @@ import { isPreview, site } from "@/config/site";
 import type { Ui } from "@/content/en/ui";
 import { Consent } from "./Consent";
 import { Pending } from "./gates";
+import { Menu } from "./Menu";
 import { NewsletterForm } from "./NewsletterForm";
 
 function Logo() {
@@ -15,11 +16,6 @@ function Logo() {
 }
 
 export function Header({ ui, path }: { ui: Ui; path: string }) {
-  const links = ui.nav.map((item) => (
-    <a key={item.path} href={item.path} aria-current={item.path === path ? "page" : undefined}>
-      {item.label}
-    </a>
-  ));
   return (
     <header className="site-header">
       {isPreview && <p className="preview-bar">Preview. Not live, and hidden from search engines. Marked items still need real content.</p>}
@@ -27,16 +23,10 @@ export function Header({ ui, path }: { ui: Ui; path: string }) {
         <a href="/" aria-label={`${site.name}, ${ui.home.toLowerCase()}`}>
           <Logo />
         </a>
-        <nav className="wide-nav" aria-label={ui.mainNav}>
-          {links}
-        </nav>
+        <Menu ui={ui} path={path} />
         <a className="button brand" href="/contact/">
           {ui.navButton}
         </a>
-        <details className="small-nav">
-          <summary>{ui.menu}</summary>
-          <nav aria-label={ui.mainNav}>{links}</nav>
-        </details>
       </div>
     </header>
   );

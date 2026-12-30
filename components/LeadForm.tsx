@@ -9,6 +9,8 @@ interface Props {
   form: string;
   page: string;
   rules: readonly FieldRule[];
+  /** Service that is chosen when the form opens. */
+  service?: string;
   button: string;
   text: Ui["form"];
   replyTime: string | null;
@@ -17,7 +19,7 @@ interface Props {
 
 const autoComplete: Record<string, string> = { name: "name", email: "email", url: "url" };
 
-export function LeadForm({ form, page, rules, button, text, replyTime, whatsapp }: Props) {
+export function LeadForm({ form, page, rules, service, button, text, replyTime, whatsapp }: Props) {
   const { busy, result, send, markStart } = useSend(whatsapp ? text.failedWhatsApp : text.failed);
   const done = useRef<HTMLDivElement>(null);
 
@@ -77,7 +79,7 @@ export function LeadForm({ form, page, rules, button, text, replyTime, whatsapp 
             {rule.type === "textarea" ? (
               <textarea {...shared} maxLength={rule.max} rows={4} />
             ) : rule.type === "select" ? (
-              <select {...shared} defaultValue="">
+              <select {...shared} defaultValue={service ?? ""}>
                 <option value="" disabled>
                   {text.choose}
                 </option>
