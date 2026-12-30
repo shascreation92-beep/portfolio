@@ -1,0 +1,143 @@
+import { business, claims, contact } from "@/config/facts";
+import { isPreview, site } from "@/config/site";
+import { pageAt } from "@/content/registry";
+import type { Locale, Page } from "@/content/types";
+import { forms } from "@/lib/forms";
+import { structuredData } from "@/lib/structured-data";
+import { BlockView } from "./Blocks";
+import { Pending } from "./gates";
+import { LeadForm } from "./LeadForm";
+
+function WhatsApp({ label }: { label: string }) {
+  return contact.whatsapp ? (
+    <a className="button quiet" href={`https://wa.me/${contact.whatsapp}`}>
+      {label}
+    </a>
+  ) : (
+    <Pending what="WhatsApp number, shown here as the second option" />
+  );
+}
+
+export function crumbs(page: Page): Page[] {
+  if (page.path === "/") return [];
+  const home = pageAt("/")!;
+  const parent = page.parent ? pageAt(page.parent) : undefined;
+  return [home, ...(parent ? [parent] : []), page];
+}
+
+export function PageView({ page, locale }: { page: Page; locale: Locale }) {
+  const { ui } = locale;
+  const trail = crumbs(page);
+  const formText = page.form && ui.forms[page.form];
+  const bookingLink = page.form === "call" ? contact.bookingUrl : null;
+
+  return (
+    <main id="content" className={page.article || page.legalDraft ? "reading" : undefined}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(page, trail) }} />
+
+      <div className="hero">
+        <div className="wrap">
+          <div className="hero-text">
+            {trail.length > 0 && (
+              <nav className="crumbs" aria-label={ui.breadcrumbs}>
+                <ol>
+                  {trail.map((item) => (
+                    <li key={item.path}>{item === page ? <span aria-current="page">{item.crumb}</span> : <a href={item.path}>{item.crumb}</a>}</li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <h1>{page.h1}</h1>
+            <div className="answer">{page.answer}</div>
+            {page.article && (
+              <p className="byline">
+                {ui.writtenBy} {business.publicName ?? site.name}
+                {business.publicName && business.publicRole && `, ${business.publicRole}`}. {ui.updated}{" "}
+                <time dateTime={page.article.checked}>
+                  {new Date(page.article.checked).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+                </time>
+                . {!business.publicName && <Pending what="author name and role" />}
+              </p>
+            )}
+            {formText && !page.article && (
+              <div className="actions">
+                <a className="button" href={bookingLink ?? "#form"}>
+                  {page.button ?? formText.button}
+                </a>
+                {page.secondLink ? (
+                  <a className="button quiet" href={page.secondLink.path}>
+                    {page.secondLink.label}
+                  </a>
+                ) : (
+                  <WhatsApp label={ui.whatsapp} />
+                )}
+              </div>
+            )}
+            {page.otherVersion && (
+              <p className="other-version">
+                {page.otherVersion.text} <a href={page.otherVersion.path}>{page.otherVersion.label}</a>
+              </p>
+            )}
+          </div>
+          {page.glance && (
+            <div className="glance">
+              <h2>{page.glance.title}</h2>
+              <dl>
+                {page.glance.rows.filter((row) => isPreview || row.ready !== false).map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="wrap blocks">
+        {page.legalDraft && !business.privacyAndTermsReviewed && isPreview && (
+          <p>
+            <Pending what="this is a draft for legal review" />
+          </p>
+        )}
+        {page.blocks.map((block) => (
+          <BlockView key={block.heading} block={block} />
+        ))}
+        {page.article && (
+          <section className="block">
+            <h2>{ui.sources}</h2>
+            <ul className="body">
+              {page.article.sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url}>{source.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {page.form && formText && (
+        <section className="form-band" id="form">
+          <div className="wrap">
+            <div>
+              <h2>{formText.title}</h2>
+              <p>{formText.text}</p>
+              <WhatsApp label={ui.whatsapp} />
+            </div>
+            <LeadForm
+              form={page.form}
+              page={page.path}
+              rules={forms[page.form]}
+              button={formText.button}
+              text={ui.form}
+              replyTime={claims.repliesInOneBusinessDay ? ui.form.replyTime : null}
+              whatsapp={contact.whatsapp}
+            />
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

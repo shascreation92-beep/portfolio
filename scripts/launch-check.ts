@@ -1,0 +1,32 @@
+/** Lists everything that is still missing. Exits with an error until the site is ready to go live. */
+import { answerLabels, answers, business, claimLabels, claims, contact, services, team } from "../config/facts.ts";
+
+const missing: string[] = [];
+const need = (value: unknown, label: string) => {
+  if (!value) missing.push(label);
+};
+
+need(contact.whatsapp, "WhatsApp number");
+need(contact.phone, "phone number");
+need(contact.email, "business email");
+need(contact.bookingUrl, "booking link");
+need(business.publicName, "public name");
+need(business.publicRole, "public role");
+need(business.city, "city");
+need(business.registeredName, "registered business name");
+need(business.privacyAndTermsReviewed, "legal review of the privacy policy and terms");
+need(business.socialProfiles.length, "real social profile links");
+need(team.length, "team members who agreed to be shown");
+for (const service of Object.values(services)) {
+  need(service.deliverable, `${service.name}: confirm you can deliver the scope and timeline on the page`);
+  need(service.priceConfirmed, `${service.name}: confirm the price ($${service.usd} / £${service.gbp})`);
+}
+for (const [id, value] of Object.entries(answers)) need(value, answerLabels[id as keyof typeof answers]);
+for (const [id, value] of Object.entries(claims)) need(value, `Confirm: ${claimLabels[id as keyof typeof claims]}`);
+for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) need(process.env[name], `server setting ${name}`);
+
+if (missing.length > 0) {
+  console.error(`Not ready to go live. ${missing.length} item(s) missing:\n- ${missing.join("\n- ")}`);
+  process.exit(1);
+}
+console.log("Every required item is filled in.");

@@ -1,80 +1,63 @@
-# VRANKLY — High-Performance Digital Agency & Portfolio Website
-**CEO & Founder: Faizan Cheena**
+# Pipelvo website
 
-An elite, high-performance web application showcasing VRankly's full-spectrum digital agency capabilities: SEO/AEO/GEO ranking dominance, Google & Meta Ads, AI Automations, and 24/7 business operations.
+Next.js and TypeScript. Every page is built as static HTML. Two small server routes receive the forms.
 
----
+## Run it
 
-## ✨ Features & Architecture
+Needs Node 22 or later.
 
-- **Multi-Page Structure**:
-  - `#/` — **Home Page**: Hero with dynamic typography, metrics counter, client trust marquee, flagship showcase teasers, core capabilities, why choose us bento grid, and testimonials reel.
-  - `#/about` — **About Us**: Origin story, engineering creed, interactive chronology milestones (2020-2026), and engineering pillars.
-  - `#/services` — **Services & Scope Calculator**: 6 engineering verticals, 5-stage delivery methodology, and an interactive **Project Scope & Cost Estimator** that calculates budget and sprint timelines in real time.
-  - `#/portfolio` — **Portfolio Showcase**: Interactive category filtering (`AI & ML`, `Mobile`, `Cloud & DevOps`, `HealthTech`), high-res project mockups, key metrics, and in-depth **Case Study Modals**.
-  - `#/team` — **Team Section**: Dedicated leadership and senior engineering representation with high-res executive portraits, role titles, bios, core mastery tags, social links, and open career roles.
-  - `#/contact` — **Interactive Contact**: Form with live field validation, service picker, budget pills, celebratory confetti effect upon submission, ticket ID generation, direct contact channels (Email, Phone, WhatsApp), global office locations, and FAQ accordion.
+```
+npm ci
+npm run dev            # preview mode on http://localhost:3000
+npm run build:preview  # preview build: samples and "To confirm" notes show, search engines are blocked
+npm run build          # production build
+npm start              # serve the last build
+```
 
-- **Design System & Aesthetics**:
-  - Futuristic Dark Mode with Radial Cyber Mesh Gradients.
-  - Frosted Glassmorphism panels with subtle border highlights.
-  - Interactive HTML5 Canvas particle background connecting floating nodes to the user's cursor.
-  - Cursor Glow follower with buttery smoothing.
-  - 100% Mobile Responsive design with animated sliding drawer navigation.
+Before each pull request: `npm test && npm run typecheck && npm run lint && npm run build`.
 
----
+## Preview and production
 
-## 🚀 How to Run Locally
+`SITE_ENV=preview` shows sample content and every missing fact. Anything else counts as production.
 
-1. **Install dependencies** (already done):
-   ```bash
-   npm install
-   ```
+In production, samples and unconfirmed facts are left out. The build fails if one gets through:
 
-2. **Start Development Server**:
-   ```bash
-   npm run dev
-   ```
-   Open your browser at `http://localhost:5173/`.
+- `components/Sample.tsx` stops the build when a sample is rendered.
+- `scripts/check-output.mjs` reads the finished HTML and stops on samples, unconfirmed notes, the old brand name, banned words, broken links, and wrong titles, canonicals, hreflang or sitemap entries.
 
-3. **Build for Production**:
-   ```bash
-   npm run build
-   ```
-   The compiled, minified, ultra-fast production bundle is created in the `dist/` directory.
+`npm run launch-check` lists the facts and server settings that are still missing.
 
----
+## Where to change things
 
-## 🌐 How to Upload / Deploy
+| What | Where |
+| --- | --- |
+| Domain and site name | `config/site.ts` |
+| Phone, email, prices, team, confirmed promises | `config/facts.ts` |
+| Page text | `content/en/` |
+| Sample content | `content/samples.ts` |
+| Form fields and rules | `lib/forms.ts` |
 
-### Option 1: Uploading to cPanel / Shared Hosting / Apache
-1. Run `npm run build`.
-2. Open your hosting File Manager (e.g. cPanel `public_html`).
-3. Upload all files and folders located inside the `dist/` directory:
-   - `index.html`
-   - `assets/`
-   - `images/`
-   - `.htaccess`
-4. Your site will instantly go live!
+## Forms
 
-### Option 2: Uploading with WordPress
-- **Standalone subfolder**: Create a folder in your WordPress hosting (e.g. `yourdomain.com/portfolio`) and drop the contents of the `dist/` folder into it.
-- **Custom Page / iFrame**: You can embed the build into any WordPress template page.
+A valid form is saved first, then emailed, then sent to the CRM if one is set. The visitor only sees a success message when the save and the email both worked. A CRM failure is logged and marked in the saved record.
 
-### Option 3: 1-Click Free Hosting (Vercel / Netlify / GitHub Pages)
-- **Vercel**: Run `npx vercel` or drag-and-drop the `dist` folder onto [vercel.com](https://vercel.com).
-- **Netlify**: Drag-and-drop the `dist` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
+Leads are saved as one JSON record per line in `LEADS_DIR/leads.jsonl`, and subscribers in `LEADS_DIR/subscribers.jsonl`.
 
----
+Copy `.env.example` and fill it in on the server. Never commit the real values.
 
-## 🛠️ How to Customize Data & Content
+## Hosting
 
-All content is cleanly separated and centralized in:
-`src/data/portfolioData.js`
+The host needs:
 
-- **Company Name & Contact**: Edit `COMPANY_INFO` (name, email, phone, stats).
-- **Team Members**: Add or update names, roles, bios, and portraits in `TEAM_MEMBERS`.
-- **Projects**: Add or edit case studies, metrics, tags, and images in `PROJECTS`.
-- **Services**: Update offerings and deliverables in `SERVICES`.
-- **Testimonials**: Update client quotes and ratings in `TESTIMONIALS`.
-- **FAQs**: Update frequently asked questions in `FAQS`.
+- A running Node process (`npm start`). A static-only host cannot receive the forms.
+- A disk that survives restarts, for `LEADS_DIR`. Keep it outside the web folder and back it up.
+- HTTPS and a proxy that adds the visitor's address to `X-Forwarded-For`. Without that header all visitors share one spam limit of eight sends in ten minutes.
+- One process. The spam limit is held in memory, so several processes would each count separately.
+
+## Add a language
+
+1. Copy `content/en/` to `content/fr/` and translate it. Page paths start with `/fr/`, and `lang` is `fr`.
+2. Add the new locale to `content/registry.ts`.
+3. Give pages that are true translations the same `versions.group`, so hreflang links them.
+
+Nothing for a new language shows until step 2.

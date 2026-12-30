@@ -1,0 +1,32 @@
+import type { Locale } from "../types";
+import { aiSearch } from "./ai-search";
+import { audit } from "./audit";
+import { about, contactPage, pricing, privacy, terms, work } from "./company";
+import { articles, guidesHub } from "./guides";
+import { home } from "./home";
+import { productUpload } from "./product-upload";
+import { shopifySeo } from "./shopify-seo";
+import { ui } from "./ui";
+import { ukShopifySeo } from "./uk-shopify-seo";
+import { whiteLabel } from "./white-label";
+
+export const en: Locale = {
+  ui,
+  pages: [
+    home,
+    shopifySeo,
+    ukShopifySeo,
+    whiteLabel,
+    audit,
+    aiSearch,
+    productUpload,
+    pricing,
+    work,
+    about,
+    contactPage,
+    guidesHub,
+    ...articles,
+    privacy,
+    terms,
+  ],
+};
