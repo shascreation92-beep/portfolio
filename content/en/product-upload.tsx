@@ -5,7 +5,7 @@ import { questions as q } from "./questions";
 export const productUpload: Page = {
   path: "/services/shopify-product-upload/",
   lang: "en",
-  title: "Shopify Product Upload and Data Entry - Pipelvo",
+  title: "Shopify Product Upload and Data Entry - Nexven SEO",
   description: "E-commerce product data entry services for Shopify stores. Send a sheet and images. We check, format and import your products. See scope, steps and price.",
   h1: "Shopify product upload and data entry",
   crumb: "Shopify product upload",

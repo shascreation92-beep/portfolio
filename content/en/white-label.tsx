@@ -6,7 +6,7 @@ import { questions as q } from "./questions";
 export const whiteLabel: Page = {
   path: "/services/white-label-seo/",
   lang: "en",
-  title: "White Label SEO Services for Agencies - Pipelvo",
+  title: "White Label SEO Services for Agencies - Nexven SEO",
   description: "White label SEO services for agencies. We do the audits, content, fixes and reports under your name. See the scope, turnaround and partner prices.",
   h1: "White label SEO for agencies",
   crumb: "White label SEO",
@@ -73,7 +73,7 @@ export const whiteLabel: Page = {
       kind: "table",
       heading: "Who does what",
       intro: "Most trouble between agencies and partners comes from work nobody owned. This is the split we start from.",
-      head: ["Job", "Your agency", "Pipelvo"],
+      head: ["Job", "Your agency", "Nexven SEO"],
       rows: [
         ["Client relationship", "Owns it", "Stays out of sight"],
         ["Goals and budget", "Agrees them with the client", "Says what is realistic"],

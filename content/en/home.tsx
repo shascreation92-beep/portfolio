@@ -7,8 +7,8 @@ import { serviceLines } from "./services";
 export const home: Page = {
   path: "/",
   lang: "en",
-  title: "SEO for Online Stores and Agencies - Pipelvo",
-  description: "Pipelvo does SEO for Shopify and e-commerce stores, and white label SEO for agencies. See what is included, how it works and what it costs.",
+  title: "SEO for Online Stores and Agencies - Nexven SEO",
+  description: "Nexven SEO helps Shopify and e-commerce stores get found, and does white label work for agencies. See what is included, how it works and what it costs.",
   h1: "SEO for online stores and the agencies that serve them",
   crumb: "Home",
   answer: (
@@ -142,7 +142,7 @@ export const home: Page = {
         <>
           <Claim id="founderStory">
             <p>
-              Pipelvo is a small remote team. <a href="/about/">Read about us</a>.
+              Nexven SEO is a small remote team. <a href="/about/">Read about us</a>.
             </p>
           </Claim>
           <Pending what="your name, role and photo" />

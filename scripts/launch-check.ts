@@ -1,12 +1,21 @@
-/** Lists everything that is still missing. Exits with an error until the site is ready to go live. */
+/**
+ * Lists what is still missing. Items that block the launch end with an error, and deploy/deploy.sh then stops.
+ * Optional items stay hidden on the live site until they are filled in.
+ */
 import { answerLabels, answerService, answers, business, claimLabels, claims, contact, services, team } from "../config/facts.ts";
+import { site } from "../config/site.ts";
 import { added, extras } from "../content/en/catalog.ts";
 
-const missing: string[] = [];
+const blocking: string[] = [];
+const optional: string[] = [];
+const block = (value: unknown, label: string) => {
+  if (!value) blocking.push(label);
+};
 const need = (value: unknown, label: string) => {
-  if (!value) missing.push(label);
+  if (!value) optional.push(label);
 };
 
+block(site.domainRegistered, `domain ${site.domain}: register it`);
 need(contact.whatsapp, "WhatsApp number");
 need(contact.phone, "phone number");
 need(contact.email, "business email");
@@ -19,22 +28,25 @@ need(business.privacyAndTermsReviewed, "legal review of the privacy policy and t
 need(business.socialProfiles.length, "real social profile links");
 need(team.length, "team members who agreed to be shown");
 for (const service of Object.values(services)) {
-  need(service.deliverable, `${service.name}: confirm you can deliver the scope and timeline on the page`);
+  block(service.deliverable, `${service.name}: confirm you can deliver the scope and timeline on the page`);
   need(service.priceConfirmed, `${service.name}: confirm the price ($${service.usd} / £${service.gbp})`);
 }
 for (const [id, value] of Object.entries(answers)) {
   const service = answerService[id as keyof typeof answers];
   const waits = id === "otherAdPlatforms" ? extras["other-ad-platforms"].status === "draft" : service && added[service].status === "draft";
-  if (!waits) need(value, answerLabels[id as keyof typeof answers]);
+  // The privacy policy has to say how long form messages are kept.
+  if (!waits) (id === "leadRetention" ? block : need)(value, answerLabels[id as keyof typeof answers]);
 }
 for (const [id, value] of Object.entries(claims)) need(value, `Confirm: ${claimLabels[id as keyof typeof claims]}`);
-for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) need(process.env[name], `server setting ${name}`);
+for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) block(process.env[name], `server setting ${name}`);
 
 const drafts = [...Object.values(added), ...Object.values(extras).map((extra) => ({ name: extra.title, status: extra.status }))].filter((item) => item.status === "draft");
 if (drafts.length > 0) console.log(`Drafts, not on the live site: ${drafts.map((item) => item.name).join(", ")}\n`);
 
-if (missing.length > 0) {
-  console.error(`Not ready to go live. ${missing.length} item(s) missing:\n- ${missing.join("\n- ")}`);
+if (optional.length > 0) console.log(`Optional, hidden until filled in (${optional.length}):\n- ${optional.join("\n- ")}\n`);
+
+if (blocking.length > 0) {
+  console.error(`Not ready to go live. ${blocking.length} item(s) block the launch:\n- ${blocking.join("\n- ")}`);
   process.exit(1);
 }
-console.log("Every required item is filled in.");
+console.log("Nothing blocks the launch.");

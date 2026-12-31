@@ -3,17 +3,10 @@ import { analyticsId } from "@/config/analytics";
 import { isPreview, site } from "@/config/site";
 import type { Ui } from "@/content/en/ui";
 import { Consent } from "./Consent";
+import { Logo } from "./Logo";
 import { Pending } from "./gates";
 import { Menu } from "./Menu";
 import { NewsletterForm } from "./NewsletterForm";
-
-function Logo() {
-  return (
-    <span className="logo">
-      {site.name}
-    </span>
-  );
-}
 
 export function Header({ ui, path }: { ui: Ui; path: string }) {
   return (
@@ -21,7 +14,7 @@ export function Header({ ui, path }: { ui: Ui; path: string }) {
       {isPreview && <p className="preview-bar">Preview. Not live, and hidden from search engines. Marked items still need real content.</p>}
       <div className="wrap">
         <a href="/" aria-label={`${site.name}, ${ui.home.toLowerCase()}`}>
-          <Logo />
+          <Logo id="logo-top" />
         </a>
         <Menu ui={ui} path={path} />
         <a className="button brand" href="/contact/">
@@ -47,7 +40,7 @@ export function Footer({ ui }: { ui: Ui }) {
     <footer className="site-footer">
       <div className="wrap">
         <div className="about">
-          <Logo />
+          <Logo id="logo-foot" />
           <p>{site.summary}</p>
           {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending what="business email" />}
           {business.registeredName && business.city ? (

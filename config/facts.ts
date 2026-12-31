@@ -164,7 +164,7 @@ export const answerLabels: Record<keyof typeof answers, string> = {
   seoTitlesAddOn: "extra price per 100 products for SEO titles",
   supplierDataPrivacy: "who can open a client's product file and when it is deleted",
   accountLead: "name and role of the person who runs client accounts",
-  leadRetention: "how long form messages are kept",
+  leadRetention: "how long form messages are kept, for example 12 months",
   technicalPlatforms: "platforms you fix (your report suggests Shopify, WordPress and Next.js)",
   emailTools: "email tools besides Klaviyo (your report suggests Mailchimp, Omnisend and Shopify Email)",
   buildsNewStores: "whether you build new Shopify stores",

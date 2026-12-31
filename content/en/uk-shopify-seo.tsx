@@ -8,13 +8,13 @@ export const ukShopifySeo: Page = {
   path: "/uk/shopify-seo-agency/",
   lang: "en-GB",
   versions: { group: shopifyVersions, hreflang: "en-GB" },
-  title: "Shopify SEO Agency for UK Stores - Pipelvo",
+  title: "Shopify SEO Agency for UK Stores - Nexven SEO",
   description: "A Shopify SEO agency for UK stores. Collection pages, delivery and returns pages, and theme fixes, with prices in pounds and calls in UK hours.",
   h1: "Shopify SEO agency for UK stores",
   crumb: "Shopify SEO, UK",
   answer: (
     <p>
-      Pipelvo is a remote Shopify SEO agency that works with UK stores. We improve the pages British shoppers land on, from category to checkout
+      Nexven SEO is a remote Shopify SEO agency that works with UK stores. We improve the pages British shoppers land on, from category to checkout
       questions, and sort out the technical faults behind them.
       <PriceSentence id="shopify-seo" currency="gbp">
         {(price) => `Monthly work is priced ${price}.`}

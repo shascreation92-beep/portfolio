@@ -1,4 +1,4 @@
-# Pipelvo website
+# Nexven SEO website
 
 Next.js and TypeScript. Every page is built as static HTML. Two small server routes receive the forms, and one runs the SEO checker.
 
@@ -25,7 +25,7 @@ In production, samples and unconfirmed facts are left out. The build fails if on
 - `components/Sample.tsx` stops the build when a sample is rendered.
 - `scripts/check-output.mjs` reads the finished HTML and stops on samples, unconfirmed notes, the old brand name, banned words, broken links, and wrong titles, canonicals, hreflang or sitemap entries.
 
-`npm run launch-check` lists the facts and server settings that are still missing.
+`npm run launch-check` lists what blocks the launch and what is optional.
 
 ## Where to change things
 
@@ -63,15 +63,17 @@ Copy `.env.example` and fill it in on the server. Never commit the real values.
 
 ## Hosting
 
-The SEO checker needs outgoing access to ports 80 and 443. It does not use a proxy.
+The site needs one running Node process, a disk that survives restarts for the leads, and a mail server login. A static-only host cannot receive the forms. The SEO checker needs outgoing access to ports 80 and 443, without a proxy.
 
+`deploy/` holds the setup for an Ubuntu server:
 
-The host needs:
+1. Install Node.js 22 or newer, then run `deploy/setup.sh` as root. It adds a user, a service on port 3100 and an nginx site, and leaves other sites alone.
+2. Fill in `/etc/nexven-seo.env`.
+3. Run `/srv/nexven-seo/source/deploy/deploy.sh`. Run it again for every update. Add a branch name to use one other than `main`.
 
-- A running Node process (`npm start`). A static-only host cannot receive the forms.
-- A disk that survives restarts, for `LEADS_DIR`. Keep it outside the web folder and back it up.
-- HTTPS and a proxy that adds the visitor's address to `X-Forwarded-For`. Without that header all visitors share one spam limit of eight sends in ten minutes, and the SEO checker has the same limit of its own.
-- One process. The spam limit is held in memory, so several processes would each count separately.
+`deploy.sh` builds and tries the new version next to the running one. If the build, the launch check, the mail login or the start fails, the live site stays as it was. If the new version fails after the switch, the old one comes back.
+
+Leads are in `/var/lib/nexven-seo/leads`. Back that folder up. Run one process only, because the spam limit is held in memory.
 
 ## Add a language
 

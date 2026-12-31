@@ -12,17 +12,17 @@ const allServices: ServiceId[] = ["shopify-seo", "white-label", "audit", "ai-sea
 export const pricing: Page = {
   path: "/pricing/",
   lang: "en",
-  title: "Pricing - Pipelvo",
-  description: "Pipelvo pricing for Shopify SEO, white label SEO, audits, answer engine optimization and product upload, in US dollars and pounds.",
+  title: "Pricing - Nexven SEO",
+  description: "Nexven SEO pricing for Shopify SEO, white label SEO, audits, answer engine optimization and product upload, in US dollars and pounds.",
   h1: "What each service costs",
   crumb: "Pricing",
   answer: allServices.every(priceIsVisible) ? (
     <p>
-      Pipelvo pricing is on this page, in US dollars and pounds. Monthly work has a starting price, because a store with 5,000 products needs more than
+      Nexven SEO pricing is on this page, in US dollars and pounds. Monthly work has a starting price, because a store with 5,000 products needs more than
       one with 50. You always get the final price in writing before work starts.
     </p>
   ) : (
-    <p>Pipelvo pricing depends on the size of your site and the work it needs. You always get the final price in writing before work starts.</p>
+    <p>Nexven SEO pricing depends on the size of your site and the work it needs. You always get the final price in writing before work starts.</p>
   ),
   form: "plan",
   button: "Choose a plan",
@@ -90,13 +90,13 @@ export const pricing: Page = {
 export const work: Page = {
   path: "/work/",
   lang: "en",
-  title: "Work and Case Studies - Pipelvo",
-  description: "Pipelvo case studies. We only publish client results with written permission and data to back them up. Until then, see how we report our work.",
+  title: "Work and Case Studies - Nexven SEO",
+  description: "Nexven SEO case studies. We only publish client results with written permission and data to back them up. Until then, see how we report our work.",
   h1: "Our work",
   crumb: "Work",
   answer: (
     <p>
-      Pipelvo case studies go here once a client agrees in writing and the numbers can be checked. We would rather show you a short page than fill it with
+      Nexven SEO case studies go here once a client agrees in writing and the numbers can be checked. We would rather show you a short page than fill it with
       logos and claims you cannot verify.
     </p>
   ),
@@ -160,9 +160,9 @@ export const work: Page = {
 export const about: Page = {
   path: "/about/",
   lang: "en",
-  title: "About - Pipelvo",
-  description: "Pipelvo is a small remote team that does SEO for online stores and for agencies. Read what we do, how we work and what we will not do.",
-  h1: "About Pipelvo",
+  title: "About - Nexven SEO",
+  description: "Nexven SEO is a small remote team that works for online stores and for agencies. Read what we do, how we work and what we will not do.",
+  h1: "About Nexven SEO",
   crumb: "About",
   answer:
     claims.founderStory || isPreview ? (
@@ -268,18 +268,19 @@ export const about: Page = {
 export const contactPage: Page = {
   path: "/contact/",
   lang: "en",
-  title: "Contact - Pipelvo",
-  description: "Contact Pipelvo about SEO for your online store or white label SEO for your agency. Send a message and a person will read it.",
+  title: "Contact - Nexven SEO",
+  description: "Contact Nexven SEO about SEO for your online store or white label SEO for your agency. Send a message and a person will read it.",
   h1: "Contact us",
   crumb: "Contact",
   answer: <p>Tell us about your site and what you want from it. A person reads every message. You do not need to prepare anything.</p>,
   form: "contact",
   glance: {
-    title: "Other ways to reach us",
+    title: contact.email || contact.phone || isPreview ? "Other ways to reach us" : "Good to know",
     rows: [
       { label: "Email", ready: Boolean(contact.email), value: contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending what="business email" /> },
       { label: "Phone", ready: Boolean(contact.phone), value: contact.phone ? <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a> : <Pending what="phone number" /> },
       { label: "Languages", value: "We answer in English" },
+      { label: "How we work", value: "Remotely" },
     ],
   },
   blocks: [],
@@ -290,8 +291,8 @@ const controller = business.registeredName && business.city ? `${business.regist
 export const privacy: Page = {
   path: "/privacy/",
   lang: "en",
-  title: "Privacy Policy - Pipelvo",
-  description: "What Pipelvo collects when you use this website, why we collect it, who can see it and how to have it removed.",
+  title: "Privacy Policy - Nexven SEO",
+  description: "What Nexven SEO collects when you use this website, why we collect it, who can see it and how to have it removed.",
   h1: "Privacy policy",
   crumb: "Privacy",
   legalDraft: true,
@@ -356,7 +357,7 @@ export const privacy: Page = {
       heading: "How long we keep it",
       body: (
         <>
-          <Answer id="leadRetention">{(value) => <p>{value}</p>}</Answer>
+          <Answer id="leadRetention">{(value) => <p>We keep form messages for {value}.</p>}</Answer>
           <p>We keep your subscription until you ask us to remove you.</p>
         </>
       ),
@@ -377,8 +378,8 @@ export const privacy: Page = {
 export const terms: Page = {
   path: "/terms/",
   lang: "en",
-  title: "Terms of Service - Pipelvo",
-  description: "The terms for using the Pipelvo website and the basics that apply when you order work from us.",
+  title: "Terms of Service - Nexven SEO",
+  description: "The terms for using the Nexven SEO website and the basics that apply when you order work from us.",
   h1: "Terms of service",
   crumb: "Terms",
   legalDraft: true,

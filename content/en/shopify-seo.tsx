@@ -11,7 +11,7 @@ export const shopifySeo: Page = {
   path: "/services/shopify-seo/",
   lang: "en",
   versions: { group: shopifyVersions, hreflang: "en", isDefault: true },
-  title: "Shopify SEO Services and Prices - Pipelvo",
+  title: "Shopify SEO Services and Prices - Nexven SEO",
   description: "Shopify SEO services for US stores: theme fixes, collection pages, product pages and a monthly report. See the scope, the timeline and the price.",
   h1: "Shopify SEO services for US stores",
   crumb: "Shopify SEO, USA",

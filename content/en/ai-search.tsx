@@ -5,7 +5,7 @@ import { questions as q } from "./questions";
 export const aiSearch: Page = {
   path: "/services/ai-search-optimization/",
   lang: "en",
-  title: "AI Search Optimization Services (AEO) - Pipelvo",
+  title: "AI Search Optimization Services (AEO) - Nexven SEO",
   description: "AI search optimization services: we track which brands AI tools name for your buyers' questions, then improve your pages. See scope and limits.",
   h1: "Answer engine optimization: get named in AI answers",
   crumb: "Answer engine optimization",

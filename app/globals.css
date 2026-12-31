@@ -238,23 +238,20 @@ a:hover {
 }
 
 .logo {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
-  font-family: var(--font-heading), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.04em;
 }
 
-.logo::after {
-  content: "";
-  display: inline-block;
-  width: 0.38em;
-  height: 0.38em;
-  margin-left: 0.1em;
-  border-radius: 50%;
-  background: var(--brand);
+.logo-mark {
+  width: 33px;
+  height: 34px;
+}
+
+.logo-name {
+  width: 126px;
+  height: 14px;
 }
 
 .main-nav,
@@ -456,10 +453,6 @@ a:hover {
     padding-inline: 14px;
   }
 
-  .logo {
-    font-size: 1.25rem;
-  }
-
   .menu-columns {
     grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   }
@@ -475,6 +468,33 @@ a:hover {
   .menu-pages a {
     padding-block: 12px;
     font-weight: 600;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .logo {
+    gap: 7px;
+  }
+
+  .site-header .logo-mark {
+    width: 27px;
+    height: 28px;
+  }
+
+  .site-header .logo-name {
+    width: 102px;
+    height: 12px;
+  }
+
+  .site-header .button {
+    padding-inline: 11px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header .logo-name {
+    display: none;
   }
 }
 
@@ -1436,7 +1456,8 @@ td .price {
   height: 0.8em;
   color: #12151e;
   font-family: var(--font-heading), sans-serif;
-  font-size: min(17vw, 16rem);
+  font-size: min(9.6vw, 9.5rem);
+  white-space: nowrap;
   font-weight: 800;
   line-height: 0.85;
   letter-spacing: -0.06em;

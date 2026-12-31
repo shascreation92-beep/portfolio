@@ -111,7 +111,7 @@ export const ui = {
     failed: "That did not work, so you are not on the list yet. Please try again later.",
   },
   form: {
-    consent: "I agree that Pipelvo can store these details and contact me about this request.",
+    consent: "I agree that Nexven SEO can store these details and contact me about this request.",
     privacyLink: "Read the privacy policy",
     sending: "Sending",
     sent: "Got it. Your message has been sent.",
