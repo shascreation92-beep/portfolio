@@ -7,9 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "SITE_ENV=preview next dev",
-    "build:preview": "SITE_ENV=preview next build && SITE_ENV=preview node --experimental-strip-types scripts/check-output.mjs",
-    "build": "SITE_ENV=production next build && SITE_ENV=production node --experimental-strip-types scripts/check-output.mjs",
+    "dev": "node scripts/fonts.mjs && SITE_ENV=preview next dev",
+    "build:preview": "node scripts/fonts.mjs && SITE_ENV=preview next build && SITE_ENV=preview node --experimental-strip-types scripts/check-output.mjs",
+    "build": "node scripts/fonts.mjs && SITE_ENV=production next build && SITE_ENV=production node --experimental-strip-types scripts/check-output.mjs",
     "launch-check": "SITE_ENV=production node --experimental-strip-types scripts/launch-check.ts",
     "start": "next start",
     "typecheck": "tsc --noEmit",

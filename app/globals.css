@@ -47,7 +47,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading), serif;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -58,8 +58,8 @@ h3 {
 h1 {
   font-size: clamp(1.75rem, 0.9rem + 3.6vw, 3.9rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 h2 {
@@ -162,6 +162,7 @@ a:hover {
   background: #fff;
   color: var(--ground);
   font: inherit;
+  font-family: var(--font-heading), serif;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -240,7 +241,7 @@ a:hover {
 .logo {
   display: inline-block;
   color: var(--ink);
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), serif;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.2;
@@ -260,6 +261,7 @@ a:hover {
 .main-nav,
 .page-links {
   display: flex;
+  font-family: var(--font-heading), serif;
   align-items: center;
   gap: 4px 26px;
   font-size: 0.95rem;
@@ -545,6 +547,7 @@ a:hover {
 
 .answer {
   color: #c9cdd7;
+  font-family: var(--font-heading), serif;
   font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
   line-height: 1.6;
 }
@@ -655,7 +658,7 @@ a:hover {
   padding: 0;
   list-style: none;
   color: #c9cdd7;
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), serif;
   font-weight: 700;
 }
 
@@ -962,7 +965,7 @@ ul.body {
 }
 
 .quote-price {
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), serif;
   font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
   font-weight: 700;
   line-height: 1.25;
@@ -1005,6 +1008,7 @@ ul.body {
   background: var(--brand);
   background-clip: text;
   color: transparent;
+  font-family: var(--font-heading), serif;
   font-size: 2.6rem;
   font-weight: 800;
   line-height: 1.1;
@@ -1435,7 +1439,7 @@ td .price {
   display: block;
   height: 0.8em;
   color: #12151e;
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), serif;
   font-size: min(17vw, 16rem);
   font-weight: 800;
   line-height: 0.85;
