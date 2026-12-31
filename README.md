@@ -38,16 +38,6 @@ In production, samples and unconfirmed facts are left out. The build fails if on
 | Sample content | `content/samples.ts` |
 | Form fields and rules | `lib/forms.ts` |
 
-## The Guka font
-
-Headings, the menu, buttons and intro text use Guka. It is a paid Fontfabric font and this repository is public, so never commit its file.
-
-1. Take the variable WOFF2 file from the web license download.
-2. Save it as `fonts/private/guka.woff2` on the machine that builds the site. Git ignores that folder.
-3. Run `npm run build`. The first line says which font was used.
-
-Without the file, the build uses Hepta Slab, a free font with a similar shape. Small text uses Inter.
-
 ## Put a draft service live
 
 A service with `status: "draft"` in `content/en/catalog.ts` shows in the preview only. The live menu, sitemap, forms and links leave it out.
