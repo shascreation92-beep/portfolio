@@ -39,6 +39,7 @@ export type Block =
   | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string; context?: { text: string; source: { label: string; url: string } } }
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
+  | { kind: "calculator"; heading: string; intro: string }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
   | { kind: "faq"; heading: string; items: Question[] };

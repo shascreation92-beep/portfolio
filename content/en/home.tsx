@@ -49,6 +49,12 @@ export const home: Page = {
           icon: "people",
           price: "white-label",
         },
+        {
+          title: "Local service businesses",
+          text: "Trades, clinics and local firms that need calls. We work on your Google profile, service pages and reviews.",
+          path: "/services/local-seo/",
+          icon: "shield",
+        },
       ],
     },
     { kind: "problems", heading: "What is going wrong?", intro: "Pick the line that sounds like you." },

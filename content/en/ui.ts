@@ -25,6 +25,7 @@ export const ui = {
     servicesLinks: [
       { label: "Shopify SEO, USA", path: "/services/shopify-seo/" },
       { label: "Shopify SEO, UK", path: "/uk/shopify-seo-agency/" },
+      { label: "Local SEO", path: "/services/local-seo/" },
       { label: "White label SEO", path: "/services/white-label-seo/" },
       { label: "SEO audit", path: "/services/seo-audit/" },
       { label: "Answer engine optimization", path: "/services/ai-search-optimization/" },
@@ -35,6 +36,7 @@ export const ui = {
       { label: "Pricing", path: "/pricing/" },
       { label: "Work", path: "/work/" },
       { label: "Guides", path: "/guides/" },
+      { label: "Lead ROI calculator", path: "/tools/lead-generation-roi-calculator/" },
       { label: "About", path: "/about/" },
       { label: "Contact", path: "/contact/" },
       { label: "Privacy", path: "/privacy/" },
@@ -59,6 +61,26 @@ export const ui = {
     text: "We would like to use Google Analytics to see which pages people read. It stays off unless you accept.",
     accept: "Accept",
     decline: "Decline",
+  },
+  calculator: {
+    example: { adSpend: "1500", fee: "500", leads: "40", closeRate: "20", profit: "400" },
+    fields: {
+      adSpend: "Ad spend",
+      fee: "Agency and tool fees",
+      leads: "Leads",
+      closeRate: "Share of leads that buy (%)",
+      profit: "Profit per customer, before marketing",
+    },
+    results: {
+      costPerLead: "Cost per lead",
+      breakEvenPerLead: "Most a lead may cost",
+      customers: "New customers",
+      costPerCustomer: "Cost per customer",
+      returned: "Back for each 1 spent",
+    },
+    left: "Left after marketing",
+    loss: "Lost this month",
+    invalid: "Please fill in every box with a number of 0 or more. The share of leads can be 100 at most.",
   },
   newsletter: {
     title: "New guides by email",

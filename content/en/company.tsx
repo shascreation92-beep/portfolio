@@ -36,6 +36,7 @@ export const pricing: Page = {
         ["You sell on Shopify in the USA and want more buyers from Google", <a key="us" href="/services/shopify-seo/">Shopify SEO, USA</a>],
         ["You sell on Shopify in the UK", <a key="uk" href="/uk/shopify-seo-agency/">Shopify SEO, UK</a>],
         ["You run an agency and clients ask for SEO", <a key="wl" href="/services/white-label-seo/">White label SEO</a>],
+        ["You serve a local area and want more calls", <a key="local" href="/services/local-seo/">Local SEO</a>],
         ["You do not know what is wrong yet", <a key="audit" href="/services/seo-audit/">SEO audit</a>],
         ["AI tools name your competitors and not you", <a key="ai" href="/services/ai-search-optimization/">Answer engine optimization</a>],
         ["You have a sheet of products to add", <a key="up" href="/services/shopify-product-upload/">Shopify product upload</a>],
@@ -198,7 +199,7 @@ export const about: Page = {
       kind: "extras",
       heading: "Smaller jobs we can add",
       intro: "These go with a service above. They are too small to need a page of their own.",
-      ids: ["business-profile", "other-ad-platforms", "local-services-ads", "ad-tracking", "ad-creative", "ai-consulting", "writing-jobs"],
+      ids: ["ai-consulting", "writing-jobs"],
     },
     { kind: "services", heading: "More services", intro: "Each of these has its own page, with what is included and what is not.", ids: [...addedServiceIds] },
     {

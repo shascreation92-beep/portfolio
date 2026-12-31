@@ -321,22 +321,288 @@ const bestApps: Page = {
   ],
 };
 
-export const articles = [isShopifyGood, bestApps];
+const chooseAgency: Page = {
+  path: "/guides/how-to-choose-an-seo-agency/",
+  parent: "/guides/",
+  lang: "en",
+  title: "How to Choose an SEO Agency: 9 Questions - Pipelvo",
+  description: "Nine questions to ask an SEO agency, what a good answer sounds like and seven warning signs. Includes when you should not hire one, ours included.",
+  h1: "How to choose an SEO agency",
+  crumb: "How to choose an SEO agency",
+  answer: (
+    <p>
+      Choose the agency that can explain what it will do to your site next month, shows work you can check and leaves every account in your name. Walk
+      away from promised rankings, secret methods and link packages. Start with a small paid job before you sign for a year.
+    </p>
+  ),
+  form: "site-review",
+  article: {
+    checked: "2026-12-31",
+    sources: [
+      { label: "Google: Do you need an SEO?", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" },
+      { label: "Google: Spam policies", url: "https://developers.google.com/search/docs/essentials/spam-policies" },
+      { label: "Ahrefs: SEO pricing survey of 439 providers", url: "https://ahrefs.com/blog/seo-pricing" },
+    ],
+  },
+  blocks: [
+    {
+      kind: "prose",
+      heading: "Read this first",
+      body: (
+        <p>
+          We are an SEO agency, so we gain if you hire one. We wrote this list so that you can use it against us too. Ask us the same nine questions.
+        </p>
+      ),
+    },
+    {
+      kind: "table",
+      heading: "Do you need an agency at all?",
+      head: ["Your situation", "Our view"],
+      rows: [
+        ["New site, few pages, more time than money", "Do the basics yourself first. Search Console is free"],
+        ["You need customers this month", "SEO is too slow for that. Look at ads or direct contact"],
+        ["You have a developer and no plan", "Buy one audit, not a monthly contract"],
+        ["You have demand, many pages and nobody to do the work", "An agency or a freelancer makes sense"],
+        ["You plan a redesign or a new platform", "Bring in SEO help before the work starts. Google gives the same advice"],
+      ],
+    },
+    {
+      kind: "table",
+      heading: "Nine questions to ask",
+      intro: "Send these by email before a call. The way an agency answers in writing tells you a lot.",
+      head: ["Ask", "A good answer", "A weak answer"],
+      rows: [
+        ["What would you do on my site in the first month?", "Three or four named tasks, after a look at your site", "A list of services that fits any site"],
+        ["Can I see work you did, and can I check it?", "A live site, a sample audit or a client you may call", "Charts with the name and dates removed"],
+        ["Who does the work?", "A name, a role and where they are", "Our expert team"],
+        ["Which results will we look at?", "Enquiries, orders and clicks from Search Console", "A score from a tool, or a count of links"],
+        ["How do you get links?", "Real mentions, with examples. No payments for links", "A number of links each month"],
+        ["What do you need from us?", "Access, answers and somebody who can approve changes", "Nothing, leave it to us"],
+        ["Who owns the accounts, the content and the data?", "You do, from the first day", "We hold them for you"],
+        ["How do we stop?", "A notice period and a handover, in writing", "A long contract with a fee to leave"],
+        ["What could go wrong?", "One or two honest risks for your site", "Nothing can go wrong"],
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Seven warning signs",
+      body: (
+        <>
+          <ul>
+            <li>A promised first place. Google says no one can guarantee a number one ranking.</li>
+            <li>A &ldquo;special relationship&rdquo; with Google. Google tells you to be careful with that claim.</li>
+            <li>Packages with a fixed number of links. Buying links to rank breaks Google&rsquo;s spam policies.</li>
+            <li>A bad report about your site that arrives by email when you did not ask for one.</li>
+            <li>Methods they will not explain.</li>
+            <li>Pages for fifty towns, all with the same text.</li>
+            <li>They ask for full control of Search Console before you have agreed on anything. Read access is enough for a first check.</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      kind: "prose",
+      heading: "What it costs",
+      body: (
+        <>
+          <p>
+            In the Ahrefs survey of 439 SEO providers, updated in August 2024, the most common price for a one-time project was $2,501 to $5,000. That is
+            what other providers said they charge. It is not our price, and it is not a rule.
+          </p>
+          <p>
+            Compare hours and tasks, not totals. A low price often means a report from a tool and little work on your pages. A high price can mean good
+            work or a big office. The nine questions show you which.
+          </p>
+        </>
+      ),
+    },
+    {
+      kind: "steps",
+      heading: "A safe way to start",
+      steps: [
+        { when: "Week 1", title: "Write down one goal", text: "For example, more enquiries for one service. Leave rankings out of it." },
+        { when: "Week 2", title: "Ask three providers", text: "Send the nine questions. Drop anyone who avoids the one about links." },
+        { when: "Then", title: "Buy one small job", text: "An audit or one page. You learn how they work, and you keep the result if you stop." },
+        { when: "After that", title: "Agree monthly work", text: "With a task list, a notice period and accounts in your name." },
+        { when: "Every three months", title: "Ask what changed", text: "Compare with the same months last year, because most trades have seasons." },
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Common questions",
+      body: (
+        <>
+          <h3>Is a freelancer better than an agency?</h3>
+          <p>
+            A good freelancer costs less and you talk to the person who does the work. An agency can cover writing, code and holidays. For a small site,
+            the person matters more than the size of the firm.
+          </p>
+          <h3>How long until I can judge the work?</h3>
+          <p>Judge the tasks after one month and the direction after a few. Sales usually take longer. If nothing was changed on your site, do not wait.</p>
+          <h3>Should the agency be in my country?</h3>
+          <p>It helps with local habits and call times. For store and technical work it matters less. Ask who writes for your market.</p>
+          <p>
+            Want to start small? See our <a href="/services/seo-audit/">SEO audit</a>. Not sure SEO comes first? Read{" "}
+            <a href="/guides/google-ads-vs-seo/">Google Ads or SEO</a>.
+          </p>
+        </>
+      ),
+    },
+  ],
+};
+
+const adsOrSeo: Page = {
+  path: "/guides/google-ads-vs-seo/",
+  parent: "/guides/",
+  lang: "en",
+  title: "Google Ads vs SEO: Which One First? - Pipelvo",
+  description: "Google Ads or SEO first? Compare speed, cost and risk, see which fits your situation and work out what one lead is worth before you spend.",
+  h1: "Google Ads vs SEO: which one first?",
+  crumb: "Google Ads vs SEO",
+  answer: (
+    <p>
+      Start with Google Ads if you need enquiries now and know what a customer is worth. Start with SEO if you can wait some months and people already
+      search for what you sell. If you can afford both, use ads to learn which searches bring buyers, then write pages for those.
+    </p>
+  ),
+  form: "site-review",
+  article: {
+    checked: "2026-12-31",
+    sources: [
+      { label: "Google: Do you need an SEO?", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" },
+      { label: "Google Ads Help: About average daily budgets", url: "https://support.google.com/google-ads/answer/6385083" },
+      { label: "Google Ads Help: About Quality Score", url: "https://support.google.com/google-ads/answer/6167118" },
+      { label: "Google Business Profile Help: Local ranking", url: "https://support.google.com/business/answer/7091" },
+    ],
+  },
+  blocks: [
+    {
+      kind: "table",
+      heading: "The short comparison",
+      head: ["Question", "Google Ads", "SEO"],
+      rows: [
+        ["How soon do visits come?", "Often on the first day", "Usually after some months"],
+        ["What do you pay for?", "Each click, plus the work", "The work. Clicks are free"],
+        ["What happens when you stop?", "Visits stop at once", "Visits fade slowly"],
+        ["Who controls the place?", "Your bid, your ad and your page, in an auction", "Google decides. Nobody can buy it"],
+        ["Can you test an offer fast?", "Yes, in days or weeks", "No"],
+        ["Main risk", "Paying for searches that never buy", "Months of work on the wrong pages"],
+      ],
+    },
+    {
+      kind: "table",
+      heading: "Pick by situation",
+      head: ["If this is you", "Start with"],
+      rows: [
+        ["Empty calendar next week", "Google Ads, one service, one area"],
+        ["Local firm with an unfinished Google profile", "The profile. It is free to have, and Google says nobody can pay for a better local ranking"],
+        ["Store with hundreds of products and thin category pages", "SEO, starting with the categories"],
+        ["New product that nobody searches for yet", "Neither. Try social ads or direct contact"],
+        ["A click costs more than you can earn from it", "SEO, or a different offer"],
+        ["Your site is slow or unclear", "Fix the site. Both need it"],
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Work out what a lead is worth",
+      body: (
+        <>
+          <p>You need two numbers: the profit from one customer, and how many enquiries turn into customers.</p>
+          <p>
+            An example, not a client result: a customer leaves you $400, and one in five enquiries buys. One lead is worth up to $80. If one in twenty
+            clicks becomes a lead, a click may cost up to $4. If clicks in your trade cost $15, ads will lose money until the page or the offer gets
+            better.
+          </p>
+          <p>
+            Put your own numbers into our <a href="/tools/lead-generation-roi-calculator/">free calculator</a>. It asks for no email address.
+          </p>
+        </>
+      ),
+    },
+    {
+      kind: "prose",
+      heading: "Three things people get wrong",
+      body: (
+        <>
+          <h3>&ldquo;Ads will lift my SEO&rdquo;</h3>
+          <p>They will not. Google says advertising has no effect on your place in its normal results.</p>
+          <h3>&ldquo;My daily budget is a hard limit&rdquo;</h3>
+          <p>
+            It is an average. For most campaigns, Google may spend up to twice that on one day. The monthly limit is 30.4 times the daily average. A
+            daily budget of $20 can mean $40 on a busy day and about $608 in a month.
+          </p>
+          <h3>&ldquo;SEO is free&rdquo;</h3>
+          <p>The clicks are. The writing, the fixes and the waiting are not.</p>
+        </>
+      ),
+    },
+    {
+      kind: "steps",
+      heading: "How to use both",
+      steps: [
+        { when: "Month 1", title: "Fix tracking and the main page", text: "Calls, forms and orders counted once." },
+        { when: "Months 1 to 3", title: "Run a narrow search campaign", text: "One service or product group. Note which searches bring real buyers." },
+        { when: "From month 2", title: "Write pages for those searches", text: "Now you know the words that sell, instead of guessing." },
+        { when: "Later", title: "Compare each search", text: "Where you already rank well, test a lower bid and see if total sales hold." },
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Common questions",
+      body: (
+        <>
+          <h3>Which one is cheaper?</h3>
+          <p>
+            It depends on the click price in your trade and on how strong the sites above you are. Ads cost less to start. SEO can cost less per customer
+            later, if it works.
+          </p>
+          <h3>Can a small firm do both?</h3>
+          <p>Yes, but a small budget split in two often teaches you nothing. Do one well first.</p>
+          <h3>What about Facebook and Instagram?</h3>
+          <p>
+            They reach people who are not searching. They suit products people want when they see them. See{" "}
+            <a href="/services/facebook-instagram-ads/">Facebook and Instagram ads</a>.
+          </p>
+          <p>
+            Ready for help? See <a href="/services/google-ads-management/">Google Ads</a>, <a href="/services/local-seo/">local SEO</a> or{" "}
+            <a href="/services/shopify-seo/">Shopify SEO</a>.
+          </p>
+        </>
+      ),
+    },
+  ],
+};
+
+const shopifyGuides = [isShopifyGood, bestApps];
+const buyerGuides = [chooseAgency, adsOrSeo];
+
+export const articles = [...shopifyGuides, ...buyerGuides];
+
+const guideLinks = (list: Page[]) => list.map((article) => ({ title: article.h1, text: article.description, path: article.path, icon: "answer" as const }));
 
 export const guidesHub: Page = {
   path: "/guides/",
   lang: "en",
-  title: "Shopify and SEO Guides - Pipelvo",
-  description: "Plain English guides about Shopify SEO, SEO apps and getting found by buyers. Each one starts with the answer and lists its sources.",
+  title: "SEO, Ads and Shopify Guides - Pipelvo",
+  description: "Plain English guides about choosing an SEO agency, Google Ads, Shopify SEO and apps. Each one starts with the answer and lists its sources.",
   h1: "Guides",
   crumb: "Guides",
   answer: <p>Short, plain guides for store owners and agencies. Each one starts with the answer, lists its sources and says when the facts were checked.</p>,
   blocks: [
     {
       kind: "links",
-      heading: "Shopify SEO",
-      items: articles.map((article) => ({ title: article.h1, text: article.description, path: article.path, icon: "answer" as const })),
+      heading: "Before you spend money",
+      items: [
+        ...guideLinks(buyerGuides),
+        {
+          title: "Lead generation ROI calculator",
+          text: "Free, with no email needed. See what a lead costs you and the most it may cost.",
+          path: "/tools/lead-generation-roi-calculator/",
+          icon: "chart",
+        },
+      ],
     },
+    { kind: "links", heading: "Shopify SEO", items: guideLinks(shopifyGuides) },
     {
       kind: "prose",
       heading: "How we write them",

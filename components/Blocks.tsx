@@ -8,6 +8,7 @@ import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } f
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
+import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
 
 interface Resolved {
@@ -288,6 +289,19 @@ export function BlockView({ block }: { block: Block }) {
             <a className="button" href="#form">
               {ui.getQuote}
             </a>
+          </div>
+        </section>
+      );
+
+    case "calculator":
+      return (
+        <section className="block calculator-block" id="calculator">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <LeadCalculator text={ui.calculator} />
           </div>
         </section>
       );

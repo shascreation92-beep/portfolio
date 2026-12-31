@@ -3,6 +3,9 @@ import type { Ui } from "@/content/en/ui";
 import { isDraft, shownProblems, shownServices } from "@/lib/services";
 import { MenuPanel } from "./MenuPanel";
 
+/** The home page lists every problem. The menu has room for the first few. */
+const menuProblems = 6;
+
 const ids = Object.keys(catalog) as CatalogId[];
 
 /** One menu for every screen size: the panel holds all services, and on small screens the other pages too. */
@@ -50,7 +53,7 @@ export function Menu({ ui, path }: { ui: Ui; path: string }) {
           <div className="menu-problems">
             <p className="menu-title">{ui.problemsTitle}</p>
             <ul>
-              {shownProblems().map((problem) => (
+              {shownProblems().slice(0, menuProblems).map((problem) => (
                 <li key={problem.text}>
                   <a href={catalog[problem.to].path}>{problem.text}</a>
                 </li>

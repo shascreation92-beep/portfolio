@@ -32,6 +32,12 @@ export const addedServiceIds = [
   "ai-agents",
   "website-redesign",
   "google-shopping",
+  "local-seo",
+  "google-business-profile",
+  "google-ads",
+  "meta-ads",
+  "lead-generation",
+  "automation",
 ] as const;
 
 export type AddedServiceId = (typeof addedServiceIds)[number];
