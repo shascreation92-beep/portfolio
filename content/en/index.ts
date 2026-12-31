@@ -7,7 +7,7 @@ import { articles, guidesHub } from "./guides";
 import { home } from "./home";
 import { productUpload } from "./product-upload";
 import { shopifySeo } from "./shopify-seo";
-import { leadCalculator } from "./tools";
+import { tools, toolsHub } from "./tools";
 import { ui } from "./ui";
 import { ukShopifySeo } from "./uk-shopify-seo";
 import { whiteLabel } from "./white-label";
@@ -29,7 +29,8 @@ export const en: Locale = {
     contactPage,
     guidesHub,
     ...articles,
-    leadCalculator,
+    toolsHub,
+    ...tools,
     privacy,
     terms,
   ],

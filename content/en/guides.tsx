@@ -1,4 +1,6 @@
 import type { Page } from "../types";
+import { mapsGuide, shopifyChecklist } from "./checklists";
+import { priceGuides } from "./price-guides";
 
 const shopifyLinks = (
   <>
@@ -573,10 +575,10 @@ const adsOrSeo: Page = {
   ],
 };
 
-const shopifyGuides = [isShopifyGood, bestApps];
+const shopifyGuides = [shopifyChecklist, isShopifyGood, bestApps];
 const buyerGuides = [chooseAgency, adsOrSeo];
 
-export const articles = [...shopifyGuides, ...buyerGuides];
+export const articles = [...shopifyGuides, ...buyerGuides, ...priceGuides, mapsGuide];
 
 const guideLinks = (list: Page[]) => list.map((article) => ({ title: article.h1, text: article.description, path: article.path, icon: "answer" as const }));
 
@@ -595,13 +597,15 @@ export const guidesHub: Page = {
       items: [
         ...guideLinks(buyerGuides),
         {
-          title: "Lead generation ROI calculator",
-          text: "Free, with no email needed. See what a lead costs you and the most it may cost.",
-          path: "/tools/lead-generation-roi-calculator/",
+          title: "Free tools",
+          text: "Check a page, audit your Google Business Profile or work out what a lead may cost. No email needed.",
+          path: "/tools/",
           icon: "chart",
         },
       ],
     },
+    { kind: "links", heading: "What it costs", items: guideLinks(priceGuides) },
+    { kind: "links", heading: "Local search", items: guideLinks([mapsGuide]) },
     { kind: "links", heading: "Shopify SEO", items: guideLinks(shopifyGuides) },
     {
       kind: "prose",

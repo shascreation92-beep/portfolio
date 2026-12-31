@@ -10,6 +10,8 @@ import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
 import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
+import { SelfCheck } from "./SelfCheck";
+import { SeoChecker } from "./SeoChecker";
 
 interface Resolved {
   text: string | null;
@@ -302,6 +304,32 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body">
             <p>{block.intro}</p>
             <LeadCalculator text={ui.calculator} />
+          </div>
+        </section>
+      );
+
+    case "seo-checker":
+      return (
+        <section className="block checker-block" id="checker">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <SeoChecker text={ui.checker} />
+          </div>
+        </section>
+      );
+
+    case "self-check":
+      return (
+        <section className="block checker-block" id="checker">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <SelfCheck items={block.items} text={ui.selfCheck} />
           </div>
         </section>
       );

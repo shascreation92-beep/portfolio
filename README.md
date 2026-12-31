@@ -1,6 +1,6 @@
 # Pipelvo website
 
-Next.js and TypeScript. Every page is built as static HTML. Two small server routes receive the forms.
+Next.js and TypeScript. Every page is built as static HTML. Two small server routes receive the forms, and one runs the SEO checker.
 
 ## Run it
 
@@ -57,13 +57,20 @@ Leads are saved as one JSON record per line in `LEADS_DIR/leads.jsonl`, and subs
 
 Copy `.env.example` and fill it in on the server. Never commit the real values.
 
+## Free tools
+
+`/tools/seo-checker/` reads one page for the visitor through `app/api/seo-check/`. `lib/safe-fetch.ts` refuses private networks, bare IP addresses and other ports, also after a redirect. Keep those rules when you change it. The other two tools send nothing.
+
 ## Hosting
+
+The SEO checker needs outgoing access to ports 80 and 443. It does not use a proxy.
+
 
 The host needs:
 
 - A running Node process (`npm start`). A static-only host cannot receive the forms.
 - A disk that survives restarts, for `LEADS_DIR`. Keep it outside the web folder and back it up.
-- HTTPS and a proxy that adds the visitor's address to `X-Forwarded-For`. Without that header all visitors share one spam limit of eight sends in ten minutes.
+- HTTPS and a proxy that adds the visitor's address to `X-Forwarded-For`. Without that header all visitors share one spam limit of eight sends in ten minutes, and the SEO checker has the same limit of its own.
 - One process. The spam limit is held in memory, so several processes would each count separately.
 
 ## Add a language

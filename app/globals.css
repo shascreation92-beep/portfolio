@@ -1542,3 +1542,128 @@ td .price {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Page checker and self-check */
+
+.checker-form,
+.checker-report,
+.self-check fieldset {
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.checker {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.checker-url {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.checker-report section {
+  margin-top: 28px;
+}
+
+.checker-report h4 {
+  font-size: 1.05rem;
+}
+
+.checker-fix h4 {
+  color: var(--error);
+}
+
+.checker-look h4 {
+  color: var(--lime);
+}
+
+.checker-fine h4 {
+  color: var(--cyan);
+}
+
+.body .checker-report ul,
+.body .self-check ol {
+  padding: 0;
+  list-style: none;
+}
+
+.checker-report li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.checker-report li strong,
+.checker-report li span {
+  display: block;
+}
+
+.checker-report li span {
+  color: var(--soft);
+}
+
+.self-check {
+  margin-top: 28px;
+}
+
+.self-check li {
+  margin-bottom: 14px;
+}
+
+.self-check fieldset {
+  min-width: 0;
+  margin: 0;
+}
+
+.self-check legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.self-check-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  clear: both;
+}
+
+.self-check-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.self-check-options label:has(:checked) {
+  border-color: var(--cyan);
+}
+
+.self-check-options input {
+  accent-color: var(--cyan);
+}
+
+.self-check-fix,
+.self-check-ok {
+  display: none;
+  margin-top: 14px;
+}
+
+.self-check-ok {
+  color: var(--soft);
+}
+
+fieldset:has([value="no"]:checked, [value="unsure"]:checked) .self-check-fix,
+fieldset:has([value="yes"]:checked) .self-check-ok {
+  display: block;
+}

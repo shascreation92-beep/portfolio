@@ -17,6 +17,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {
+    "htmlparser2": "^12.0.0",
     "next": "^16.5.3",
     "nodemailer": "^11.4.1",
     "react": "^19.3.1",

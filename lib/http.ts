@@ -2,8 +2,8 @@ import { tooManySends } from "./rate-limit";
 
 const maximumBody = 20_000;
 
-/** Reads a form post. Returns a status code when the request should be refused. */
-export async function readForm(request: Request): Promise<URLSearchParams | 403 | 413 | 415 | 429> {
+/** Reads a form post. Returns a status code when the request should be refused. Each limit name is counted on its own. */
+export async function readForm(request: Request, limit = "send"): Promise<URLSearchParams | 403 | 413 | 415 | 429> {
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if (origin) {
@@ -20,7 +20,7 @@ export async function readForm(request: Request): Promise<URLSearchParams | 403 
   const body = await request.text();
   if (body.length > maximumBody) return 413;
   const address = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
-  if (tooManySends(address)) return 429;
+  if (tooManySends(`${limit} ${address}`)) return 429;
   return new URLSearchParams(body);
 }
 

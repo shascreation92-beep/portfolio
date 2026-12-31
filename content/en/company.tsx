@@ -323,7 +323,8 @@ export const privacy: Page = {
         ["You send a form", "Your name, email, website and message, the page you were on and the time", "To answer your request", "Your consent, and steps you ask for before a contract"],
         ["You subscribe to guides", "Your email address and the time", "To email you when a guide is out", "Your consent"],
         ["You accept analytics", "Pages viewed, device type and rough location, through Google Analytics", "To see which pages are useful", "Your consent"],
-        ["You use any form", "Your IP address, held in memory for up to 10 minutes and never written to a file by the website", "To stop spam", "Our legitimate interest in keeping the form working"],
+        ["You use the SEO checker", "The page address you type in, for as long as the check runs. It is not saved", "To read that page for you", "Our legitimate interest in giving you the report you ask for"],
+        ["You use any form or the SEO checker", "Your IP address, held in memory for up to 10 minutes and never written to a file by the website", "To stop spam and overuse", "Our legitimate interest in keeping them working"],
       ],
     },
     {

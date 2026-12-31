@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { AnswerId, ClaimId, Currency, ServiceId } from "@/config/facts";
 import type { IconName } from "@/components/Icon";
+import type { CheckQuestion } from "@/components/SelfCheck";
 import type { AddedServiceId, FormId } from "@/lib/forms";
 import type { CatalogId, ExtraId } from "./en/catalog";
 import type { SampleId } from "./samples";
@@ -40,6 +41,8 @@ export type Block =
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
   | { kind: "calculator"; heading: string; intro: string }
+  | { kind: "seo-checker"; heading: string; intro: string }
+  | { kind: "self-check"; heading: string; intro: string; items: CheckQuestion[] }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
   | { kind: "faq"; heading: string; items: Question[] };
