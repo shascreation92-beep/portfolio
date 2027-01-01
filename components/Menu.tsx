@@ -1,19 +1,18 @@
-import { catalog, menuColumns, type CatalogId } from "@/content/en/catalog";
+import { catalog, mainServices } from "@/content/en/catalog";
 import type { Ui } from "@/content/en/ui";
-import { isDraft, shownServices } from "@/lib/services";
+import { shownServices } from "@/lib/services";
 import { isVisiblePath } from "@/lib/visible";
+import { Icon } from "./Icon";
 import { MenuPanel } from "./MenuPanel";
 
-const ids = Object.keys(catalog) as CatalogId[];
-
-/** One menu for every screen size: the panel holds the names of all services, and on small screens the other pages too. */
+/** One menu for every screen size: the main services, a link to all of them, and on small screens the other pages too. */
 export function Menu({ ui, path }: { ui: Ui; path: string }) {
+  const current = (target: string) => (target === path ? "page" : undefined);
   const pageLinks = ui.nav.filter((item) => isVisiblePath(item.path)).map((item) => (
-    <a key={item.path} href={item.path} aria-current={item.path === path ? "page" : undefined}>
+    <a key={item.path} href={item.path} aria-current={current(item.path)}>
       {item.label}
     </a>
   ));
-  const shown = shownServices(ids);
 
   return (
     <nav className="main-nav" aria-label={ui.mainNav}>
@@ -25,30 +24,33 @@ export function Menu({ ui, path }: { ui: Ui; path: string }) {
           </>
         }
       >
-        <div className="wrap menu-columns">
+        <div className="wrap menu-layout">
           <div className="menu-pages small-only">{pageLinks}</div>
-          {menuColumns.map((column) => {
-            const items = shown.filter((id) => catalog[id].column === column);
-            return items.length > 0 ? (
-              <div key={column}>
-                <p className="menu-title">{column}</p>
-                <ul>
-                  {items.map((id) => (
-                    <li key={id}>
-                      <a href={catalog[id].path} aria-current={catalog[id].path === path ? "page" : undefined}>
-                        {catalog[id].name}
-                        {isDraft(id) && <span className="draft">{ui.draft}</span>}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null;
-          })}
-          <p className="menu-all">
-            <a href="/services/">{ui.allServices}</a>
-            <a href="/tools/">{ui.allTools}</a>
-          </p>
+          <div>
+            <p className="menu-title small-only">{ui.servicesMenu}</p>
+            <ul className="menu-services">
+              {shownServices(mainServices).map((id) => (
+                <li key={id}>
+                  <a href={catalog[id].path} aria-current={current(catalog[id].path)}>
+                    <Icon name={catalog[id].icon} />
+                    <span>
+                      <strong>{catalog[id].name}</strong>
+                      <span className="menu-line">{catalog[id].line}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a className="menu-all" href="/services/" aria-current={current("/services/")}>
+              {ui.allServices}
+            </a>
+          </div>
+          <a className="menu-tools wide-only" href="/tools/">
+            <Icon name="tool" />
+            <strong>{ui.menuTools.title}</strong>
+            <span>{ui.menuTools.text}</span>
+            <span className="menu-go">{ui.menuTools.link}</span>
+          </a>
         </div>
       </MenuPanel>
       <div className="page-links wide-only">{pageLinks}</div>

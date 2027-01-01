@@ -6,7 +6,7 @@ export const ui = {
   menu: "Menu",
   servicesMenu: "Services",
   allServices: "See all services",
-  allTools: "Free tools",
+  menuTools: { title: "Free tools", text: "Check your site, your prices or your Google profile. No email needed.", link: "Open the tools" },
   draft: "Draft",
   draftPage: "this service. The page is a draft and stays off the live site until you say yes",
   draftText: "this page. It is a draft and stays off the live site until you have read it and said yes",
@@ -18,9 +18,7 @@ export const ui = {
   nav: [
     { label: "Free tools", path: "/tools/" },
     { label: "Guides", path: "/guides/" },
-    { label: "Industries", path: "/industries/" },
     { label: "Pricing", path: "/pricing/" },
-    { label: "Work", path: "/work/" },
     { label: "About", path: "/about/" },
   ],
   navButton: "Contact",

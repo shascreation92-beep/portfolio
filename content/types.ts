@@ -21,6 +21,8 @@ export type Gated = string | { text: string | ((value: string) => string); needs
 export interface DirectoryGroup {
   id: string;
   title: string;
+  icon?: IconName;
+  text?: string;
   items: { title: string; text: string; path: string }[];
 }
 
@@ -56,7 +58,7 @@ export type Block =
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
   /** A long list of links in groups, with a filter. Links to drafts show in the preview only. */
-  | { kind: "directory"; heading: string; intro?: string; filter: string; groups: DirectoryGroup[] }
+  | { kind: "directory"; heading: string; intro?: string; filter: string; folded?: boolean; groups: DirectoryGroup[] }
   /** A calculator or generator from lib/tool-specs.ts, by id. */
   | { kind: "tool"; heading: string; intro: string; id: string }
   | { kind: "speed-checker"; heading: string; intro: string }

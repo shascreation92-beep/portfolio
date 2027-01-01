@@ -12,10 +12,16 @@ import { moreServices } from "./more-services.ts";
  */
 export type Status = "live" | "draft";
 
-export const menuColumns = ["SEO", "AI", "Ads and email", "Store and website", "Leads and team", "For agencies"] as const;
-
-/** The list of all services has one more group, which is too narrow for the menu. */
-export const hubColumns = [...menuColumns, "Insurance and mortgage"] as const;
+/** The groups on the page with all services. */
+export const serviceGroups = [
+  { title: "SEO", icon: "search", text: "Get found on Google, in your city or worldwide" },
+  { title: "AI", icon: "robot", text: "Show up in AI answers and save time with AI" },
+  { title: "Ads and email", icon: "megaphone", text: "Bring in buyers now and bring them back later" },
+  { title: "Store and website", icon: "layout", text: "Build, move, fix or improve your site" },
+  { title: "Leads and team", icon: "phone", text: "Get more inquiries and people to answer them" },
+  { title: "For agencies", icon: "people", text: "We do the work, your agency keeps the client" },
+  { title: "Insurance and mortgage", icon: "shield", text: "Help for agents, brokers and loan officers" },
+] as const satisfies readonly { title: string; icon: IconName; text: string }[];
 
 interface Entry {
   name: string;
@@ -24,9 +30,9 @@ interface Entry {
   icon: IconName;
   /** Left out for links to a section, which has no keyword of its own. */
   keyword?: string;
-  /** Short line under the link, in the menu and on cards. */
+  /** Short line under the name, in the menu and on cards. */
   line: string;
-  column?: (typeof hubColumns)[number];
+  column?: (typeof serviceGroups)[number]["title"];
 }
 
 export interface AddedService extends Entry {
@@ -154,7 +160,7 @@ const launch = {
     name: "SEO audit",
     path: "/services/seo-audit/",
     status: "live",
-    icon: "chart",
+    icon: "list",
     keyword: "seo audit services",
     line: "A ranked list of what to fix",
     column: "SEO",
@@ -1441,7 +1447,7 @@ export const added: Record<AddedServiceId, AddedService> = {
     name: "Local SEO",
     path: "/services/local-seo/",
     status: "live",
-    icon: "search",
+    icon: "pin",
     keyword: "local seo services",
     line: "Get found by people near you",
     column: "SEO",
@@ -1876,7 +1882,20 @@ export const added: Record<AddedServiceId, AddedService> = {
   ...moreServices,
 };
 
-/** In menu order. Links that have no page of their own open a section on an existing page. */
+/** The only services in the menu, in this order. Every other one is on the page with all services. */
+export const mainServices: CatalogId[] = [
+  "shopify-seo",
+  "white-label",
+  "local-seo",
+  "ai-search",
+  "google-ads",
+  "lead-generation",
+  "shopify-development",
+  "automation",
+  "audit",
+];
+
+/** In the order of the page with all services. Links that have no page of their own open a section on an existing page. */
 export const catalog: Record<CatalogId, Entry> = {
   "shopify-seo": launch["shopify-seo"],
   "seo-services": added["seo-services"],

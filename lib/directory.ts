@@ -15,7 +15,10 @@ export function startDirectory(): () => void {
         element.hidden = !words.every((word) => text.includes(word));
         if (!element.hidden) found++;
       }
-      for (const group of groups) group.hidden = !group.querySelector("[data-item]:not([hidden])");
+      for (const group of groups) {
+        group.hidden = !group.querySelector("[data-item]:not([hidden])");
+        if (group instanceof HTMLDetailsElement) group.open = words.length > 0 && !group.hidden;
+      }
       status.textContent = words.length === 0 ? "" : found === 0 ? status.dataset.none! : `${found} ${status.dataset.found}`;
     };
     input.addEventListener("input", update, { signal: stop.signal });

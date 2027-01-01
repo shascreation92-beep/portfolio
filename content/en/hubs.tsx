@@ -1,5 +1,5 @@
 import type { Page } from "../types";
-import { catalog, hubColumns } from "./catalog";
+import { catalog, mainServices, serviceGroups } from "./catalog";
 import { countryTexts, industryTexts, type TextPage } from "./texts";
 
 const slug = (title: string) => title.toLowerCase().replaceAll(" ", "-");
@@ -20,15 +20,20 @@ export const allServices: Page = {
   form: "quote",
   secondLink: { label: "See prices", path: "/pricing/" },
   blocks: [
+    { kind: "services", heading: "Our main services", ids: mainServices },
     {
       kind: "directory",
-      heading: "Pick a service",
+      heading: "Find any service",
+      intro: "Open a group, or type what you need.",
       filter: "Search the services",
-      groups: hubColumns.map((column) => ({
-        id: slug(column),
-        title: column,
+      folded: true,
+      groups: serviceGroups.map(({ title, icon, text }) => ({
+        id: slug(title),
+        title,
+        icon,
+        text,
         items: Object.values(catalog)
-          .filter((service) => service.column === column)
+          .filter((service) => service.column === title)
           .map(({ name, line, path }) => ({ title: name, text: line, path })),
       })),
     },
