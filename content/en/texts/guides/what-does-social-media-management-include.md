@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: What Does Social Media Management Include?
 description: What is normally included in social media management, what costs extra, who does what each week and a list to compare two offers.

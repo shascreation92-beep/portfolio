@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: local
 title: Google Business Profile Checklist for 2027
 description: A Google Business Profile checklist for setup, the first month and every month after. Each step says why it matters and what can get a profile suspended.

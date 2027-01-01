@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: website
 title: Landing Page Checklist: 15 Checks Before Ads
 description: Fifteen checks for a landing page before you pay for visitors: message, form, trust, speed and tracking. With an example of a good first screen.
@@ -43,6 +43,18 @@ An example: "Boiler repair in Leeds, same day if you call before noon. $95 for t
 ## After launch
 
 Look at inquiries, not only clicks. With a hundred visitors and no inquiry, change the offer or the first screen before you change colors.
+
+## Which check to fix first
+
+| What you see | Look at |
+|---|---|
+| People leave within seconds | Checks 1, 2 and 14: the promise and the speed |
+| They read and do not act | Checks 7, 8 and 9: price, proof and open questions |
+| They start the form and stop | Checks 11 and 12: too many fields or an unclear error |
+| The ad account counts leads you never got | Check 15: send a test lead today |
+| Many leads, none of them fit | Checks 1 and 6: say who it is for and what it does not include |
+
+Change one thing at a time, and write down the date. Otherwise you will not know what helped.
 
 ## Common questions
 

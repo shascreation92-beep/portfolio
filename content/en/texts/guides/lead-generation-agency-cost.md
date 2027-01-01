@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Lead Generation Agency Cost: Published Prices
 description: Published prices for lead generation agencies: monthly fees, setup and price per meeting, with sources and a quick sum to see if it pays for you.

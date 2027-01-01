@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: ai
 title: ChatGPT Visibility: How Brands Get Named
 description: How ChatGPT finds websites, which bot to allow and what makes a page worth naming. With the robots.txt rule and a simple monthly test.

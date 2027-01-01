@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: crm
 title: GoHighLevel for Insurance Agents: Setup Guide
 description: How an insurance agency can use GoHighLevel for quotes, renewals and missed calls, what belongs in the AMS instead and what to check first.
 h1: GoHighLevel for insurance agents
-needs: your yes, and a check by someone who knows US insurance rules
 sources:
 - GoHighLevel pricing, checked January 2027 | https://www.gohighlevel.com/pricing
 - GoHighLevel HIPAA add-on price, Agent CRM blog, 2026 | https://blog.agent-crm.com/?p=2835
@@ -37,7 +36,7 @@ Health details can fall under US privacy law. GoHighLevel has sold a HIPAA add-o
 
 ## Consent
 
-Keep the wording, date and page where each person agreed to texts and calls. If you buy leads, ask the seller for that proof. Stop means stop on every channel.
+Keep the wording, date and page where each person agreed to texts and calls. If you buy leads, ask the seller for that proof. Stop means stop on every channel. This page is not legal advice, so ask your state association or a lawyer when a rule is unclear.
 
 ## Common questions
 

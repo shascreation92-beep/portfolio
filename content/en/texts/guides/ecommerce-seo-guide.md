@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: Ecommerce SEO Guide: Where to Start
 description: An ecommerce SEO guide for small stores: which pages to fix first, how to handle filters and sold-out products, and what to do in the first 90 days.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Social Media Management Cost: Real Ranges
 description: What social media management costs per hour and month, from published price lists, with what is included and what you usually pay on top.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: How to Choose a Facebook Ads Agency
 description: How to choose a Facebook ads agency: who makes the pictures, who owns the account, what to ask about results and a fair test for one month.

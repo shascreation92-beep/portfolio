@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: LinkedIn Lead Generation Without Bots
 description: A weekly LinkedIn routine for small firms: profile, posts, comments and messages. Plus why automation tools can cost you the account.

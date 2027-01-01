@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Lead Generation Funnel: A Simple Example
 description: A lead generation funnel has five steps. See a full example with numbers, where most firms lose people and which step to repair first.

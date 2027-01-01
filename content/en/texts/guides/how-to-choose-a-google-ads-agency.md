@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: How to Choose a Google Ads Agency: 10 Questions
 description: Ten questions to ask a Google Ads agency, good and bad answers, and who should own the account. Written so you can use it against us too.

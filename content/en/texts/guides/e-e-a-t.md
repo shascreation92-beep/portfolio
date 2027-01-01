@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: E-E-A-T: How to Show You Know Your Subject
 description: E-E-A-T stands for experience, expertise, authoritativeness and trust. See what Google really says about it and ten honest ways to show it.
@@ -40,6 +40,17 @@ Google uses many signals to find pages that show these qualities. It gives them 
 ## Extra care for health, money and law
 
 Let a qualified person read it before it goes live, and say who they are. If nobody can check it, do not publish it.
+
+## Before and after
+
+| Before | After |
+|---|---|
+| Written by: Admin | Written by Ana Ruiz, who has fitted floors since 2009 |
+| Studies show that oak lasts longer | The two oak floors we laid in 2014 have been sanded once. Photo from May |
+| We are leading experts | Member of the regional trade body, with a link to the entry |
+| The best price in town | From $62 per square yard, fitted, checked in January |
+
+The names and numbers are examples. Each line on the right can be checked, and that is the whole difference. If you have no such fact for a page, go and get one before you write more.
 
 ## Common questions
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: Shopify Conversion Rate: 12 Fixes to Try
 description: Twelve fixes for a store that gets visits and few orders, in the order we would try them. No promised uplift, and how to tell if a change worked.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: Shopify Collection Page SEO With Examples
 description: How to choose, write and link Shopify collection pages so they match real searches. With a text example and what to do about tags and filters.

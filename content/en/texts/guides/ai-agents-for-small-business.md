@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: automation
 title: AI Agents for Small Business: Honest Guide
 description: What an AI agent is, how it differs from a chatbot, five jobs it can do in a small firm and the limits to set before you let it act.

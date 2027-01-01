@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: SEO Audit Report Template That Gets Read
 description: A simple SEO audit report template: one page for the owner, a list for the developer and examples of findings that lead to action. Free sheet.

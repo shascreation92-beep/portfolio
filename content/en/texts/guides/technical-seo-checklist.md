@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Technical SEO Checklist With 20 Checks
 description: Twenty technical SEO checks in order of damage, from blocked pages to slow pictures. Each one says where to look and what good looks like.

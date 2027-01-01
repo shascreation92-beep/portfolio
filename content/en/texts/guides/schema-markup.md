@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Schema Markup: What to Add and What to Skip
 description: Which schema markup is worth adding in 2027, which types no longer show in Google and how to test yours. With a free generator.

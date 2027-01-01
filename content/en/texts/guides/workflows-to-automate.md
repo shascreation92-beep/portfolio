@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: automation
 title: 10 Workflows to Automate First in a Small Firm
 description: Ten workflows small firms can automate, sorted by effort, with the trigger, the steps and the point where a person should check.

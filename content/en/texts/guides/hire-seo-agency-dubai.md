@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: choose
 title: How to Hire an SEO Agency in Dubai
 description: How to hire an SEO agency in Dubai: published AED prices, what to ask about Arabic and English, and the signs of an offer to refuse.
 h1: How to hire an SEO agency in Dubai
-needs: your yes to serving the UAE
 sources:
 - SEO cost in Dubai, Global Media Insight, April 2026 | https://www.globalmediainsight.com/blog/seo-cost-dubai/
 - SEO pricing in Dubai and the UAE, Digital Gravity, September 2025 | https://www.digitalgravity.ae/blog/seo-pricing-packages-dubai-uae/

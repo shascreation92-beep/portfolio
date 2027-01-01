@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: website
 title: WordPress vs Next.js vs Webflow Compared
 description: WordPress, Next.js or Webflow? An honest comparison of cost, speed, editing, care and leaving, with a simple answer for six kinds of site.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: Shopify Migration SEO: Keep Your Traffic
 description: Moving to Shopify changes your addresses. A plan for redirects, texts, launch day and the first six weeks, so you lose as little traffic as possible.

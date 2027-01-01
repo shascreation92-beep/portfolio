@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: AI Automation Cost: Published Prices in 2026
 description: What agencies and freelancers publish for AI automation, what tools cost each month and how to read a quote. With sources and dates.

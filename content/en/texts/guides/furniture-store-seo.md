@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: SEO for Furniture Stores: What Is Different
 description: Furniture buyers search by room, size and material, and take their time. How to build collections, product pages and guides for that, with examples.
 h1: SEO for furniture stores
-needs: your yes. It is a general guide without client data. To add real numbers from a furniture store, we need that client's written permission
 sources:
 - Best practices for ecommerce sites, Google Search Central | https://developers.google.com/search/docs/specialty/ecommerce
 related:

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: Agency Retainer vs Project: What to Choose
 description: Monthly retainer or fixed project? See what suits each job, how to avoid paying for nothing and which contract lines to ask for.
@@ -44,6 +44,14 @@ If three reports in a row say monitoring, ask for a smaller plan.
 - What an extra hour costs
 - When payment is due, and for what
 - What happens with your data at the end
+
+## An example with numbers
+
+The prices here are invented to show the sum.
+
+A store needs 60 pages repaired. As a project, it costs $3,000 and is done in six weeks. As a retainer, it costs $900 a month with a minimum of six months, which is $5,400. The retainer is the better deal only if months three to six hold other work the store needs.
+
+So ask for the list of work for month four before you sign. If nobody can write it, buy the project.
 
 ## Common questions
 

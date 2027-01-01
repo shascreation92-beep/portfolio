@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Missed Call Text Back: How to Set It Up
 description: Missed call text back sends a short text when you cannot answer. See good wording, US consent points, costs and a setup in six steps.

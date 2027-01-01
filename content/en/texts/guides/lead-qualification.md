@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Lead Qualification: 5 Questions That Work
 description: How to find out in five questions whether a lead is right for you, what to ask in the form and what on the phone, and how to say no politely.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: local
 title: Multi-Location SEO: One Site, Many Branches
 description: How to set up a website and Google profiles for several branches: address structure, what belongs on each page and how to avoid doorway pages.
@@ -40,6 +40,16 @@ Use the same name everywhere, without the town. Each profile needs a phone that 
 ## Who does what
 
 Head office owns the structure, the name and the rules. The branch owns photos, hours and replies to reviews. Write that down, or nobody does it.
+
+## A plan for three branches
+
+1. **Week 1:** Write name, address, phone and hours of each branch in one sheet. This sheet wins whenever two places disagree
+2. **Week 2:** Claim the three Google profiles with an account that belongs to the firm and not to a branch manager
+3. **Week 3:** Send each branch a list: five photos, parking, what they do best, three common questions
+4. **Week 4:** Publish the three pages and link each profile to its page
+5. **Each quarter:** Check the sheet against the profiles and the site
+
+Start with the branch that answers fastest. Its page becomes the model for the others.
 
 ## Common questions
 

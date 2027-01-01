@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Ecommerce Customer Support Outsourcing Costs
 description: What outsourced support costs per hour, person and ticket, when a store should hand it over and how to do it in four weeks. With sources.

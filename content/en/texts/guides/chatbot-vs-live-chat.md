@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: automation
 title: Chatbot vs Live Chat: Which One Do You Need?
 description: Chatbot or live chat? Compare cost, hours and quality, see which questions suit each and how to combine both without annoying people.

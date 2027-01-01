@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Speed to Lead: Why the First Hour Counts
 description: Speed to lead is the time until a new lead hears from you. What the best known study found, how to measure yours and how to cut it this week.

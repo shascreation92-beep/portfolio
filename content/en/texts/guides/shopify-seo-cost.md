@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Shopify SEO Cost: Published Prices for 2027
 description: What Shopify SEO costs by month, hour and project, from Shopify's own guide and a survey of 250 stores, and what each budget can really buy.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: measure
 title: Marketing ROI: How to Work It Out Honestly
 description: The formula for marketing ROI, an example with profit and not turnover, and three mistakes that make bad marketing look good. Free calculators.
@@ -43,6 +43,16 @@ SEO costs now and may earn for years, so one month says little. Look at 12 month
 ## When you cannot measure it
 
 Ask each new customer how they found you, and write it down. It is rough, and it shows things no tool sees, such as a neighbor's tip.
+
+## Work it out for your own firm
+
+1. Choose a period that is long enough for a sale, such as a quarter
+2. Write down every cost: ads, fees, tools, pictures and the hours of your own people
+3. List the new customers of that period and where each one came from
+4. Add up what is left from them after goods, shipping and wages
+5. Take the costs away, and divide the rest by the costs
+
+If customers buy again, make a second sum with the profit of a whole year. Keep both. The first shows whether you can pay the bills, and the second shows whether the channel is worth it.
 
 ## Common questions
 

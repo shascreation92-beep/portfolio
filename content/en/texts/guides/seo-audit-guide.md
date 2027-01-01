@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: How to Do an SEO Audit in One Day
 description: An SEO audit you can do in one day: what to check first, which free tools to use and how to turn the findings into a short list of work.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: crm
 title: CRM Migration Checklist: Move Without Loss
 description: A checklist to move from one CRM to another: what to clean, how to test, what does not move and what to do in the first week. Free sheet included.

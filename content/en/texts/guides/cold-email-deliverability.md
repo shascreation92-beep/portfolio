@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Cold Email Deliverability: Stay Out of Spam
 description: Why cold emails land in spam and what Google asks of senders: SPF, DKIM, DMARC, low complaints and slow growth. With the US legal basics.

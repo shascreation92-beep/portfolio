@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Internal Linking: A Simple Plan That Works
 description: Internal links show Google and people which pages matter. A simple plan with rules for menus, text links and old pages, and how to check your own site.
@@ -40,6 +40,17 @@ Vary the words naturally. You do not need the exact same phrase every time.
 ## Rules from Google
 
 Google can follow a link if it is a normal a tag with an address. Buttons that only work by script may not count. Each link should make sense when somebody reads it alone.
+
+## An example for a small store
+
+A store sells dining tables. Its guide on measuring a room gets most of the visits, and the page with the tables gets few.
+
+- The guide links to the tables at the point where it says which size fits six people
+- The page with the tables links back to the guide next to the size filter
+- Each product links up to its collection and to the matching chairs
+- An old post about a fair gets a link to the new collection, or is removed
+
+That is four small edits. None of them needs a tool.
 
 ## Common questions
 

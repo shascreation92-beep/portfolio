@@ -4,7 +4,7 @@ topic: shopify
 title: Arabic Shopify SEO: RTL, Terms and Setup
 description: How to prepare a Shopify store for Arabic: right-to-left layout, search terms, addresses, hreflang and what a native reader must check.
 h1: Arabic Shopify SEO
-needs: an Arabic speaker to check this page and any Arabic work we sell. Without one, it should stay off the live site
+needs: an Arabic speaker to check this page. Without one, it should stay off the live site
 sources:
 - Shopify help: SEO for international markets | https://help.shopify.com/en/manual/markets/seo
 - Localized versions of your pages, Google Search Central | https://developers.google.com/search/docs/specialty/international/localized-versions

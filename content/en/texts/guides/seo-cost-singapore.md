@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: cost
 title: SEO Cost in Singapore: Published Prices
 description: What SEO costs in Singapore per month, hour and audit, from published price lists in SGD, and how GST changes the number you compare.
 h1: SEO cost in Singapore
-needs: your yes to serving Singapore
 sources:
 - SEO packages in Singapore, First Page Digital, December 2026 | https://www.firstpagedigital.sg/resources/seo/seo-packages-in-singapore/
 - How much does SEO cost in Singapore, freelanceseo.sg | https://freelanceseo.sg/blog/how-much-does-seo-cost-in-singapore/

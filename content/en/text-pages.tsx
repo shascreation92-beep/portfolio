@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/Icon";
 import { Markdown } from "@/components/Markdown";
 import { isFormId } from "@/lib/forms";
 import { parseQuestions } from "@/lib/markdown";
@@ -82,9 +83,24 @@ const allGuides = [
 const lost = allGuides.find(({ topic }) => !topic);
 if (lost) throw new Error(`${lost.page.path} has no topic for the list of guides`);
 
+const topicIcons: Record<GuideTopic, IconName> = {
+  cost: "tag",
+  choose: "people",
+  local: "pin",
+  shopify: "bag",
+  seo: "search",
+  ai: "answer",
+  leads: "phone",
+  automation: "bolt",
+  crm: "briefcase",
+  website: "layout",
+  measure: "chart",
+};
+
 const groups: DirectoryGroup[] = (Object.keys(guideTopics) as GuideTopic[]).map((topic) => ({
   id: topic,
   title: guideTopics[topic],
+  icon: topicIcons[topic],
   items: allGuides.filter((guide) => guide.topic === topic).map(({ page }) => ({ title: page.h1, text: page.description, path: page.path })),
 }));
 
@@ -97,7 +113,7 @@ export const guidesHub: Page = {
   crumb: "Guides",
   answer: <p>Short, plain guides for store owners, local firms and agencies. Each one starts with the answer and says when the facts were checked.</p>,
   blocks: [
-    { kind: "directory", heading: "Find a guide", filter: "Search the guides", groups },
+    { kind: "directory", heading: "Find a guide", intro: "Open a subject, or type what you want to know.", filter: "Search the guides", folded: true, groups },
     {
       kind: "prose",
       heading: "How we write them",

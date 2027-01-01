@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Content Clusters Explained With an Example
 description: A content cluster is one main page with helpful pages around it. See an example, how many pages you need and the mistakes that waste months of writing.

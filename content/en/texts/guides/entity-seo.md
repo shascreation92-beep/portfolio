@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: ai
 title: Entity SEO: Make Your Brand Easy to Know
 description: Entity SEO means search engines and AI tools know who you are and do not mix you up. Six steps for a small brand, without a Wikipedia page.
@@ -33,6 +33,14 @@ Search your brand name. Do you own the first results? Is there a panel with righ
 ## Do you need Wikipedia?
 
 No. Most small firms do not meet its rules for a page, and writing about yourself there is discouraged. Do not pay anyone who promises one.
+
+## A description that works
+
+Weak: "Juniper is a passionate brand that brings beauty to your home."
+
+Better: "Juniper Ceramics is a pottery studio in Asheville, North Carolina. Founded in 2016 by Lena Hart, it makes stoneware plates and bowls for homes and restaurants."
+
+The second one answers who, what, where, since when and for whom. The studio is an invented example. Write yours once, save it in a shared file and copy it into each profile. When something changes, change the file first and then every place on your list.
 
 ## Common questions
 

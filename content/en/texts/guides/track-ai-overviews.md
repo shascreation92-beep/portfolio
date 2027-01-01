@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: ai
 title: How to Track AI Overviews and AI Answers
 description: How to measure AI visibility without an expensive tool: Search Console, a fixed list of questions and visits from AI tools. With a free sheet.

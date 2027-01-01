@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: crm
 title: GoHighLevel vs HubSpot for Small Firms
 description: GoHighLevel or HubSpot? Compare published prices, users, texting, reports and learning effort, with a clear pick for five kinds of firm.

@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: crm
 title: Best CRM for Insurance Agents: 6 Compared
 description: Six CRMs for insurance agents compared by published price, fit and limits. We say what we did not test, and we take no payment for the order.
 h1: Best CRM for insurance agents
-needs: your yes, and a hands-on test of at least two of the tools before we call it a full review
 sources:
 - Insurance CRM comparison, Hackceleration | https://hackceleration.com/labs/best/insurance-broker-crm
 - Insureio pricing, Capterra | https://www.capterra.com/p/198788/Insureio/pricing/
@@ -50,7 +49,7 @@ We collected these prices from public pages on January 1, 2027. We have not test
 Most agencies with staff do. The CRM wins customers, and the AMS looks after policies.
 
 ### Do you earn money from this list?
-No. We have no paid partnership with any of these tools. We offer CRM setup, which you can use with several of them.
+No. Nobody paid for a place in it, and the order follows the needs named at the top. If that ever changes, this page will say so.
 
 ### How often do you update it?
 The date is at the top. Check prices on the seller's page before you buy.

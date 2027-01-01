@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: crm
 title: GoHighLevel for Mortgage Brokers: Setup Guide
 description: How a mortgage broker can set up GoHighLevel: stages, follow-up, consent and what to keep out of it. With published prices and US ad rules.
 h1: GoHighLevel for mortgage brokers
-needs: your yes, and a check by someone who knows US mortgage rules
 sources:
 - GoHighLevel pricing, checked January 2027 | https://www.gohighlevel.com/pricing
 - Regulation N, mortgage advertising, eCFR | https://www.ecfr.gov/current/title-12/chapter-X/part-1014

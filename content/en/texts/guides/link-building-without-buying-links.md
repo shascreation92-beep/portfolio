@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Link Building Without Buying Links
 description: Seven honest ways to earn links, sorted by effort, and why paid links are a risk you carry alone. With an email you can send this week.

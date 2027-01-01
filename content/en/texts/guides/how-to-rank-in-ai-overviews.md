@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: ai
 title: How to Show Up in Google AI Overviews
 description: What Google requires before a page can appear in AI Overviews, what you can skip and a page checklist. No tricks and no promise of a mention.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: local
 title: Citation Building: Which Listings Matter
 description: Citations are listings of your name, address and phone. See which ones to claim first, how to clean up old ones and when to stop paying for more.

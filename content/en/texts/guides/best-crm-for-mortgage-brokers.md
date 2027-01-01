@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: crm
 title: Best CRM for Mortgage Brokers: 6 Compared
 description: Six mortgage CRMs compared by published price, fit and limits, with a one-week test plan. We say what we did not test.
 h1: Best CRM for mortgage brokers
-needs: your yes, and a hands-on test of at least two of the tools before we call it a full review
 sources:
 - Mortgage CRM comparison, Hackceleration, 2027 edition | https://hackceleration.com/labs/best/mortgage-crm
 - Mortgage CRM pricing comparison, BNTouch, 2026 | https://bntouch.com/mortgage-blog/mortgage-crm-pricing-comparison-2026/
@@ -46,7 +45,7 @@ Put twenty old leads in each tool. Send yourself the first reply, book a call an
 Try it first, because you already pay for it. It is enough if it reminds you and sends texts with consent.
 
 ### Do you earn money from this list?
-No. We have no paid partnership with these tools. We offer CRM setup for several of them.
+No. Nobody paid for a place in it, and the order follows the needs named at the top. If that ever changes, this page will say so.
 
 ### Does a UK broker need something else?
 Yes. UK brokers have their own systems and rules for advice and records. This list is for the USA.

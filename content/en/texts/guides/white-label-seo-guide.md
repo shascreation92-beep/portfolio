@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: White Label SEO Guide for Agencies
 description: How white label SEO works for agencies: who talks to the client, how to price it, what to put in the contract and how to test a partner.

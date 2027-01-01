@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Keyword Cannibalization: Find It and Fix It
 description: When two of your pages compete for one search, both can suffer. See how to find it in Search Console and when to merge, redirect or leave it alone.

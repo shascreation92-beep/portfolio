@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Lead Follow-Up Template: 14 Days, 7 Contacts
 description: A lead follow-up plan for two weeks with the words for each text, call and email, and clear rules for when to stop. Free sheet included.

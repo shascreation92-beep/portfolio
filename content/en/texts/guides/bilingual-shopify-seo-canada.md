@@ -4,7 +4,7 @@ topic: shopify
 title: Bilingual Shopify SEO in Canada: EN and FR
 description: How to set up English and French on a Canadian Shopify store: Quebec's rule, addresses, hreflang, search terms and what needs a real translator.
 h1: Bilingual Shopify SEO for Canada
-needs: a French speaker who knows Quebec to check the examples, and your answer on which languages you can offer
+needs: a French speaker who knows Quebec to check this page
 sources:
 - Language law and your website, Éducaloi | https://educaloi.qc.ca/en/understanding-the-law/language-legislation-does-your-website-comply
 - Shopify help: SEO for international markets | https://help.shopify.com/en/manual/markets/seo

@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: crm
 title: Insurance CRM vs AMS: What Is the Difference?
 description: A CRM wins and keeps customers. An AMS looks after policies. See which tasks belong where, how to connect them and which one to buy first.
 h1: Insurance CRM vs AMS
-needs: your yes
 related:
 - /guides/best-crm-for-insurance-agents/
 - /insurance/
@@ -41,6 +40,12 @@ Move as little as possible: name, contact, policy type, renewal date and owner.
 - Few policies, many quotes: CRM
 - Many policies, renewals get missed: AMS
 - You have an AMS and lose new leads: add a CRM
+
+## Follow one customer through both
+
+A driver asks for a quote on Monday. The CRM records the request, sends the first reply and reminds the agent on Wednesday. On Friday the policy is sold. Now the AMS holds the policy, the papers and the commission, and the CRM only learns the renewal date. Sixty days before that date, the CRM reminds the agent to call.
+
+If you can tell this story for your agency without a gap, the split works. If two people would answer "where do I look?" differently, fix that point first.
 
 ## Common questions
 

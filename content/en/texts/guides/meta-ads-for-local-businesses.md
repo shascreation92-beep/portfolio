@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Meta Ads for Local Businesses: A Start Plan
 description: Facebook and Instagram ads for a local firm: offer, area, budget, pictures and follow-up, plus the special rules for housing, loans and jobs.

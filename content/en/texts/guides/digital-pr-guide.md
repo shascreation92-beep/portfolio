@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: Digital PR for Small Firms: A Practical Guide
 description: How a small firm can get mentioned by trade press and local media: finding a story, building the page and writing an email that gets read.
@@ -41,6 +41,14 @@ Choose writers who covered the subject in the last year. Tell them in the first 
 ## What to expect
 
 Most emails get no answer, and that is normal. Some articles will mention you without a link. A mention still helps people find your name.
+
+## An email you can adapt
+
+Subject: Half of 200 boiler repairs had the same cheap cause
+
+"Hi Sam, you wrote about heating costs in October. We went through our last 200 boiler repairs, and in half of them the cause was a part that costs under $20. The table and how we counted are here: [link]. You can use it freely. I can answer questions today until five. Ben, Ben's Heating."
+
+It names the article, gives the finding first and asks for nothing. Use it only with a count you really made, because a good writer will ask how you did it.
 
 ## Common questions
 

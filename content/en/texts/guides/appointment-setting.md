@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: leads
 title: Appointment Setting: How It Works, What It Costs
 description: What appointment setters do, published prices per meeting and per month, and the questions to ask before you sign. With sources.

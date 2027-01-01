@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: seo
 title: SEO Content Brief Template With an Example
 description: A one-page SEO content brief: reader, question, facts only you have, outline and links. With a filled example and a free template.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Website Cost in 2027: Published Price Ranges
 description: What a website costs from a builder, a freelancer or an agency, with published prices, monthly costs and the parts of a quote people forget.
@@ -45,6 +45,19 @@ WebFX lists care from $5 to $5,000 a month, so the range says little. Ask for th
 - What does one hour cost later?
 
 The cheapest quote often leaves out two of these, and you pay for them in month two.
+
+## Write a one-page brief first
+
+Three sellers can only give you prices you can compare if they price the same thing. One page is enough:
+
+1. What a visitor should do on the site
+2. The kinds of page you need, and how many of each
+3. What exists already: text, photos, logo, old addresses
+4. What has to connect, such as a calendar, a CRM or a payment service
+5. Who looks after the site later
+6. Your date, and your limit if you want to name one
+
+Send the same page to all three, and ask each what they would leave out.
 
 ## Common questions
 

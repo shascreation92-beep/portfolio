@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: choose
 title: What Does an AI Automation Agency Do?
 description: What an AI automation agency does all day, what it should hand over, eight questions to ask and the signs of one that only sells demos.

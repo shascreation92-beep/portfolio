@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: shopify
 title: Shopify Product Upload by CSV: Step by Step
 description: How to import products to Shopify with a CSV file: columns, variants, pictures, a safe test and the five mistakes that break most imports.

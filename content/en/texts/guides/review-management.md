@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: local
 title: Review Management: Ask, Answer and Stay Legal
 description: How to ask for reviews, answer bad ones and stay inside Google's rules and US law. Includes short texts you can use for your first ten requests.

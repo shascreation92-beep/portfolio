@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: measure
 title: Case Study Template With Permission Form
 description: A case study template with seven parts, questions for the client and a permission text. Shows how to write an honest case without big numbers.
@@ -44,6 +44,18 @@ Large percentages from tiny numbers look bad as soon as someone asks.
 "We agree that [your firm] may publish our name, logo, the quote below and the numbers listed here on its website and social media. We can withdraw this at any time in writing. Name, role, date."
 
 Our [free template](/tools/templates/) has the parts and this text. Ask a lawyer if the case involves private people.
+
+## A short example with invented facts
+
+This one shows the form. The firm and the numbers are made up.
+
+- **One line:** A joiner with one workshop wanted more kitchen inquiries
+- **Before:** All jobs came from two builders, and the website listed twenty services on one page
+- **Work:** One page for kitchens, twelve photos with prices, and a form that asks for room size
+- **After:** Kitchen inquiries went from two to five a month, April to July, counted in the inbox
+- **What else may have helped:** A local fair in May
+
+The last line costs you nothing. It makes the other four easier to believe.
 
 ## Common questions
 

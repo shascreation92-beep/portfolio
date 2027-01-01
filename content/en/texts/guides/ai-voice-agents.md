@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: automation
 title: AI Voice Agents: When They Help, When Not
 description: What AI voice agents can do on the phone, the US consent rules for AI voices, good first uses and a test plan before real callers hear it.

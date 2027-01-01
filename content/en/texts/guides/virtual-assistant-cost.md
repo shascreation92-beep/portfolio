@@ -1,5 +1,5 @@
 ---
-status: draft
+status: live
 topic: cost
 title: Virtual Assistant Cost by Country in 2027
 description: Virtual assistant rates per hour in nine countries from a published list, a monthly example, hidden costs and how to run a fair paid test.
