@@ -736,17 +736,6 @@ a:hover {
   margin-block: clamp(20px, 3vw, 36px) 0;
 }
 
-.picture figcaption {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--note);
-  color: var(--lime);
-  font-size: 0.8rem;
-}
-
 /* Lines of a heading while it rises. See lib/reveal.ts. */
 .line {
   display: block;

@@ -51,57 +51,245 @@ export interface PageImage {
   file: StaticImageData;
   /** What the picture shows, for people who cannot see it. */
   alt: string;
-  /** Demo pictures carry a label in the preview. Remove this line when a real picture takes its place. */
-  demo?: true;
+  /** Where a stock photo came from. Leave it out for your own picture. */
+  source?: string;
 }
 
 /** One picture for each page. Cards that link to the page show the same one. */
 export const images: Record<string, PageImage> = {
-  "/": { file: home, alt: "A store page, a search result and a short fix list", demo: true },
-  "/services/shopify-seo/": { file: shopifySeo, alt: "A Shopify collection page next to a search result for it", demo: true },
-  "/uk/shopify-seo-agency/": { file: ukShopifySeo, alt: "A UK store page with prices in pounds next to a search result", demo: true },
-  "/services/white-label-seo/": { file: whiteLabelSeo, alt: "A monthly report with room for your logo, and who talks to whom", demo: true },
-  "/services/seo-audit/": { file: seoAudit, alt: "A fix list sorted by importance, with one finding explained", demo: true },
-  "/services/ai-search-optimization/": { file: aiSearch, alt: "An AI answer that names its sources, and the questions we track", demo: true },
-  "/services/shopify-product-upload/": { file: productUpload, alt: "A product sheet turned into store products", demo: true },
-  "/services/shopify-migration/": { file: shopifyMigration, alt: "An old store moved to a new one, with old addresses redirected", demo: true },
-  "/services/technical-seo/": { file: technicalSeo, alt: "Page code next to a list of technical checks", demo: true },
-  "/services/ecommerce-email-marketing/": { file: emailMarketing, alt: "A reminder email and the steps that lead to it", demo: true },
-  "/services/ecommerce-cro/": { file: ecommerceCro, alt: "Two versions of a product page, side by side", demo: true },
-  "/services/shopify-development/": { file: shopifyDevelopment, alt: "A theme editor with one section selected, and its code", demo: true },
-  "/services/website-maintenance/": { file: websiteMaintenance, alt: "A calendar with weekly check days and a list of monthly checks", demo: true },
-  "/services/ai-chatbot-development/": { file: aiChatbot, alt: "A shop chat on a phone, and how an answer is made", demo: true },
-  "/services/white-label-ppc/": { file: whiteLabelPpc, alt: "An ads report with room for your logo, next to an example ad", demo: true },
-  "/services/social-media-management/": { file: socialMedia, alt: "A post plan next to a post on a phone", demo: true },
-  "/services/ecommerce-seo/": { file: ecommerceSeo, alt: "A category tree next to the store page it leads to", demo: true },
-  "/services/seo-migration/": { file: seoMigration, alt: "Old addresses matched to new ones, with a launch checklist", demo: true },
-  "/services/international-seo/": { file: internationalSeo, alt: "A globe with page versions in four languages", demo: true },
-  "/services/b2b-saas-seo/": { file: b2bSaasSeo, alt: "A comparison page with a form to book a demo", demo: true },
-  "/services/ai-agent-development/": { file: aiAgents, alt: "An agent that drafts price changes and waits for approval", demo: true },
-  "/services/website-redesign/": { file: websiteRedesign, alt: "A page plan next to the finished page", demo: true },
-  "/services/google-shopping-ads/": { file: googleShopping, alt: "Shopping results, with checks for the product feed and campaigns", demo: true },
-  "/services/local-seo/": { file: localSeo, alt: "A map with pins next to a list of local firms", demo: true },
-  "/services/google-business-profile-optimization/": { file: googleBusinessProfile, alt: "A business profile next to a list of checks", demo: true },
-  "/services/google-ads-management/": { file: googleAds, alt: "A search ad next to a list of blocked words", demo: true },
-  "/services/facebook-instagram-ads/": { file: facebookInstagramAds, alt: "An ad on a phone, with two test pictures and three audiences", demo: true },
-  "/services/lead-generation/": { file: leadGeneration, alt: "A form, a call back and a booked time", demo: true },
-  "/services/ai-automation/": { file: aiAutomation, alt: "A new enquiry sorted and sent to four places", demo: true },
-  "/guides/is-shopify-good-for-seo/": { file: guideShopifyGoodForSeo, alt: "What Shopify has built in, and what stays your job", demo: true },
-  "/guides/best-shopify-seo-apps/": { file: guideShopifyApps, alt: "Eight kinds of app, with three marked", demo: true },
-  "/guides/how-to-choose-an-seo-agency/": { file: guideChooseSeoAgency, alt: "Six questions to ask, with answers from two agencies", demo: true },
-  "/guides/google-ads-vs-seo/": { file: guideAdsVsSeo, alt: "Two example charts: ads that stop at once, and SEO that builds slowly", demo: true },
-  "/guides/seo-pricing/": { file: guideSeoPricing, alt: "Three things that change a price, next to a quote", demo: true },
-  "/guides/local-seo-pricing/": { file: guideLocalSeoPricing, alt: "A map with three locations next to a price calculator", demo: true },
-  "/guides/google-ads-management-pricing/": { file: guideGoogleAdsPricing, alt: "An example split between clicks and management fees", demo: true },
-  "/guides/how-to-rank-on-google-maps/": { file: guideGoogleMaps, alt: "A map with one large pin, and what you can change", demo: true },
-  "/guides/shopify-seo-checklist/": { file: guideShopifySeoChecklist, alt: "A checklist of Shopify SEO jobs next to a shopping bag", demo: true },
-  "/guides/": { file: guides, alt: "Three stacks of guides", demo: true },
-  "/tools/": { file: tools, alt: "Three free tools and an example result", demo: true },
-  "/tools/lead-generation-roi-calculator/": { file: toolLeadCalculator, alt: "A calculator next to the steps from visitor to customer", demo: true },
-  "/tools/seo-checker/": { file: toolSeoChecker, alt: "An example list of fixes for one page, with a magnifying glass", demo: true },
-  "/tools/google-business-profile-audit/": { file: toolProfileAudit, alt: "Yes or no questions about a business profile, next to a map", demo: true },
-  "/pricing/": { file: pricing, alt: "A written quote with the work, the start date and the price", demo: true },
-  "/work/": { file: work, alt: "The layout we use for a case study, with empty boxes", demo: true },
-  "/about/": { file: about, alt: "A desk with a screen, a lamp, a plant and a mug", demo: true },
-  "/contact/": { file: contact, alt: "An envelope with a message and a reply", demo: true },
+  "/": {
+    file: home,
+    alt: "An open laptop lit in blue and violet",
+    source: "https://www.pexels.com/photo/open-laptop-illuminated-with-neon-lights-34803972/",
+  },
+  "/services/shopify-seo/": {
+    file: shopifySeo,
+    alt: "A hand holding a bank card over a laptop",
+    source: "https://www.pexels.com/photo/online-shopping-with-credit-card-and-laptop-29205862/",
+  },
+  "/uk/shopify-seo-agency/": {
+    file: ukShopifySeo,
+    alt: "A London street in the evening with a red bus",
+    source: "https://www.pexels.com/photo/central-london-street-at-night-15521503/",
+  },
+  "/services/white-label-seo/": {
+    file: whiteLabelSeo,
+    alt: "Two people shaking hands over papers on a table",
+    source: "https://www.pexels.com/photo/handshake-between-two-people-9870144/",
+  },
+  "/services/seo-audit/": {
+    file: seoAudit,
+    alt: "A laptop in a dark room showing website statistics",
+    source: "https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/",
+  },
+  "/services/ai-search-optimization/": {
+    file: aiSearch,
+    alt: "A hand typing on a keyboard in violet light",
+    source: "https://www.pexels.com/photo/photo-of-person-typing-on-computer-keyboard-735911/",
+  },
+  "/services/shopify-product-upload/": {
+    file: productUpload,
+    alt: "A jar being photographed under studio lights",
+    source: "https://www.pexels.com/photo/professional-product-photography-studio-setup-40897051/",
+  },
+  "/services/shopify-migration/": {
+    file: shopifyMigration,
+    alt: "A pile of cardboard boxes",
+    source: "https://www.pexels.com/photo/cardboard-box-pile-in-warehouse-setting-36504458/",
+  },
+  "/services/technical-seo/": {
+    file: technicalSeo,
+    alt: "Program code on a dark screen",
+    source: "https://www.pexels.com/photo/software-source-code-program-code-code-on-a-computer-screen-the-developer-is-working-on-program-codes-in-the-office-photo-with-source-code-16592498/",
+  },
+  "/services/ecommerce-email-marketing/": {
+    file: emailMarketing,
+    alt: "A card with the word Letter on a dark envelope",
+    source: "https://www.pexels.com/photo/white-card-on-top-of-an-envelope-7430700/",
+  },
+  "/services/ecommerce-cro/": {
+    file: ecommerceCro,
+    alt: "A person paying by card on a laptop",
+    source: "https://www.pexels.com/photo/a-person-buying-online-6633607/",
+  },
+  "/services/shopify-development/": {
+    file: shopifyDevelopment,
+    alt: "The HTML code of a web page in an editor",
+    source: "https://www.pexels.com/photo/html-code-on-computer-screen-in-dark-mode-36571389/",
+  },
+  "/services/website-maintenance/": {
+    file: websiteMaintenance,
+    alt: "Hand tools laid out on a black surface",
+    source: "https://www.pexels.com/photo/composition-of-assorted-service-instruments-on-black-surface-7238606/",
+  },
+  "/services/ai-chatbot-development/": {
+    file: aiChatbot,
+    alt: "Hands holding a phone against a teal background",
+    source: "https://www.pexels.com/photo/human-hands-holding-smart-phone-9785021/",
+  },
+  "/services/white-label-ppc/": {
+    file: whiteLabelPpc,
+    alt: "Two people in suits shaking hands across a table",
+    source: "https://www.pexels.com/photo/diverse-anonymous-colleagues-shaking-hands-at-table-with-coffee-and-folders-5673475/",
+  },
+  "/services/social-media-management/": {
+    file: socialMedia,
+    alt: "A person looking at a photo post on a phone in the dark",
+    source: "https://www.pexels.com/photo/close-up-shot-of-a-person-browsing-the-internet-9334307/",
+  },
+  "/services/ecommerce-seo/": {
+    file: ecommerceSeo,
+    alt: "Clothes on rails in a warmly lit shop",
+    source: "https://www.pexels.com/photo/elegant-fashion-store-interior-with-chic-display-35045844/",
+  },
+  "/services/seo-migration/": {
+    file: seoMigration,
+    alt: "A server with cables in blue light",
+    source: "https://www.pexels.com/photo/light-on-computer-hardware-17489150/",
+  },
+  "/services/international-seo/": {
+    file: internationalSeo,
+    alt: "A globe against a dark background",
+    source: "https://www.pexels.com/photo/globe-on-stand-against-black-background-6220536/",
+  },
+  "/services/b2b-saas-seo/": {
+    file: b2bSaasSeo,
+    alt: "An empty meeting room with a long table",
+    source: "https://www.pexels.com/photo/an-empty-conference-room-5387614/",
+  },
+  "/services/ai-agent-development/": {
+    file: aiAgents,
+    alt: "A robot hand and a human hand reaching for each other",
+    source: "https://www.pexels.com/photo/person-reaching-out-to-a-robot-8386434/",
+  },
+  "/services/website-redesign/": {
+    file: websiteRedesign,
+    alt: "A notebook with page sketches next to a phone",
+    source: "https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/",
+  },
+  "/services/google-shopping-ads/": {
+    file: googleShopping,
+    alt: "Red and grey shopping bags on a black surface",
+    source: "https://www.pexels.com/photo/paper-bags-on-black-surface-7987867/",
+  },
+  "/services/local-seo/": {
+    file: localSeo,
+    alt: "A shop door sign that says Come in, we're open",
+    source: "https://www.pexels.com/photo/open-sign-of-a-store-19418844/",
+  },
+  "/services/google-business-profile-optimization/": {
+    file: googleBusinessProfile,
+    alt: "A lit cafe in a brick building with tables outside",
+    source: "https://www.pexels.com/photo/cafeteria-in-a-brown-brick-building-10623540/",
+  },
+  "/services/google-ads-management/": {
+    file: googleAds,
+    alt: "Hands typing on a laptop",
+    source: "https://www.pexels.com/photo/close-up-of-hands-typing-on-a-laptop-keyboard-37771535/",
+  },
+  "/services/facebook-instagram-ads/": {
+    file: facebookInstagramAds,
+    alt: "A photo post on a phone in a dark room",
+    source: "https://www.pexels.com/photo/a-person-using-a-smartphone-in-a-dark-room-6943446/",
+  },
+  "/services/lead-generation/": {
+    file: leadGeneration,
+    alt: "An old black telephone on a dark table",
+    source: "https://www.pexels.com/photo/vintage-rotary-phone-on-dark-table-36650036/",
+  },
+  "/services/ai-automation/": {
+    file: aiAutomation,
+    alt: "A close view of a blue circuit board",
+    source: "https://www.pexels.com/photo/blue-and-silver-circuit-board-6636476/",
+  },
+  "/guides/is-shopify-good-for-seo/": {
+    file: guideShopifyGoodForSeo,
+    alt: "A hand with a blue bank card over a laptop keyboard",
+    source: "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-credit-card-15195243/",
+  },
+  "/guides/best-shopify-seo-apps/": {
+    file: guideShopifyApps,
+    alt: "App icons on a phone held in the dark",
+    source: "https://www.pexels.com/photo/icons-on-smartphone-touchscreen-16345434/",
+  },
+  "/guides/how-to-choose-an-seo-agency/": {
+    file: guideChooseSeoAgency,
+    alt: "A dim meeting room with sun on the tables",
+    source: "https://www.pexels.com/photo/sunlit-empty-conference-room-interior-design-29625510/",
+  },
+  "/guides/google-ads-vs-seo/": {
+    file: guideAdsVsSeo,
+    alt: "A white and a black chess knight face to face",
+    source: "https://www.pexels.com/photo/two-white-and-black-chess-knights-facing-each-other-on-chess-board-839428/",
+  },
+  "/guides/seo-pricing/": {
+    file: guideSeoPricing,
+    alt: "A calculator, dollar bills, coins and a notebook",
+    source: "https://www.pexels.com/photo/black-calculator-beside-coins-and-notebook-5466785/",
+  },
+  "/guides/local-seo-pricing/": {
+    file: guideLocalSeoPricing,
+    alt: "A lit shop front with an awning at night",
+    source: "https://www.pexels.com/photo/charming-street-view-of-cafes-at-night-28948074/",
+  },
+  "/guides/google-ads-management-pricing/": {
+    file: guideGoogleAdsPricing,
+    alt: "A calculator on top of dollar bills",
+    source: "https://www.pexels.com/photo/black-and-white-calculator-on-top-of-dollar-bills-5942527/",
+  },
+  "/guides/how-to-rank-on-google-maps/": {
+    file: guideGoogleMaps,
+    alt: "Coloured pins in a paper map",
+    source: "https://www.pexels.com/photo/close-up-photo-of-assorted-color-of-push-pins-on-map-1078850/",
+  },
+  "/guides/shopify-seo-checklist/": {
+    file: guideShopifySeoChecklist,
+    alt: "A hand ticking boxes on a list in a notebook",
+    source: "https://www.pexels.com/photo/hand-writing-on-notebook-with-checklist-35719571/",
+  },
+  "/guides/": {
+    file: guides,
+    alt: "Shelves full of books",
+    source: "https://www.pexels.com/photo/interior-of-a-bookstore-13754032/",
+  },
+  "/tools/": {
+    file: tools,
+    alt: "Three wrenches on a dark table",
+    source: "https://www.pexels.com/photo/close-up-photo-of-repair-tools-5414383/",
+  },
+  "/tools/lead-generation-roi-calculator/": {
+    file: toolLeadCalculator,
+    alt: "A calculator on a phone next to a printed bar chart",
+    source: "https://www.pexels.com/photo/a-person-holding-magnifying-glass-7948068/",
+  },
+  "/tools/seo-checker/": {
+    file: toolSeoChecker,
+    alt: "A magnifying glass on a blue surface",
+    source: "https://www.pexels.com/photo/close-up-photo-of-magnifying-glass-on-blue-surface-4144768/",
+  },
+  "/tools/google-business-profile-audit/": {
+    file: toolProfileAudit,
+    alt: "A phone showing a route on a city map",
+    source: "https://www.pexels.com/photo/person-holding-a-phone-with-map-on-the-screen-14629408/",
+  },
+  "/pricing/": {
+    file: pricing,
+    alt: "A person signing a document",
+    source: "https://www.pexels.com/photo/selective-focus-photography-of-person-signing-on-paper-261621/",
+  },
+  "/work/": {
+    file: work,
+    alt: "A notebook and a pen on a dark wooden desk",
+    source: "https://www.pexels.com/photo/marketing-notebook-office-pen-97076/",
+  },
+  "/about/": {
+    file: about,
+    alt: "A desk with a laptop and a lamp in violet light",
+    source: "https://www.pexels.com/photo/laptop-on-desk-in-purple-room-5948342/",
+  },
+  "/contact/": {
+    file: contact,
+    alt: "A laptop and a phone on a wooden desk",
+    source: "https://www.pexels.com/photo/modern-office-workspace-with-laptop-and-smartphone-34170828/",
+  },
 };

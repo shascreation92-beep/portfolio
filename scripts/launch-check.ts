@@ -42,8 +42,8 @@ for (const [id, value] of Object.entries(claims)) need(value, `Confirm: ${claimL
 for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) block(process.env[name], `server setting ${name}`);
 
 // Read as text, because this script cannot load picture files.
-const demoPictures = readFileSync(new URL("../content/images.ts", import.meta.url), "utf8").split("demo: true }").length - 1;
-need(demoPictures === 0, `real pictures: ${demoPictures} demo pictures are still in use`);
+const stockPhotos = readFileSync(new URL("../content/images.ts", import.meta.url), "utf8").split("source: \"").length - 1;
+need(stockPhotos === 0, `own pictures: ${stockPhotos} stock photos are still in use`);
 
 const drafts = [...Object.values(added), ...Object.values(extras).map((extra) => ({ name: extra.title, status: extra.status }))].filter((item) => item.status === "draft");
 if (drafts.length > 0) console.log(`Drafts, not on the live site: ${drafts.map((item) => item.name).join(", ")}\n`);

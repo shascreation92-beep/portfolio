@@ -1,7 +1,5 @@
 import Image from "next/image";
-import { isPreview } from "@/config/site";
 import { images } from "@/content/images";
-import { ui } from "@/content/en/ui";
 
 /** The large picture of a page. Set early when it shows before the visitor scrolls. */
 export function PagePicture({ path, place, early }: { path: string; place: "side" | "wide"; early: boolean }) {
@@ -16,7 +14,6 @@ export function PagePicture({ path, place, early }: { path: string; place: "side
         loading={early ? "eager" : "lazy"}
         fetchPriority={early ? "high" : undefined}
       />
-      {image.demo && isPreview && <figcaption>{ui.demoImage}</figcaption>}
     </figure>
   );
 }
