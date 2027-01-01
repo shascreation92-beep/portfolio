@@ -5,6 +5,7 @@ import { questions as q } from "./questions";
 
 export const whiteLabel: Page = {
   path: "/services/white-label-seo/",
+  parent: "/services/",
   lang: "en",
   title: "White Label SEO Services for Agencies - Nexven SEO",
   description: "White label SEO services for agencies. We do the audits, content, fixes and reports under your name. See the scope, turnaround and partner prices.",

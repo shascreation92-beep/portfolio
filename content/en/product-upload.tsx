@@ -4,6 +4,7 @@ import { questions as q } from "./questions";
 
 export const productUpload: Page = {
   path: "/services/shopify-product-upload/",
+  parent: "/services/",
   lang: "en",
   title: "Shopify Product Upload and Data Entry - Nexven SEO",
   description: "E-commerce product data entry services for Shopify stores. Send a sheet and images. We check, format and import your products. See scope, steps and price.",

@@ -2,6 +2,7 @@ import { business, contact } from "@/config/facts";
 import { analyticsId } from "@/config/analytics";
 import { isPreview, site } from "@/config/site";
 import type { Ui } from "@/content/en/ui";
+import { isVisiblePath } from "@/lib/visible";
 import { Consent } from "./Consent";
 import { Logo } from "./Logo";
 import { Pending } from "./gates";
@@ -29,7 +30,7 @@ export function Footer({ ui }: { ui: Ui }) {
   const { footer } = ui;
   const list = (items: { label: string; path: string }[]) => (
     <ul>
-      {items.map((item) => (
+      {items.filter((item) => isVisiblePath(item.path)).map((item) => (
         <li key={item.path}>
           <a href={item.path}>{item.label}</a>
         </li>

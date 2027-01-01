@@ -3,7 +3,11 @@ import { addedServicePages } from "./added-services";
 import { aiSearch } from "./ai-search";
 import { audit } from "./audit";
 import { about, contactPage, pricing, privacy, terms, work } from "./company";
-import { articles, guidesHub } from "./guides";
+import { articles } from "./guides";
+import { allServices, industriesHub, locationsHub } from "./hubs";
+import { freeAudit } from "./free-audit";
+import { templates } from "./templates";
+import { countryPages, guidePages, guidesHub, industryPages } from "./text-pages";
 import { home } from "./home";
 import { productUpload } from "./product-upload";
 import { shopifySeo } from "./shopify-seo";
@@ -22,15 +26,23 @@ export const en: Locale = {
     audit,
     aiSearch,
     productUpload,
+    allServices,
     ...addedServicePages,
+    freeAudit,
+    industriesHub,
+    ...industryPages,
+    locationsHub,
+    ...countryPages,
     pricing,
     work,
     about,
     contactPage,
     guidesHub,
     ...articles,
+    ...guidePages,
     toolsHub,
     ...tools,
+    templates,
     privacy,
     terms,
   ],

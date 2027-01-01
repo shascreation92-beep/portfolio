@@ -4,7 +4,8 @@ import { pageAt } from "@/content/registry";
 import type { Locale, Page } from "@/content/types";
 import { forms, type FieldRule } from "@/lib/forms";
 import { structuredData } from "@/lib/structured-data";
-import { isAddedService, isDraft, isOfferedPlan } from "@/lib/services";
+import { isAddedService, isOfferedPlan } from "@/lib/services";
+import { isDraftPath } from "@/lib/visible";
 import { BlockView, resolve } from "./Blocks";
 import { Pending } from "./gates";
 import { GradientText } from "./Heading";
@@ -87,7 +88,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
                 </p>
               )}
             </div>
-            {service && isDraft(service) && <Pending what={ui.draftPage} />}
+            {isPreview && isDraftPath(page.path) && <Pending what={page.needs ?? (service ? ui.draftPage : ui.draftText)} />}
             {page.article && (
               <p className="byline">
                 {ui.writtenBy} {business.publicName ?? site.name}

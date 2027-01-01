@@ -5,6 +5,7 @@ import { catalog, extras, type ExtraId } from "@/content/en/catalog";
 import type { Block, Gated, Question } from "@/content/types";
 import { ui } from "@/content/en/ui";
 import { priceIsVisible, priceLabel } from "@/lib/prices";
+import { isDraftPath, isVisiblePath } from "@/lib/visible";
 import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } from "@/lib/services";
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
@@ -14,6 +15,10 @@ import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
 import { SelfCheck } from "./SelfCheck";
 import { SeoChecker } from "./SeoChecker";
+import { SpeedChecker } from "./SpeedChecker";
+import { Table } from "./Table";
+import { ToolForm } from "./ToolForm";
+import { Directory } from "./Directory";
 
 interface Resolved {
   text: string | null;
@@ -87,9 +92,9 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className={block.wideFirst ? "cards bento" : "cards"}>
-              {block.items.map((item) => (
+              {block.items.filter((item) => isVisiblePath(item.path)).map((item) => (
                 <li key={item.path}>
-                  <CardPicture path={item.path} />
+                  {!block.plain && <CardPicture path={item.path} />}
                   <Icon name={item.icon} />
                   <h3>
                     <a href={item.path}>{item.title}</a>
@@ -100,6 +105,7 @@ export function BlockView({ block }: { block: Block }) {
                       <Price id={item.price} currency="usd" />
                     </p>
                   )}
+                  {isPreview && isDraftPath(item.path) && <span className="draft">{ui.draft}</span>}
                 </li>
               ))}
             </ul>
@@ -220,20 +226,26 @@ export function BlockView({ block }: { block: Block }) {
                     <a href={item.path}>{item.title}</a>
                   </h3>
                   <p>{item.text}</p>
-                  <p className="small">
-                    <Price id={item.price} currency="usd" />
-                  </p>
+                  {item.price && (
+                    <p className="small">
+                      <Price id={item.price} currency="usd" />
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
-            <h3>{block.also.label}</h3>
-            <ul className="tags also">
-              {block.also.items.map((item) => (
-                <li key={item.path}>
-                  <a href={item.path}>{item.title}</a>
-                </li>
-              ))}
-            </ul>
+            {block.also && (
+              <>
+                <h3>{block.also.label}</h3>
+                <ul className="tags also">
+                  {block.also.items.filter((item) => isVisiblePath(item.path)).map((item) => (
+                    <li key={item.path}>
+                      <a href={item.path}>{item.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </section>
       );
@@ -329,7 +341,7 @@ export function BlockView({ block }: { block: Block }) {
             {block.read && (
               <p className="context">
                 {ui.readFirst}{" "}
-                {block.read.map((item, index) => (
+                {block.read.filter((item) => isVisiblePath(item.path)).map((item, index) => (
                   <Fragment key={item.path}>
                     {index > 0 && ", "}
                     <a href={item.path}>{item.label}</a>
@@ -343,6 +355,91 @@ export function BlockView({ block }: { block: Block }) {
           </div>
         </section>
       );
+
+    case "directory":
+      return (
+        <section className="block directory-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            {block.intro && <p>{block.intro}</p>}
+            <Directory groups={block.groups} filter={block.filter} text={ui.directory} />
+          </div>
+        </section>
+      );
+
+    case "tool":
+      return (
+        <section className="block calculator-block" id="tool">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <ToolForm id={block.id} text={ui.toolForm} />
+          </div>
+        </section>
+      );
+
+    case "speed-checker":
+      return (
+        <section className="block checker-block" id="checker">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <SpeedChecker text={ui.speed} label={ui.checker.label} placeholder={ui.checker.placeholder} />
+          </div>
+        </section>
+      );
+
+    case "downloads":
+      return (
+        <section className="block jobs-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <ul className="body jobs downloads">
+            {block.items.map((item) => (
+              <li key={item.file}>
+                <h3>{item.title}</h3>
+                <p>
+                  {item.text}
+                  {isVisiblePath(item.use.path) && (
+                    <>
+                      {" "}
+                      <a href={item.use.path}>{item.use.label}</a>
+                    </>
+                  )}
+                </p>
+                <a className="button quiet" href={item.file} download>
+                  {ui.download}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+
+    case "related": {
+      const items = block.paths.filter((item) => isVisiblePath(item.path));
+      return items.length > 0 ? (
+        <section className="block related-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <ul className="body tags also">
+            {items.map((item) => (
+              <li key={item.path}>
+                <a href={item.path}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null;
+    }
 
     case "calculator":
       return (
@@ -455,31 +552,4 @@ export function BlockView({ block }: { block: Block }) {
       ) : null;
     }
   }
-}
-
-function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
-  return (
-    <table className="stack">
-      <thead>
-        <tr>
-          {head.map((cell) => (
-            <th key={cell} scope="col">
-              {cell}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, index) => (
-          <tr key={index}>
-            {row.map((cell, column) => (
-              <td key={head[column]} data-label={head[column]}>
-                {cell}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
 }

@@ -1,0 +1,114 @@
+import { Markdown } from "@/components/Markdown";
+import { isFormId } from "@/lib/forms";
+import { parseQuestions } from "@/lib/markdown";
+import type { Block, DirectoryGroup, Page } from "../types";
+import { aiSearch } from "./ai-search";
+import { audit } from "./audit";
+import { catalog } from "./catalog";
+import { articles } from "./guides";
+import { productUpload } from "./product-upload";
+import { shopifySeo } from "./shopify-seo";
+import { countryTexts, guideTexts, guideTopics, industryTexts, textPages, type GuideTopic, type TextPage } from "./texts";
+import { tools } from "./tools";
+import { ukShopifySeo } from "./uk-shopify-seo";
+import { whiteLabel } from "./white-label";
+
+const parents = { guides: "/guides/", industries: "/industries/", countries: "/locations/" } as const;
+
+const names = new Map<string, string>([
+  ...textPages.map((page) => [page.path, page.crumb] as const),
+  ...[shopifySeo, ukShopifySeo, whiteLabel, audit, aiSearch, productUpload].map((page) => [page.path, page.crumb] as const),
+  ...articles.map((page) => [page.path, page.crumb] as const),
+  ...tools.map((page) => [page.path, page.crumb] as const),
+  ...Object.values(catalog).map((service) => [service.path, service.name] as const),
+  ["/tools/templates/", "Free templates"],
+  ["/free-seo-audit/", "Free SEO audit"],
+  ["/pricing/", "Pricing"],
+]);
+
+function related(page: TextPage) {
+  return page.related.map((path) => {
+    const label = names.get(path);
+    if (!label) throw new Error(`${page.path} points to ${path}, which does not exist`);
+    return { label, path };
+  });
+}
+
+const questionsHeading = "Common questions";
+
+function toPage(text: TextPage): Page {
+  if (!isFormId(text.form)) throw new Error(`${text.path} asks for the form "${text.form}", which does not exist`);
+  const blocks = text.sections.map(({ heading, body }): Block =>
+    heading === questionsHeading ? { kind: "faq", heading, items: parseQuestions(body) } : { kind: "prose", heading, body: <Markdown source={body} /> },
+  );
+  return {
+    path: text.path,
+    parent: parents[text.kind],
+    lang: "en",
+    versions: text.hreflang ? { group: "shopify-seo", hreflang: text.hreflang } : undefined,
+    title: text.title,
+    description: text.description,
+    h1: text.h1,
+    crumb: text.crumb,
+    answer: <Markdown source={text.intro} />,
+    form: text.form,
+    needs: text.needs,
+    article: text.sources.length > 0 || text.kind === "guides" ? { checked: text.checked, sources: text.sources } : undefined,
+    blocks: [...blocks, { kind: "related", heading: text.kind === "guides" ? "Read next" : "Useful next", paths: related(text) }],
+  };
+}
+
+export const guidePages = guideTexts.map(toPage);
+export const industryPages = industryTexts.map(toPage);
+export const countryPages = countryTexts.map(toPage);
+
+/** Topics of the guides that are written in code. */
+const codedTopics: Record<string, GuideTopic> = {
+  "/guides/is-shopify-good-for-seo/": "shopify",
+  "/guides/best-shopify-seo-apps/": "shopify",
+  "/guides/shopify-seo-checklist/": "shopify",
+  "/guides/how-to-choose-an-seo-agency/": "choose",
+  "/guides/google-ads-vs-seo/": "choose",
+  "/guides/seo-pricing/": "cost",
+  "/guides/local-seo-pricing/": "cost",
+  "/guides/google-ads-management-pricing/": "cost",
+  "/guides/how-to-rank-on-google-maps/": "local",
+};
+
+const allGuides = [
+  ...articles.map((page) => ({ page, topic: codedTopics[page.path] })),
+  ...guidePages.map((page, index) => ({ page, topic: guideTexts[index].topic! })),
+];
+const lost = allGuides.find(({ topic }) => !topic);
+if (lost) throw new Error(`${lost.page.path} has no topic for the list of guides`);
+
+const groups: DirectoryGroup[] = (Object.keys(guideTopics) as GuideTopic[]).map((topic) => ({
+  id: topic,
+  title: guideTopics[topic],
+  items: allGuides.filter((guide) => guide.topic === topic).map(({ page }) => ({ title: page.h1, text: page.description, path: page.path })),
+}));
+
+export const guidesHub: Page = {
+  path: "/guides/",
+  lang: "en",
+  title: "SEO, Ads, CRM and Shopify Guides - Nexven SEO",
+  description: "Plain English guides about costs, choosing an agency, SEO, AI search, ads, CRMs and Shopify. Each one starts with the answer and lists its sources.",
+  h1: "Guides",
+  crumb: "Guides",
+  answer: <p>Short, plain guides for store owners, local firms and agencies. Each one starts with the answer and says when the facts were checked.</p>,
+  blocks: [
+    { kind: "directory", heading: "Find a guide", filter: "Search the guides", groups },
+    {
+      kind: "prose",
+      heading: "How we write them",
+      body: (
+        <>
+          <p>We link to the official source where there is one. If we have not tested something, the guide says so.</p>
+          <p>
+            Have a question we should answer? <a href="/contact/">Send it to us</a>. Want to do it yourself? Try the <a href="/tools/">free tools</a>.
+          </p>
+        </>
+      ),
+    },
+  ],
+};

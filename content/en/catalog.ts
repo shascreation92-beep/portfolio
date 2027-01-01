@@ -1,6 +1,7 @@
 import type { IconName } from "../../components/Icon";
 import type { AddedServiceId } from "../../lib/forms";
 import type { Gated, Question } from "../types";
+import { moreServices } from "./more-services.ts";
 
 /**
  * Every service on the site: address, status, menu text and main keyword.
@@ -11,7 +12,10 @@ import type { Gated, Question } from "../types";
  */
 export type Status = "live" | "draft";
 
-export const menuColumns = ["SEO", "AI", "Ads and email", "Store and website", "For agencies"] as const;
+export const menuColumns = ["SEO", "AI", "Ads and email", "Store and website", "Leads and team", "For agencies"] as const;
+
+/** The list of all services has one more group, which is too narrow for the menu. */
+export const hubColumns = [...menuColumns, "Insurance and mortgage"] as const;
 
 interface Entry {
   name: string;
@@ -22,7 +26,7 @@ interface Entry {
   keyword?: string;
   /** Short line under the link, in the menu and on cards. */
   line: string;
-  column?: (typeof menuColumns)[number];
+  column?: (typeof hubColumns)[number];
 }
 
 export interface AddedService extends Entry {
@@ -181,13 +185,6 @@ const launch = {
     keyword: "white label seo",
     line: "SEO work under your agency's name",
     column: "For agencies",
-  },
-  "customer-support": {
-    name: "Customer support",
-    path: "/about/#assistants",
-    status: "live",
-    icon: "people",
-    line: "Remote staff for your inbox and tickets",
   },
 } satisfies Record<string, Entry>;
 
@@ -1739,7 +1736,7 @@ export const added: Record<AddedServiceId, AddedService> = {
     icon: "chart",
     keyword: "lead generation services",
     line: "From first click to booked call",
-    column: "Ads and email",
+    column: "Leads and team",
     price: null,
     priceConfirmed: false,
     priceDependsOn: "The price depends on the channels we use, whether you need a landing page or CRM setup and whether our agents make the calls. Ad spend and tool fees are separate.",
@@ -1875,20 +1872,26 @@ export const added: Record<AddedServiceId, AddedService> = {
     ],
     related: ["ai-agents", "ai-chatbots", "lead-generation", "customer-support"],
   },
+
+  ...moreServices,
 };
 
 /** In menu order. Links that have no page of their own open a section on an existing page. */
 export const catalog: Record<CatalogId, Entry> = {
   "shopify-seo": launch["shopify-seo"],
+  "seo-services": added["seo-services"],
   "ecommerce-seo": added["ecommerce-seo"],
   "local-seo": added["local-seo"],
   "google-business-profile": added["google-business-profile"],
   "technical-seo": added["technical-seo"],
+  "seo-content": added["seo-content"],
+  "digital-pr": added["digital-pr"],
   audit: launch.audit,
   "seo-migration": added["seo-migration"],
   "international-seo": added["international-seo"],
   "b2b-saas-seo": added["b2b-saas-seo"],
   "ai-search": launch["ai-search"],
+  geo: added.geo,
   "ai-chatbots": added["ai-chatbots"],
   "ai-agents": added["ai-agents"],
   automation: added.automation,
@@ -1899,6 +1902,7 @@ export const catalog: Record<CatalogId, Entry> = {
   "email-marketing": added["email-marketing"],
   "social-media": added["social-media"],
   "shopify-development": added["shopify-development"],
+  "web-development": added["web-development"],
   "shopify-migration": added["shopify-migration"],
   "ecommerce-cro": added["ecommerce-cro"],
   "website-redesign": added["website-redesign"],
@@ -1906,7 +1910,17 @@ export const catalog: Record<CatalogId, Entry> = {
   "product-upload": launch["product-upload"],
   "white-label": launch["white-label"],
   "white-label-ppc": added["white-label-ppc"],
-  "customer-support": launch["customer-support"],
+  "lead-follow-up": added["lead-follow-up"],
+  "missed-call": added["missed-call"],
+  "crm-setup": added["crm-setup"],
+  "custom-crm": added["custom-crm"],
+  "ghl-assistant": added["ghl-assistant"],
+  "virtual-assistants": added["virtual-assistants"],
+  "customer-support": added["customer-support"],
+  "insurance-seo": added["insurance-seo"],
+  "mortgage-seo": added["mortgage-seo"],
+  "insurance-assistant": added["insurance-assistant"],
+  "insurance-appointments": added["insurance-appointments"],
 };
 
 export const problems: { text: string; to: CatalogId }[] = [

@@ -40,7 +40,7 @@ export const pricing: Page = {
         ["You do not know what is wrong yet", <a key="audit" href="/services/seo-audit/">SEO audit</a>],
         ["AI tools name your competitors and not you", <a key="ai" href="/services/ai-search-optimization/">Answer engine optimization</a>],
         ["You have a sheet of products to add", <a key="up" href="/services/shopify-product-upload/">Shopify product upload</a>],
-        ["You want ads, a website, content, assistants or calling agents", <a key="all" href="/about/#services">All services, quoted per job</a>],
+        ["You want ads, a website, content, assistants or calling agents", <a key="all" href="/services/">All services, quoted per job</a>],
       ],
     },
     {

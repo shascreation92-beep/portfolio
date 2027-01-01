@@ -90,6 +90,10 @@ for (const [address, html] of pages) {
       if (new URL(href).pathname === "/" && /linkedin|github|twitter|x\.com|facebook|instagram/.test(href)) fail(address, `links to a network's home page: ${href}`);
       continue;
     }
+    if (href.startsWith("/templates/")) {
+      if (!existsSync(path.join("public", href))) fail(address, `missing file: ${href}`);
+      continue;
+    }
     const [target, anchor] = href.split("#");
     const targetHtml = target === "" ? html : pages.get(target);
     if (!targetHtml) fail(address, `broken link: ${href}`);
@@ -97,8 +101,9 @@ for (const [address, html] of pages) {
   }
 
   const questions = (html.match(/<div class="body faq">([\s\S]*?)<\/section>/)?.[1].match(/<h3/g) ?? []).length;
-  if (preview && address.match(/^\/(services|uk)\//) && (questions < 5 || questions > 8)) fail(address, `has ${questions} FAQs`);
-  if (preview && address.match(/^\/(services|uk)\//)) {
+  const isServicePage = /^\/(services|uk)\/./.test(address);
+  if (preview && isServicePage && (questions < 5 || questions > 8)) fail(address, `has ${questions} FAQs`);
+  if (preview && isServicePage) {
     const answer = textOf(html.match(/<div class="answer">([\s\S]*?)<\/div>/)?.[1] ?? "");
     const words = answer.split(" ").length;
     if (words > 50) fail(address, `the opening answer has ${words} words`);

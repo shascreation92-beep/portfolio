@@ -7,6 +7,7 @@ import { questions as q } from "./questions";
 
 export const audit: Page = {
   path: "/services/seo-audit/",
+  parent: "/services/",
   lang: "en",
   title: "SEO Audit Services: Scope and Price - Nexven SEO",
   description: "SEO audit services with one fixed price. You get a ranked fix list your developer can use. See what we check, what is not included and what it costs.",

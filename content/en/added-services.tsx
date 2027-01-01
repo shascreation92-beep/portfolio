@@ -61,6 +61,7 @@ function toPage(id: AddedServiceId): Page {
   const service = added[id];
   return {
     path: service.path,
+    parent: "/services/",
     lang: "en",
     title: `${service.title} - ${site.name}`,
     description: service.description,

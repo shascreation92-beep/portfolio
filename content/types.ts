@@ -18,10 +18,16 @@ export interface Question {
 /** Text that may wait for a fact or a promise. It stays off the live site until then. */
 export type Gated = string | { text: string | ((value: string) => string); needs?: AnswerId; claim?: ClaimId };
 
+export interface DirectoryGroup {
+  id: string;
+  title: string;
+  items: { title: string; text: string; path: string }[];
+}
+
 export type Block =
   /** Set ready to false to keep a section off the live site until the facts behind it are supplied. */
   | { kind: "prose"; heading: string; body: ReactNode; ready?: boolean }
-  | { kind: "links"; heading: string; intro?: string; wideFirst?: boolean; items: { title: string; text: string; path: string; icon: IconName; price?: ServiceId }[] }
+  | { kind: "links"; heading: string; intro?: string; wideFirst?: boolean; /** No pictures, for lists where only some pages have one. */ plain?: boolean; items: { title: string; text: string; path: string; icon: IconName; price?: ServiceId }[] }
   | {
       kind: "cards";
       heading: string;
@@ -37,8 +43,8 @@ export type Block =
       kind: "jobs";
       heading: string;
       intro: string;
-      items: { title: string; text: string; path: string; price: ServiceId }[];
-      also: { label: string; items: { title: string; path: string }[] };
+      items: { title: string; text: string; path: string; price?: ServiceId }[];
+      also?: { label: string; items: { title: string; path: string }[] };
     }
   /** Set picture to the path of a page to show that page's picture beside the steps. */
   | { kind: "steps"; heading: string; intro?: string; picture?: string; steps: { when?: string; title: string; text: Gated }[] }
@@ -49,11 +55,19 @@ export type Block =
   | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string; read?: { label: string; path: string }[]; context?: { text: string; source: { label: string; url: string } } }
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
+  /** A long list of links in groups, with a filter. Links to drafts show in the preview only. */
+  | { kind: "directory"; heading: string; intro?: string; filter: string; groups: DirectoryGroup[] }
+  /** A calculator or generator from lib/tool-specs.ts, by id. */
+  | { kind: "tool"; heading: string; intro: string; id: string }
+  | { kind: "speed-checker"; heading: string; intro: string }
   | { kind: "calculator"; heading: string; intro: string }
   | { kind: "seo-checker"; heading: string; intro: string }
   | { kind: "self-check"; heading: string; intro: string; items: CheckQuestion[] }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
+  /** Short row of links. Drafts are left out of the live site. */
+  | { kind: "related"; heading: string; paths: { label: string; path: string }[] }
+  | { kind: "downloads"; heading: string; items: { title: string; text: string; file: string; use: { label: string; path: string } }[] }
   | { kind: "faq"; heading: string; items: Question[] };
 
 export interface Page {
@@ -91,6 +105,8 @@ export interface Page {
   answerMore?: Gated;
   article?: { checked: string; sources: { label: string; url: string }[] };
   legalDraft?: boolean;
+  /** What a draft needs before it can go live, if that is more than a yes. */
+  needs?: string;
 }
 
 export interface Locale {

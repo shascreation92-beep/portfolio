@@ -59,7 +59,13 @@ Copy `.env.example` and fill it in on the server. Never commit the real values.
 
 ## Free tools
 
-`/tools/seo-checker/` reads one page for the visitor through `app/api/seo-check/`. `lib/safe-fetch.ts` refuses private networks, bare IP addresses and other ports, also after a redirect. Keep those rules when you change it. The other two tools send nothing.
+`/tools/seo-checker/` reads one page for the visitor through `app/api/seo-check/`. `lib/safe-fetch.ts` refuses private networks, bare IP addresses and other ports, also after a redirect. Keep those rules when you change it. `/tools/website-speed-checker/` asks Google's PageSpeed Insights through `app/api/speed-check/`. It needs a free key in `PAGESPEED_API_KEY`. When the key works, remove the tool from `content/en/draft-paths.ts`.
+
+The other tools run in the browser and send nothing. Calculators are in `lib/calculators.ts`, code generators in `lib/generators.ts` and the sheets to download in `public/templates/`.
+
+## Guides, industry pages and country pages
+
+Each one is a text file in `content/en/texts/`. Copy an existing file to add a page. The lines at the top set the title, description, sources and related pages. `status: draft` shows the page in the preview only. Change it to `status: live` to put it on the live site, and every list and link follows. `needs` says what a draft is waiting for.
 
 ## Pictures
 

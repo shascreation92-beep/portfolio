@@ -14,7 +14,28 @@ const url: FieldRule = { name: "url", type: "url", required: true, max: 300 };
 const optionalMessage: FieldRule = { name: "message", type: "textarea", required: false, max: 3000 };
 const requiredMessage: FieldRule = { ...optionalMessage, required: true };
 
-/** Services added after launch. Their text, status and price are in content/en/catalog.ts. */
+/** Services whose text is in content/en/more-services.ts. */
+export const moreServiceIds = [
+  "seo-services",
+  "seo-content",
+  "geo",
+  "digital-pr",
+  "web-development",
+  "lead-follow-up",
+  "missed-call",
+  "crm-setup",
+  "custom-crm",
+  "ghl-assistant",
+  "virtual-assistants",
+  "customer-support",
+  "insurance-seo",
+  "mortgage-seo",
+  "insurance-assistant",
+  "insurance-appointments",
+] as const;
+
+export type MoreServiceId = (typeof moreServiceIds)[number];
+
 export const addedServiceIds = [
   "shopify-migration",
   "technical-seo",
@@ -38,6 +59,7 @@ export const addedServiceIds = [
   "meta-ads",
   "lead-generation",
   "automation",
+  ...moreServiceIds,
 ] as const;
 
 export type AddedServiceId = (typeof addedServiceIds)[number];

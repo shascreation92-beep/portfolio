@@ -1,14 +1,17 @@
 import type { Locale, Page } from "./types";
 import { en } from "./en";
+import { isVisiblePath } from "@/lib/visible";
 
 /**
+ * Drafts are built for the preview only.
+ *
  * To add a language: create content/<code>/ with the same shape as content/en/, use paths that
  * start with /<code>/, and add it here. Routes, sitemap, hreflang and <html lang> follow from it.
  * Publish only text that a native speaker has checked.
  */
 export const locales: Record<string, Locale> = { en };
 
-export const pages: Page[] = Object.values(locales).flatMap((locale) => locale.pages);
+export const pages: Page[] = Object.values(locales).flatMap((locale) => locale.pages).filter((page) => isVisiblePath(page.path));
 
 const byPath = new Map(pages.map((page) => [page.path, page]));
 if (byPath.size !== pages.length) throw new Error("Two pages share one address");

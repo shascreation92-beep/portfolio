@@ -298,9 +298,8 @@ a:hover {
 .page-links a:hover,
 .page-links a[aria-current],
 .menu-pages a[aria-current],
-.menu-panel li a:hover strong,
-.menu-panel li a[aria-current] strong,
-.menu-problems a:hover {
+.menu-panel a:hover,
+.menu-panel li a[aria-current] {
   text-decoration: underline;
   text-decoration-color: var(--cyan);
   text-decoration-thickness: 2px;
@@ -347,9 +346,9 @@ a:hover {
 
 .menu-columns {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
-  gap: 24px 28px;
+  gap: 24px 24px;
   padding-block: 26px;
 }
 
@@ -371,27 +370,24 @@ a:hover {
   line-height: 1.35;
 }
 
-.menu-panel li strong {
-  display: block;
+.menu-all {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0 32px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
   font-weight: 600;
 }
 
-.menu-panel li a > span {
-  color: var(--soft);
-  font-size: 0.84rem;
-  font-weight: 400;
+.menu-all a {
+  padding-block: 10px;
 }
 
-.menu-problems {
-  grid-column: 1 / -1;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.menu-problems ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 0 28px;
+.menu-all a::after {
+  content: " →" / "";
+  color: var(--cyan);
 }
 
 .draft {
@@ -426,28 +422,6 @@ a:hover {
     max-height: calc(100vh - 100px);
     overflow-y: auto;
   }
-
-  /* The problem list fills the space under the short last column. */
-  .menu-columns {
-    grid-template-rows: auto 1fr;
-  }
-
-  .menu-columns > :not(.menu-problems) {
-    grid-row: span 2;
-  }
-
-  .menu-columns > :nth-last-child(2) {
-    grid-row: 1;
-    grid-column: 5;
-  }
-
-  .menu-problems {
-    grid-column: 5;
-  }
-
-  .menu-problems ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 960px) {
@@ -478,7 +452,7 @@ a:hover {
   }
 
   .menu-columns {
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
   }
 
   .menu-pages {
@@ -1915,7 +1889,12 @@ td .price {
 }
 
 .calculator dd {
+  flex: 0 1 auto;
+  min-width: 0;
   margin: 0;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  text-align: right;
   font-weight: 700;
 }
 
@@ -2048,4 +2027,136 @@ td .price {
 fieldset:has([value="no"]:checked, [value="unsure"]:checked) .self-check-fix,
 fieldset:has([value="yes"]:checked) .self-check-ok {
   display: block;
+}
+
+/* Calculators and generators drawn from lib/tool-specs.ts */
+
+.tool-form .field[hidden] {
+  display: none;
+}
+
+.field .hint {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.field.check input {
+  display: inline-block;
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin-right: 8px;
+  padding: 0;
+  vertical-align: -5px;
+  accent-color: var(--violet);
+}
+
+.tool-form .calculator-result {
+  min-width: 0;
+}
+
+.tool-error {
+  color: var(--error);
+}
+
+.tool-form pre {
+  max-height: 420px;
+  margin: 0 0 16px;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ground);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.tool-form dl:not([hidden]) + div pre {
+  margin-top: 16px;
+}
+
+.body .tool-notes {
+  margin-top: 20px;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 800px) {
+  .tool-form .calculator-result {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+}
+
+/* Long lists of links */
+
+.directory-filter {
+  max-width: 460px;
+  margin: 26px 0 0;
+}
+
+.directory-filter[hidden],
+.directory [hidden] {
+  display: none;
+}
+
+.directory-filter p {
+  min-height: 1.5em;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.directory section {
+  margin-top: 34px;
+  scroll-margin-top: 110px;
+}
+
+.directory h3 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.body .directory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+  gap: 4px 32px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.body .directory-list > li {
+  margin: 0;
+  padding: 12px 0;
+}
+
+.directory-list a {
+  display: block;
+  text-decoration: none;
+}
+
+.directory-list strong {
+  display: block;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.directory-list a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+}
+
+.directory-list a > span {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+.directory-list .draft {
+  margin: 6px 0 0;
 }

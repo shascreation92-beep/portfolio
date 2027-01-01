@@ -78,7 +78,27 @@ export const home: Page = {
         { title: "Answer engine optimization", text: "We work on getting you named by ChatGPT, Gemini, Perplexity and Google.", path: "/services/ai-search-optimization/", price: "ai-search" },
         { title: "Shopify product upload", text: "Send a sheet and images. We check, format and import the products.", path: "/services/shopify-product-upload/", price: "product-upload" },
       ],
-      also: { label: "We also do this work", items: serviceLines.map(({ id, title }) => ({ title, path: `/about/#${id}` })) },
+      also: { label: "We also do this work", items: [...serviceLines.map(({ id, title }) => ({ title, path: `/about/#${id}` })), { title: "See all services", path: "/services/" }] },
+    },
+    {
+      kind: "jobs",
+      heading: "Free tools",
+      intro: "Use them now. They ask for no email address.",
+      items: [
+        { title: "SEO checker", text: "Type in a page address and see what to fix first.", path: "/tools/seo-checker/" },
+        { title: "Shopify SEO audit", text: "Fourteen questions about your store, with the fix for each problem.", path: "/tools/shopify-seo-audit/" },
+        { title: "Lead generation ROI calculator", text: "What a lead costs you, and the most it may cost.", path: "/tools/lead-generation-roi-calculator/" },
+      ],
+      also: {
+        label: "More tools and guides",
+        items: [
+          { title: "Google Ads budget calculator", path: "/tools/google-ads-budget-calculator/" },
+          { title: "Schema generator", path: "/tools/schema-generator/" },
+          { title: "Free templates", path: "/tools/templates/" },
+          { title: "See all tools", path: "/tools/" },
+          { title: "See all guides", path: "/guides/" },
+        ],
+      },
     },
     {
       kind: "prose",

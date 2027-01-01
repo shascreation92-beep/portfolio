@@ -9,6 +9,7 @@ export const shopifyVersions = "shopify-seo";
 
 export const shopifySeo: Page = {
   path: "/services/shopify-seo/",
+  parent: "/services/",
   lang: "en",
   versions: { group: shopifyVersions, hreflang: "en", isDefault: true },
   title: "Shopify SEO Services and Prices - Nexven SEO",
