@@ -1,5 +1,6 @@
 import { business, contact, services } from "@/config/facts";
 import { absoluteUrl, site, siteUrl } from "@/config/site";
+import { images } from "@/content/images";
 import type { Page } from "@/content/types";
 
 const organizationId = `${siteUrl}/#organization`;
@@ -49,6 +50,7 @@ export function structuredData(page: Page, trail: Page[]) {
       "@type": "Article",
       headline: page.h1,
       description: page.description,
+      ...(images[page.path] && { image: absoluteUrl(images[page.path].file.src) }),
       mainEntityOfPage: absoluteUrl(page.path),
       dateModified: page.article.checked,
       author: business.publicName ? { "@type": "Person", name: business.publicName } : { "@id": organizationId },

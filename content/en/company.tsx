@@ -12,7 +12,7 @@ const allServices: ServiceId[] = ["shopify-seo", "white-label", "audit", "ai-sea
 export const pricing: Page = {
   path: "/pricing/",
   lang: "en",
-  title: "Pricing - Nexven SEO",
+  title: "Shopify SEO and White Label SEO Prices - Nexven SEO",
   description: "Nexven SEO pricing for Shopify SEO, white label SEO, audits, answer engine optimization and product upload, in US dollars and pounds.",
   h1: "What each service costs",
   crumb: "Pricing",
@@ -102,7 +102,7 @@ export const work: Page = {
   ),
   form: "call",
   blocks: [
-    { kind: "proof", heading: "Client case studies", samples: ["case-1", "case-2"] },
+    { kind: "proof", heading: "Client case studies", samples: ["case-1", "case-2", "logos", "numbers"] },
     {
       kind: "prose",
       heading: "An audit of our own site",
@@ -160,7 +160,7 @@ export const work: Page = {
 export const about: Page = {
   path: "/about/",
   lang: "en",
-  title: "About - Nexven SEO",
+  title: "About Nexven SEO: SEO for Stores and Agencies",
   description: "Nexven SEO is a small remote team that works for online stores and for agencies. Read what we do, how we work and what we will not do.",
   h1: "About Nexven SEO",
   crumb: "About",
@@ -268,7 +268,7 @@ export const about: Page = {
 export const contactPage: Page = {
   path: "/contact/",
   lang: "en",
-  title: "Contact - Nexven SEO",
+  title: "Contact Nexven SEO About Your Store or Agency",
   description: "Contact Nexven SEO about SEO for your online store or white label SEO for your agency. Send a message and a person will read it.",
   h1: "Contact us",
   crumb: "Contact",

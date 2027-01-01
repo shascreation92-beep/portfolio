@@ -44,6 +44,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
 
   // The picture fills the free half of the first screen. Where a form or a fact box sits there, it follows below.
   const pictureBeside = !page.formFirst && !page.glance;
+  const pictureInBlock = page.blocks.some((block) => block.kind === "steps" && block.picture === page.path);
 
   const leadForm = page.form && rules && formText && (
     <LeadForm
@@ -155,7 +156,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
       )}
 
       <div className="wrap blocks">
-        {!pictureBeside && <PagePicture path={page.path} place="wide" early={page.blocks.length === 0} />}
+        {!pictureBeside && !pictureInBlock && <PagePicture path={page.path} place="wide" early={page.blocks.length === 0} />}
         {page.legalDraft && !business.privacyAndTermsReviewed && isPreview && (
           <p>
             <Pending what="this is a draft for legal review" />

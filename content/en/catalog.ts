@@ -686,7 +686,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       "We build chatbots that answer common questions from your own pages, collect leads and hand hard questions to a person. Most small firms do not need custom software, so we start with a proven tool and set it up properly.",
     whoFor: [
       "Stores that answer the same delivery and return questions every day",
-      "Service firms that lose enquiries in the evening",
+      "Service firms that lose inquiries in the evening",
       "Small teams that want fewer repeat messages, not fewer people",
     ],
     included: [
@@ -924,6 +924,18 @@ export const added: Record<AddedServiceId, AddedService> = {
     ],
     excluded: ["Product photos", "Ads", "Paid links"],
     sections: [
+      {
+        heading: "What we check first on a store",
+        head: ["Question", "What we look for"],
+        rows: [
+          ["Can Google reach it?", "Blocked pages, broken links and old addresses with no redirect"],
+          ["Do collections say anything?", "Collection pages with a title and a grid, and no text to rank"],
+          ["Is one product on many addresses?", "Copies made by filters, tags and collection links"],
+          ["What slows the theme?", "Scripts from apps, including apps you removed"],
+          ["Do pages answer buyers?", "Size, delivery, returns and fit, in plain words"],
+          ["Do AI tools name you?", "Whether ChatGPT, Gemini and Perplexity mention you for the questions that matter"],
+        ],
+      },
       {
         heading: "Where store SEO work goes",
         parts: [
@@ -1221,7 +1233,7 @@ export const added: Record<AddedServiceId, AddedService> = {
     description: "Small AI agents for small firms: one task at a time, with human approval, a log of every action and clear limits.",
     h1: "AI agent development services",
     answer:
-      "We build small AI agents that do one task for you, such as sorting enquiries or preparing a report. A person approves what matters, every action is logged and the agent has clear limits. We work with small firms, not large enterprises.",
+      "We build small AI agents that do one task for you, such as sorting inquiries or preparing a report. A person approves what matters, every action is logged and the agent has clear limits. We work with small firms, not large enterprises.",
     instead: { text: "Do you want something that answers questions from visitors? See", to: "ai-chatbots" },
     whoFor: [
       "Small firms with one task that eats hours every week",
@@ -1250,7 +1262,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       {
         heading: "Three small tasks to start with",
         parts: [
-          { title: "Sort new enquiries", text: "The agent reads each message, adds a label, looks up the sender in your CRM and writes a draft reply. A person reads the draft and presses send." },
+          { title: "Sort new inquiries", text: "The agent reads each message, adds a label, looks up the sender in your CRM and writes a draft reply. A person reads the draft and presses send." },
           { title: "Check product data", text: "The agent compares a supplier's file with your store and lists missing sizes, odd prices and empty fields. You decide what to change." },
           { title: "Prepare the weekly report", text: "The agent collects numbers from your tools and writes a first summary with a link to each source. You correct it before it goes out." },
         ],
@@ -1301,7 +1313,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       "We redesign websites without throwing away what works. We keep the pages people already find, fix the parts that confuse visitors and move old addresses safely. You approve the design before we build it.",
     instead: { text: "Is another team designing the site? For the traffic part only, see", to: "seo-migration" },
     whoFor: [
-      "Sites that look dated and still bring enquiries",
+      "Sites that look dated and still bring inquiries",
       "Firms whose visitors call to ask what is already on the site",
       "Owners who cannot change a page without a developer",
     ],
@@ -1319,7 +1331,7 @@ export const added: Record<AddedServiceId, AddedService> = {
         heading: "Keep, fix or remove?",
         head: ["What we find", "What we do"],
         rows: [
-          ["A page that ranks and brings enquiries", "Keep the address, the topic and the main text. Change the layout with care"],
+          ["A page that ranks and brings inquiries", "Keep the address, the topic and the main text. Change the layout with care"],
           ["A page that ranks and confuses people", "Keep the address and rewrite the unclear part"],
           ["Two pages on one topic", "Merge them and redirect the weaker one"],
           ["A page nobody visits or needs", "Remove it, and redirect it if there is a close match"],
@@ -1336,7 +1348,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { heading: "New sites and WordPress", parts: [{ extra: "website-design" }, { extra: "wordpress-sites" }] },
     ],
     steps: [
-      { title: "Review the old site", text: "We look at visits, enquiries, searches and the questions your staff hear." },
+      { title: "Review the old site", text: "We look at visits, inquiries, searches and the questions your staff hear." },
       { title: "Decide page by page", text: "You see what stays, what merges and what goes." },
       { title: "Design the key pages", text: "Real text goes in from the start, so the design fits it." },
       { title: "Build and test", text: "We test on phones, by keyboard and on slow connections." },
@@ -1440,10 +1452,10 @@ export const added: Record<AddedServiceId, AddedService> = {
     priceConfirmed: false,
     priceDependsOn: "The price depends on how many locations you have, how many services need a page and what shape your site and Google profile are in.",
     title: "Local SEO Services for Service Businesses",
-    description: "Local SEO for trades, clinics and local firms: Google profile, service pages, reviews and listings, reported by calls and enquiries.",
+    description: "Local SEO for trades, clinics and local firms: Google profile, service pages, reviews and listings, reported by calls and inquiries.",
     h1: "Local SEO services",
     answer:
-      "We help people near you find your business on Google Search and Maps. We fix your Google Business Profile, write a proper page for each service, correct your listings and set up an honest way to ask for reviews. You see calls and enquiries each month.",
+      "We help people near you find your business on Google Search and Maps. We fix your Google Business Profile, write a proper page for each service, correct your listings and set up an honest way to ask for reviews. You see calls and inquiries each month.",
     instead: { text: "Is the Google profile the only problem? See", to: "google-business-profile" },
     whoFor: [
       "Trades and home services that travel to the customer",
@@ -1494,7 +1506,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { title: "Report", text: "Calls, direction requests and forms, next to the same month before." },
     ],
     faqs: [
-      { q: "What is included in local SEO services?", a: "Your Google Business Profile, service pages, listings, a review routine and a monthly report on calls and enquiries." },
+      { q: "What is included in local SEO services?", a: "Your Google Business Profile, service pages, listings, a review routine and a monthly report on calls and inquiries." },
       { q: "How long does local SEO take?", a: "Profile corrections can show within days. Moving up for busy searches usually takes months, and it depends on the firms around you." },
       { q: "I work from home and visit customers. Can I use this?", a: "Yes. Google lets you hide your address and show a service area. You need to meet customers in person." },
       { q: "Do I need a website, or is the profile enough?", a: "A profile alone can bring calls. A site gives Google and customers proof of what you do, so most firms need both." },
@@ -1597,7 +1609,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       "We set up and run Google Ads for service firms and online stores. Tracking comes first, then a small group of searches from people ready to buy. Each week we block searches that waste money. The account and its history stay yours.",
     instead: { text: "Do you want product ads with pictures and prices? See", to: "google-shopping" },
     whoFor: [
-      "Service firms that need calls and enquiries soon",
+      "Service firms that need calls and inquiries soon",
       "Owners who spend each month and cannot say what came back",
       "Stores that want to show up for a few searches while SEO grows",
     ],
@@ -1624,7 +1636,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       {
         heading: "How much should you spend?",
         parts: [
-          { title: "Start from your own numbers", text: "Take the profit from one customer and the share of enquiries that become customers. If a customer leaves you $400 and one in five enquiries buys, a lead is worth up to $80 before you lose money. This is an example, not a client result." },
+          { title: "Start from your own numbers", text: "Take the profit from one customer and the share of inquiries that become customers. If a customer leaves you $400 and one in five inquiries buys, a lead is worth up to $80 before you lose money. This is an example, not a client result." },
           { title: "Too small a budget teaches nothing", text: "If a lead costs $50 and you spend $100, you learn from two leads. We would rather narrow the area or the service than spread a small budget over everything." },
         ],
       },
@@ -1740,7 +1752,7 @@ export const added: Record<AddedServiceId, AddedService> = {
     whoFor: [
       "Service firms that depend on calls and booked visits",
       "B2B firms that sell to a clear type of company",
-      "Teams that get enquiries and answer them too late",
+      "Teams that get inquiries and answer them too late",
     ],
     included: [
       "A written definition of a good lead, agreed with you",

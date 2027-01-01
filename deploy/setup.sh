@@ -44,4 +44,6 @@ Setup is done. Next:
 1. Fill in the mail settings: nano /etc/nexven-seo.env
 2. Put the site online: /srv/nexven-seo/source/deploy/deploy.sh
 3. Once the domain points to this server: certbot --nginx -d nexvenseo.com -d www.nexvenseo.com
+4. Turn on HTTP/2, so browsers load files side by side:
+   sed -i '/443 ssl http2/!s/443 ssl/443 ssl http2/' /etc/nginx/sites-available/nexven-seo && nginx -t && systemctl reload nginx
 NEXT

@@ -772,6 +772,7 @@ a:hover {
   .problems-block,
   .table-block,
   .faq-block,
+  .quote-block,
   .reading .block {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
@@ -836,6 +837,19 @@ ul.body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 18px;
+}
+
+/* Four cards make one row or two, never three and one. */
+@media (min-width: 641px) {
+  .cards:not(.bento):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .cards:not(.bento):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* One card on its own keeps the width of a card. */
@@ -953,15 +967,75 @@ ul.body {
 
 @media (min-width: 800px) {
   .bento {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .bento > :first-child {
+  .bento > li {
     grid-column: span 2;
   }
 
+  .bento > :first-child,
   .bento > :nth-child(3) {
-    grid-column: span 2;
+    grid-column: span 3;
+  }
+
+  /* Both cards in a row end at the same height, and the picture takes up what is left. */
+  .bento > li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento .card-picture {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .bento > :first-child .card-picture,
+  .bento > :nth-child(3) .card-picture {
+    flex-grow: 0;
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* On phones a card with a picture becomes a short row. */
+@media (max-width: 640px) {
+  .cards:has(> li > .card-picture) {
+    gap: 12px;
+  }
+
+  .cards > li:has(> .card-picture) {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: center;
+    min-height: 106px;
+    padding: 14px;
+  }
+
+  .cards > li > .card-picture {
+    grid-row: 1 / span 5;
+    width: 104px;
+    height: 78px;
+    margin: 0;
+    border-radius: 10px;
+  }
+
+  .cards > li:has(> .card-picture) > .icon {
+    display: none;
+  }
+
+  .cards > li:has(> .card-picture) > :not(.card-picture) {
+    grid-column: 2;
+  }
+
+  .cards > li:has(> .card-picture) h3 {
+    font-size: 1.12rem;
+  }
+
+  .cards > li:has(> .card-picture) p {
+    margin-top: 4px;
+    font-size: 0.97rem;
+    line-height: 1.5;
   }
 }
 
@@ -976,6 +1050,100 @@ ul.body {
 .bento > :first-child p,
 .bento > :nth-child(3) p {
   color: #c9cdd7;
+}
+
+/* Price list of small jobs */
+
+.jobs,
+.also {
+  padding: 0;
+  list-style: none;
+}
+
+.jobs-block .body > p {
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+
+.body .jobs > li {
+  position: relative;
+  display: grid;
+  gap: 4px 32px;
+  margin: 0;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jobs h3 a {
+  text-decoration: none;
+}
+
+.jobs h3 a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.jobs h3 a::after {
+  content: "→" / "";
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--cyan);
+  transition: transform 0.2s ease;
+}
+
+.jobs > li:is(:hover, :focus-within) h3 a::after {
+  transform: translateX(6px);
+}
+
+.body .jobs p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.jobs-block .jobs + h3 {
+  margin-top: 32px;
+  font-size: 1.1rem;
+}
+
+.body .also {
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.also li {
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.also a {
+  display: block;
+  padding: 0.5em 1.1em;
+  border-radius: inherit;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.also li:is(:hover, :focus-within) {
+  border-color: var(--violet);
+}
+
+@media (min-width: 800px) {
+  .body .jobs > li {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+    align-items: baseline;
+  }
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+/* A long unbroken word needs a smaller title to fit beside the picture. */
+@media (min-width: 960px) {
+  h1:has(.whole) {
+    font-size: clamp(2.6rem, 0.8rem + 3.2vw, 3.5rem);
+  }
 }
 
 .scope {
@@ -1082,6 +1250,53 @@ ul.body {
   margin-top: 24px;
 }
 
+/* Five or six steps make two even rows. */
+@media (min-width: 960px) {
+  .steps:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .with-picture {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .with-picture h2 {
+    grid-column: 1 / -1;
+  }
+
+  .with-picture .body > .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+}
+
+/* On phones the number stands beside the step, which saves a third of the height. */
+@media (max-width: 640px) {
+  .steps {
+    gap: 20px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding-top: 16px;
+  }
+
+  .steps li::before {
+    grid-row: 1 / span 5;
+    font-size: 2rem;
+  }
+
+  .steps li > * {
+    grid-column: 2;
+  }
+
+  .when {
+    margin-top: 2px;
+  }
+}
+
 .steps li {
   position: relative;
   padding-top: 22px;
@@ -1136,12 +1351,53 @@ ul.body {
 
 .body.faq > * {
   margin: 0;
-  padding-block: 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.body.faq > :first-child {
-  padding-top: 0;
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border: solid var(--cyan);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.faq summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 4px;
+}
+
+.faq details > :last-child:not(summary) {
+  margin-bottom: 20px;
+}
+
+@media (min-width: 960px) {
+  .faq details:first-child summary {
+    padding-top: 0;
+  }
 }
 
 .faq p {
@@ -1495,6 +1751,18 @@ td .price {
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 40px 48px;
   padding-block: 64px 32px;
+}
+
+@media (max-width: 640px) {
+  .site-footer .wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding-top: 44px;
+  }
+
+  .site-footer .wrap > :not(nav) {
+    grid-column: 1 / -1;
+  }
 }
 
 .site-footer h2 {

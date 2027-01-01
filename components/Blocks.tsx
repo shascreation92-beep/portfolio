@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { claimLabels, claims, answerLabels, answers, services } from "@/config/facts";
 import { isPreview } from "@/config/site";
 import { catalog, extras, type ExtraId } from "@/content/en/catalog";
@@ -8,7 +9,7 @@ import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } f
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
-import { CardPicture } from "./Picture";
+import { CardPicture, PagePicture } from "./Picture";
 import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
 import { SelfCheck } from "./SelfCheck";
@@ -180,10 +181,11 @@ export function BlockView({ block }: { block: Block }) {
 
     case "steps":
       return (
-        <section className="block steps-block">
+        <section className={block.picture ? "block steps-block with-picture" : "block steps-block"}>
           <h2>
             <GradientText text={block.heading} />
           </h2>
+          {block.picture && <PagePicture path={block.picture} place="side" early={false} />}
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ol className="steps">
@@ -199,6 +201,39 @@ export function BlockView({ block }: { block: Block }) {
                   </li>
                 ))}
             </ol>
+          </div>
+        </section>
+      );
+
+    case "jobs":
+      return (
+        <section className="block jobs-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <p>{block.intro}</p>
+            <ul className="jobs">
+              {block.items.map((item) => (
+                <li key={item.path}>
+                  <h3>
+                    <a href={item.path}>{item.title}</a>
+                  </h3>
+                  <p>{item.text}</p>
+                  <p className="small">
+                    <Price id={item.price} currency="usd" />
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <h3>{block.also.label}</h3>
+            <ul className="tags also">
+              {block.also.items.map((item) => (
+                <li key={item.path}>
+                  <a href={item.path}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       );
@@ -279,7 +314,7 @@ export function BlockView({ block }: { block: Block }) {
 
     case "quote":
       return (
-        <section className="block prices-block" id="prices">
+        <section className="block prices-block quote-block" id="prices">
           <h2>
             <GradientText text={block.heading} />
           </h2>
@@ -289,6 +324,17 @@ export function BlockView({ block }: { block: Block }) {
             {block.context && (
               <p className="context">
                 {block.context.text} <a href={block.context.source.url}>{block.context.source.label}</a>
+              </p>
+            )}
+            {block.read && (
+              <p className="context">
+                {ui.readFirst}{" "}
+                {block.read.map((item, index) => (
+                  <Fragment key={item.path}>
+                    {index > 0 && ", "}
+                    <a href={item.path}>{item.label}</a>
+                  </Fragment>
+                ))}
               </p>
             )}
             <a className="button" href="#form">
@@ -395,12 +441,14 @@ export function BlockView({ block }: { block: Block }) {
             <GradientText text={block.heading} />
           </h2>
           <div className="body faq">
-            {items.map((item) => (
-              <div key={item.q}>
-                <h3>{item.q}</h3>
+            {items.map((item, index) => (
+              <details key={item.q} open={index === 0}>
+                <summary>
+                  <h3>{item.q}</h3>
+                </summary>
                 {item.text && <p>{item.text}</p>}
                 {item.pending && <Pending what={item.pending} />}
-              </div>
+              </details>
             ))}
           </div>
         </section>

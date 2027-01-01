@@ -65,6 +65,8 @@ say "Trying the new version on port $spare_port"
 $as_site node node_modules/next/dist/bin/next start -H 127.0.0.1 -p "$spare_port" &
 trial=$!
 answers "$spare_port" || { echo "The new version does not start. The live site is unchanged."; exit 1; }
+say "Preparing the pictures"
+$as_site node scripts/warm-images.mjs "http://127.0.0.1:$spare_port" || echo "Some pictures were not prepared. The site makes them on the first visit."
 kill "$trial"; wait "$trial" 2>/dev/null || true; trial=""
 
 previous="$(readlink "$root/current" 2>/dev/null || true)"

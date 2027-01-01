@@ -32,12 +32,21 @@ export type Block =
     }
   | { kind: "table"; heading: string; intro?: ReactNode; head: string[]; rows: ReactNode[][]; after?: ReactNode }
   | { kind: "scope"; heading: string; included: Gated[]; excluded: string[] }
-  | { kind: "steps"; heading: string; intro?: string; steps: { when?: string; title: string; text: Gated }[] }
+  /** A short price list, with the remaining services as plain links under it. */
+  | {
+      kind: "jobs";
+      heading: string;
+      intro: string;
+      items: { title: string; text: string; path: string; price: ServiceId }[];
+      also: { label: string; items: { title: string; path: string }[] };
+    }
+  /** Set picture to the path of a page to show that page's picture beside the steps. */
+  | { kind: "steps"; heading: string; intro?: string; picture?: string; steps: { when?: string; title: string; text: Gated }[] }
   /** Cards for services, by id. Drafts are left out of the live site. */
   | { kind: "services"; heading: string; intro?: string; ids: CatalogId[] }
   /** Problems in the buyer's words, each with a link to the page that solves it. */
   | { kind: "problems"; heading: string; intro?: string }
-  | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string; context?: { text: string; source: { label: string; url: string } } }
+  | { kind: "quote"; heading: string; id: AddedServiceId; dependsOn: string; read?: { label: string; path: string }[]; context?: { text: string; source: { label: string; url: string } } }
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
   | { kind: "calculator"; heading: string; intro: string }

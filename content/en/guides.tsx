@@ -377,7 +377,7 @@ const chooseAgency: Page = {
         ["What would you do on my site in the first month?", "Three or four named tasks, after a look at your site", "A list of services that fits any site"],
         ["Can I see work you did, and can I check it?", "A live site, a sample audit or a client you may call", "Charts with the name and dates removed"],
         ["Who does the work?", "A name, a role and where they are", "Our expert team"],
-        ["Which results will we look at?", "Enquiries, orders and clicks from Search Console", "A score from a tool, or a count of links"],
+        ["Which results will we look at?", "Inquiries, orders and clicks from Search Console", "A score from a tool, or a count of links"],
         ["How do you get links?", "Real mentions, with examples. No payments for links", "A number of links each month"],
         ["What do you need from us?", "Access, answers and somebody who can approve changes", "Nothing, leave it to us"],
         ["Who owns the accounts, the content and the data?", "You do, from the first day", "We hold them for you"],
@@ -422,7 +422,7 @@ const chooseAgency: Page = {
       kind: "steps",
       heading: "A safe way to start",
       steps: [
-        { when: "Week 1", title: "Write down one goal", text: "For example, more enquiries for one service. Leave rankings out of it." },
+        { when: "Week 1", title: "Write down one goal", text: "For example, more inquiries for one service. Leave rankings out of it." },
         { when: "Week 2", title: "Ask three providers", text: "Send the nine questions. Drop anyone who avoids the one about links." },
         { when: "Then", title: "Buy one small job", text: "An audit or one page. You learn how they work, and you keep the result if you stop." },
         { when: "After that", title: "Agree monthly work", text: "With a task list, a notice period and accounts in your name." },
@@ -463,7 +463,7 @@ const adsOrSeo: Page = {
   crumb: "Google Ads vs SEO",
   answer: (
     <p>
-      Start with Google Ads if you need enquiries now and know what a customer is worth. Start with SEO if you can wait some months and people already
+      Start with Google Ads if you need inquiries now and know what a customer is worth. Start with SEO if you can wait some months and people already
       search for what you sell. If you can afford both, use ads to learn which searches bring buyers, then write pages for those.
     </p>
   ),
@@ -509,9 +509,9 @@ const adsOrSeo: Page = {
       heading: "Work out what a lead is worth",
       body: (
         <>
-          <p>You need two numbers: the profit from one customer, and how many enquiries turn into customers.</p>
+          <p>You need two numbers: the profit from one customer, and how many inquiries turn into customers.</p>
           <p>
-            An example, not a client result: a customer leaves you $400, and one in five enquiries buys. One lead is worth up to $80. If one in twenty
+            An example, not a client result: a customer leaves you $400, and one in five inquiries buys. One lead is worth up to $80. If one in twenty
             clicks becomes a lead, a click may cost up to $4. If clicks in your trade cost $15, ads will lose money until the page or the offer gets
             better.
           </p>

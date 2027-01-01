@@ -61,6 +61,7 @@ for (const [address, html] of pages) {
     else if (seen[kind].has(values[0])) fail(address, `${kind} is the same as on ${seen[kind].get(values[0])}`);
     else seen[kind].set(values[0], address);
   }
+  if (title[0]?.length < 25) fail(address, `title has only ${title[0].length} characters`);
   if (title[0]?.length > 65) fail(address, `title has ${title[0].length} characters`);
   if (description[0]?.length > 160) fail(address, `description has ${description[0].length} characters`);
   if (canonical.length !== 1 || canonical[0] !== `${origin}${address}`) fail(address, `canonical is ${canonical.join(", ") || "missing"}`);

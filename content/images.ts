@@ -85,7 +85,7 @@ export const images: Record<string, PageImage> = {
   "/services/google-ads-management/": { file: googleAds, alt: "A search ad next to a list of blocked words" },
   "/services/facebook-instagram-ads/": { file: facebookInstagramAds, alt: "An ad on a phone, with two test pictures and three audiences" },
   "/services/lead-generation/": { file: leadGeneration, alt: "A form, a call back and a booked time" },
-  "/services/ai-automation/": { file: aiAutomation, alt: "A new enquiry sorted and sent to four places" },
+  "/services/ai-automation/": { file: aiAutomation, alt: "A new inquiry sorted and sent to four places" },
   "/guides/is-shopify-good-for-seo/": { file: guideShopifyGoodForSeo, alt: "What Shopify has built in, and what stays your job" },
   "/guides/best-shopify-seo-apps/": { file: guideShopifyApps, alt: "Eight kinds of app, with three marked" },
   "/guides/how-to-choose-an-seo-agency/": { file: guideChooseSeoAgency, alt: "Six questions to ask, with answers from two agencies" },

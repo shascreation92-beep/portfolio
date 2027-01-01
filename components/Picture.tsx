@@ -18,8 +18,8 @@ export function PagePicture({ path, place, early }: { path: string; place: "side
   );
 }
 
-/** The small picture on a card. The card's title says the same, so it has no text of its own. */
+/** The picture on a card, small on phones. The card's title says the same, so it has no text of its own. */
 export function CardPicture({ path }: { path: string }) {
   const image = images[path];
-  return image ? <Image className="card-picture" src={image.file} alt="" sizes="(min-width: 960px) 400px, calc(100vw - 40px)" /> : null;
+  return image ? <Image className="card-picture" src={image.file} alt="" sizes="(min-width: 960px) 400px, (min-width: 641px) 50vw, 120px" /> : null;
 }

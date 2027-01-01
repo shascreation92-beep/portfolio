@@ -32,13 +32,37 @@ function sectionBlock(section: Section): Block | null {
   };
 }
 
+const choosing = { label: "How to choose an SEO agency", path: "/guides/how-to-choose-an-seo-agency/" };
+const seoPrices = { label: "SEO pricing", path: "/guides/seo-pricing/" };
+const adsPrices = { label: "Google Ads management pricing", path: "/guides/google-ads-management-pricing/" };
+const adsOrSeo = { label: "Google Ads vs SEO", path: "/guides/google-ads-vs-seo/" };
+const maps = { label: "How to rank on Google Maps", path: "/guides/how-to-rank-on-google-maps/" };
+const checker = { label: "Free SEO checker", path: "/tools/seo-checker/" };
+const leadSums = { label: "Lead ROI calculator", path: "/tools/lead-generation-roi-calculator/" };
+
+/** Guides and free tools that help a buyer before they ask for a price. */
+const reading: Partial<Record<AddedServiceId, { label: string; path: string }[]>> = {
+  "local-seo": [{ label: "Local SEO pricing", path: "/guides/local-seo-pricing/" }, maps],
+  "google-business-profile": [maps, { label: "Free profile audit", path: "/tools/google-business-profile-audit/" }],
+  "google-ads": [adsPrices, adsOrSeo],
+  "google-shopping": [adsPrices, adsOrSeo],
+  "meta-ads": [leadSums],
+  "white-label-ppc": [adsPrices],
+  "lead-generation": [leadSums, adsOrSeo],
+  "technical-seo": [checker, { label: "Shopify SEO checklist", path: "/guides/shopify-seo-checklist/" }],
+  "seo-migration": [checker],
+  "website-redesign": [checker],
+  "ecommerce-seo": [seoPrices, choosing],
+  "b2b-saas-seo": [seoPrices, choosing],
+};
+
 /** Turns one entry of the catalog into a page. Every page keeps the same order of sections. */
 function toPage(id: AddedServiceId): Page {
   const service = added[id];
   return {
     path: service.path,
     lang: "en",
-    title: `${service.title} | ${site.name}`,
+    title: `${service.title} - ${site.name}`,
     description: service.description,
     h1: service.h1,
     crumb: service.name,
@@ -62,7 +86,7 @@ function toPage(id: AddedServiceId): Page {
       { kind: "scope", heading: "What you get", included: service.included, excluded: service.excluded },
       ...service.sections.map(sectionBlock).filter((block) => block !== null),
       { kind: "steps", heading: "How it works", steps: service.steps },
-      { kind: "quote", heading: "What it costs", id, dependsOn: service.priceDependsOn, context: service.priceContext },
+      { kind: "quote", heading: "What it costs", id, dependsOn: service.priceDependsOn, context: service.priceContext, read: reading[id] },
       { kind: "proof", heading: "Proof", samples: ["service-result"] },
       { kind: "faq", heading: "Common questions", items: service.faqs },
       { kind: "services", heading: "Related services", ids: relatedServices(id) },

@@ -86,7 +86,7 @@ The site needs one running Node process, a disk that survives restarts for the l
 2. Fill in `/etc/nexven-seo.env`.
 3. Run `/srv/nexven-seo/source/deploy/deploy.sh`. Run it again for every update. Add a branch name to use one other than `main`.
 
-`deploy.sh` builds and tries the new version next to the running one. If the build, the launch check, the mail login or the start fails, the live site stays as it was. If the new version fails after the switch, the old one comes back.
+`deploy.sh` builds and tries the new version next to the running one. It also makes every picture size in advance, so no visitor waits for one. If the build, the launch check, the mail login or the start fails, the live site stays as it was. If the new version fails after the switch, the old one comes back.
 
 Leads are in `/var/lib/nexven-seo/leads`. Back that folder up. Run one process only, because the spam limit is held in memory.
 

@@ -8,6 +8,7 @@ export const ui = {
   problemsTitle: "What is going wrong?",
   draft: "Draft",
   draftPage: "this service. The page is a draft and stays off the live site until you say yes",
+  readFirst: "Useful to read first:",
   getQuote: "Get a quote",
   mainNav: "Main",
   breadcrumbs: "You are here",
