@@ -63,12 +63,12 @@ Copy `.env.example` and fill it in on the server. Never commit the real values.
 
 ## Pictures
 
-Every page has one picture in `images/`, listed in `content/images.ts`. The pictures there now are photos from Pexels. Its license allows free business use without credit. `source` holds the page each photo came from. Cards that link to a page show the same picture.
+Every page has one picture in `images/`, listed in `content/images.ts`. The pictures there now are artwork drawn for this site, so they need no license. An earlier set of Pexels photos is in commit 3a3637c. For a stock photo, put the page it came from in `source`. Cards that link to a page show the same picture.
 
 To replace one:
 
 1. Save the new picture over the old file, with the same name. Use a wide picture (16:9), at least 1600 pixels across. For a `.jpg` or `.png`, also change the ending in `content/images.ts`.
-2. In `content/images.ts`, write what the new picture shows in `alt` and remove the `source` line.
+2. In `content/images.ts`, write what the new picture shows in `alt`.
 
 The site makes the small versions for phones itself.
 
