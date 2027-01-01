@@ -11,6 +11,7 @@ const securityHeaders = [
 const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"] },
   // The root layout sits in a dynamic segment so each language can set <html lang>.
   // Next.js documents this flag as the way to give that setup one 404 page.
   experimental: { globalNotFound: true },

@@ -59,7 +59,7 @@ interface Service {
 export const services: Record<ServiceId, Service> = {
   "shopify-seo": {
     name: "Shopify and e-commerce SEO",
-    deliverable: false,
+    deliverable: true,
     priceConfirmed: false,
     usd: 900,
     gbp: 700,
@@ -69,7 +69,7 @@ export const services: Record<ServiceId, Service> = {
   },
   "white-label": {
     name: "White label SEO",
-    deliverable: false,
+    deliverable: true,
     priceConfirmed: false,
     usd: 350,
     gbp: 280,
@@ -79,7 +79,7 @@ export const services: Record<ServiceId, Service> = {
   },
   audit: {
     name: "SEO audit",
-    deliverable: false,
+    deliverable: true,
     priceConfirmed: false,
     usd: 450,
     gbp: 350,
@@ -89,7 +89,7 @@ export const services: Record<ServiceId, Service> = {
   },
   "ai-search": {
     name: "Answer engine optimization",
-    deliverable: false,
+    deliverable: true,
     priceConfirmed: false,
     usd: 400,
     gbp: 320,
@@ -99,7 +99,7 @@ export const services: Record<ServiceId, Service> = {
   },
   "product-upload": {
     name: "Shopify product upload",
-    deliverable: false,
+    deliverable: true,
     priceConfirmed: false,
     usd: 60,
     gbp: 50,
@@ -108,6 +108,9 @@ export const services: Record<ServiceId, Service> = {
     covers: "Names, prices, stock, options and images, checked before import",
   },
 };
+
+/** Faizan set this on 1 January 2027. The privacy policy states it, and lib/store.ts deletes older messages. */
+export const leadRetentionMonths = 12;
 
 /** Answers that are null need a real value from Faizan. */
 export const answers = {
@@ -121,7 +124,7 @@ export const answers = {
   seoTitlesAddOn: null as string | null,
   supplierDataPrivacy: null as string | null,
   accountLead: null as string | null,
-  leadRetention: null as string | null,
+  leadRetention: `${leadRetentionMonths} months` as string | null,
   technicalPlatforms: null as string | null,
   emailTools: null as string | null,
   buildsNewStores: null as string | null,
@@ -164,7 +167,7 @@ export const answerLabels: Record<keyof typeof answers, string> = {
   seoTitlesAddOn: "extra price per 100 products for SEO titles",
   supplierDataPrivacy: "who can open a client's product file and when it is deleted",
   accountLead: "name and role of the person who runs client accounts",
-  leadRetention: "how long form messages are kept, for example 12 months",
+  leadRetention: "how long form messages are kept",
   technicalPlatforms: "platforms you fix (your report suggests Shopify, WordPress and Next.js)",
   emailTools: "email tools besides Klaviyo (your report suggests Mailchimp, Omnisend and Shopify Email)",
   buildsNewStores: "whether you build new Shopify stores",

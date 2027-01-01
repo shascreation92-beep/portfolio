@@ -53,13 +53,28 @@ Smaller services without a page are in `extras` in the same file and use the sam
 
 A valid form is saved first, then emailed, then sent to the CRM if one is set. The visitor only sees a success message when the save and the email both worked. A CRM failure is logged and marked in the saved record.
 
-Leads are saved as one JSON record per line in `LEADS_DIR/leads.jsonl`, and subscribers in `LEADS_DIR/subscribers.jsonl`.
+Leads are saved as one JSON record per line in `LEADS_DIR`, in one file for each day, and subscribers in `LEADS_DIR/subscribers.jsonl`. The server deletes a day once it is older than `leadRetentionMonths` in `config/facts.ts`, which the privacy policy also states. It checks at every start and once a day. Copies in the inbox, the CRM and backups need the same rule.
 
 Copy `.env.example` and fill it in on the server. Never commit the real values.
 
 ## Free tools
 
 `/tools/seo-checker/` reads one page for the visitor through `app/api/seo-check/`. `lib/safe-fetch.ts` refuses private networks, bare IP addresses and other ports, also after a redirect. Keep those rules when you change it. The other two tools send nothing.
+
+## Pictures
+
+Every page has one picture in `images/`, listed in `content/images.ts`. The pictures there now are demo artwork drawn for this site, so they need no license. Cards that link to a page show the same picture.
+
+To replace one:
+
+1. Save the new picture over the old file, with the same name. Use a wide picture (16:9), at least 1600 pixels across. For a `.jpg` or `.png`, also change the ending in `content/images.ts`.
+2. In `content/images.ts`, write what the new picture shows in `alt` and remove `demo: true`.
+
+The site makes the small versions for phones itself.
+
+## Motion
+
+`lib/reveal.ts` moves cards and section headings into place once as they scroll into view. The first screen never moves. The button and card effects are in `app/globals.css`. All of it is off for visitors who ask for less motion.
 
 ## Hosting
 

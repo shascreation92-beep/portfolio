@@ -177,6 +177,30 @@ a:hover {
   transform: translateY(-2px);
 }
 
+/* A band of light crosses the main buttons once. */
+.button:not(.quiet) {
+  position: relative;
+  overflow: hidden;
+}
+
+.button:not(.quiet)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 65%) 50%, transparent 65%);
+  transform: translateX(-101%);
+  pointer-events: none;
+}
+
+.button:not(.quiet, .brand, .lead-form *)::after {
+  background: linear-gradient(105deg, transparent 35%, rgb(139 108 255 / 45%) 50%, transparent 65%);
+}
+
+.button:not(.quiet):is(:hover, :focus-visible)::after {
+  transform: translateX(101%);
+  transition: transform 0.7s ease;
+}
+
 .button.quiet {
   border-color: rgb(255 255 255 / 30%);
   background: transparent;
@@ -528,9 +552,14 @@ a:hover {
 }
 
 @media (min-width: 960px) {
-  .hero > .wrap:has(.glance, .hero-form) {
+  .hero > .wrap:has(.glance, .hero-form, .picture) {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
+  }
+
+  .hero > .wrap:has(.picture) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
   }
 }
 
@@ -686,6 +715,44 @@ a:hover {
   font-size: 0.7em;
 }
 
+/* Pictures */
+
+.picture {
+  position: relative;
+  margin: 0;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgb(139 108 255 / 35%);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.picture.wide {
+  margin-block: clamp(20px, 3vw, 36px) 0;
+}
+
+.picture figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--note);
+  color: var(--lime);
+  font-size: 0.8rem;
+}
+
+/* Lines of a heading while it rises. See lib/reveal.ts. */
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
 /* Page sections */
 
 .blocks {
@@ -782,6 +849,11 @@ ul.body {
   gap: 18px;
 }
 
+/* One card on its own keeps the width of a card. */
+.cards:has(> :only-child) {
+  grid-template-columns: minmax(0, 400px);
+}
+
 .body > .cards {
   margin-top: 28px;
 }
@@ -799,13 +871,13 @@ ul.body {
   border-radius: var(--radius);
   background: var(--surface);
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.cards > li:has(h3 a):hover {
+.cards > li:has(h3 a):is(:hover, :focus-within) {
   border-color: var(--violet);
-  transform: translateY(-4px);
+  transform: translateY(-8px);
 }
 
 .cards h3 {
@@ -817,8 +889,28 @@ ul.body {
 }
 
 .cards h3 a::after {
-  content: " →" / "";
+  content: "→" / "";
+  display: inline-block;
+  margin-left: 0.3em;
   color: var(--cyan);
+  transition: transform 0.2s ease;
+}
+
+.cards > li:is(:hover, :focus-within) h3 a::after {
+  transform: translateX(6px);
+}
+
+/* Fills the top of a card, edge to edge. */
+.card-picture {
+  --edge: clamp(22px, 2.6vw, 32px);
+  display: block;
+  width: calc(100% + 2 * var(--edge));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: calc(-1 * var(--edge)) calc(-1 * var(--edge)) var(--edge);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  object-fit: cover;
 }
 
 /* The whole card opens its page. */
@@ -1501,8 +1593,20 @@ td .price {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     transition: none !important;
+  }
+
+  .button:hover,
+  .cards > li:has(h3 a):is(:hover, :focus-within),
+  .cards > li:is(:hover, :focus-within) h3 a::after {
+    transform: none;
+  }
+
+  .button::after {
+    display: none;
   }
 }
 

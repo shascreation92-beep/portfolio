@@ -2,6 +2,7 @@
  * Lists what is still missing. Items that block the launch end with an error, and deploy/deploy.sh then stops.
  * Optional items stay hidden on the live site until they are filled in.
  */
+import { readFileSync } from "node:fs";
 import { answerLabels, answerService, answers, business, claimLabels, claims, contact, services, team } from "../config/facts.ts";
 import { site } from "../config/site.ts";
 import { added, extras } from "../content/en/catalog.ts";
@@ -39,6 +40,10 @@ for (const [id, value] of Object.entries(answers)) {
 }
 for (const [id, value] of Object.entries(claims)) need(value, `Confirm: ${claimLabels[id as keyof typeof claims]}`);
 for (const name of ["LEADS_DIR", "SMTP_HOST", "LEAD_FROM", "LEAD_TO"]) block(process.env[name], `server setting ${name}`);
+
+// Read as text, because this script cannot load picture files.
+const demoPictures = readFileSync(new URL("../content/images.ts", import.meta.url), "utf8").split("demo: true }").length - 1;
+need(demoPictures === 0, `real pictures: ${demoPictures} demo pictures are still in use`);
 
 const drafts = [...Object.values(added), ...Object.values(extras).map((extra) => ({ name: extra.title, status: extra.status }))].filter((item) => item.status === "draft");
 if (drafts.length > 0) console.log(`Drafts, not on the live site: ${drafts.map((item) => item.name).join(", ")}\n`);

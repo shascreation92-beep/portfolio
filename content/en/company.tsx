@@ -357,7 +357,7 @@ export const privacy: Page = {
       heading: "How long we keep it",
       body: (
         <>
-          <Answer id="leadRetention">{(value) => <p>We keep form messages for {value}.</p>}</Answer>
+          <Answer id="leadRetention">{(value) => <p>We keep form messages for {value} and then delete them.</p>}</Answer>
           <p>We keep your subscription until you ask us to remove you.</p>
         </>
       ),

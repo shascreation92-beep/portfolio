@@ -7,6 +7,7 @@ export const ui = {
   servicesMenu: "Services",
   problemsTitle: "What is going wrong?",
   draft: "Draft",
+  demoImage: "Demo image",
   draftPage: "this service. The page is a draft and stays off the live site until you say yes",
   getQuote: "Get a quote",
   mainNav: "Main",

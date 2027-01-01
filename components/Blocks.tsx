@@ -8,6 +8,7 @@ import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } f
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
+import { CardPicture } from "./Picture";
 import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
 import { SelfCheck } from "./SelfCheck";
@@ -87,6 +88,7 @@ export function BlockView({ block }: { block: Block }) {
             <ul className={block.wideFirst ? "cards bento" : "cards"}>
               {block.items.map((item) => (
                 <li key={item.path}>
+                  <CardPicture path={item.path} />
                   <Icon name={item.icon} />
                   <h3>
                     <a href={item.path}>{item.title}</a>
@@ -215,6 +217,7 @@ export function BlockView({ block }: { block: Block }) {
                 const price = confirmedPrice(id);
                 return (
                   <li key={id}>
+                    <CardPicture path={catalog[id].path} />
                     <Icon name={catalog[id].icon} />
                     <h3>
                       <a href={catalog[id].path}>{catalog[id].name}</a>

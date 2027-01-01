@@ -9,6 +9,8 @@ import { BlockView, resolve } from "./Blocks";
 import { Pending } from "./gates";
 import { GradientText } from "./Heading";
 import { LeadForm } from "./LeadForm";
+import { PagePicture } from "./Picture";
+import { Reveal } from "./Reveal";
 
 function WhatsApp({ label }: { label: string }) {
   return contact.whatsapp ? (
@@ -39,6 +41,9 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
   // Drafts must not reach the browser of a live visitor, not even as a form option.
   const rules = page.form && forms[page.form].map((rule: FieldRule) => (rule.options ? { ...rule, options: rule.options.filter(isOfferedPlan) } : rule));
   const formUi = { ...ui.form, plans: Object.fromEntries(Object.entries(ui.form.plans).filter(([plan]) => isOfferedPlan(plan))) };
+
+  // The picture fills the free half of the first screen. Where a form or a fact box sits there, it follows below.
+  const pictureBeside = !page.formFirst && !page.glance;
 
   const leadForm = page.form && rules && formText && (
     <LeadForm
@@ -132,6 +137,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
               </dl>
             </div>
           )}
+          {pictureBeside && <PagePicture path={page.path} place="side" early />}
         </div>
       </div>
 
@@ -149,6 +155,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
       )}
 
       <div className="wrap blocks">
+        {!pictureBeside && <PagePicture path={page.path} place="wide" early={page.blocks.length === 0} />}
         {page.legalDraft && !business.privacyAndTermsReviewed && isPreview && (
           <p>
             <Pending what="this is a draft for legal review" />
@@ -189,6 +196,7 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
           </div>
         </section>
       )}
+      <Reveal />
     </main>
   );
 }
