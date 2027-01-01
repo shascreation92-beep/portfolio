@@ -26,3 +26,10 @@ test("a missing folder is not an error", async () => {
   process.env.LEADS_DIR = path.join(tmpdir(), "no-such-folder-for-leads");
   assert.deepEqual(await deleteOldLeads(), []);
 });
+
+test("refuses a folder that Hostinger replaces with every version", async () => {
+  const before = process.env.LEADS_DIR;
+  process.env.LEADS_DIR = "/home/u1/domains/example.com/public_html/leads";
+  await assert.rejects(saveRecord("leads", { name: "Test" }), /replaced with every new version/);
+  process.env.LEADS_DIR = before;
+});

@@ -1,5 +1,5 @@
 /**
- * Lists what is still missing. Items that block the launch end with an error, and deploy/deploy.sh then stops.
+ * Lists what is still missing. Items that block the launch end with an error.
  * Optional items stay hidden on the live site until they are filled in.
  */
 import { readFileSync } from "node:fs";

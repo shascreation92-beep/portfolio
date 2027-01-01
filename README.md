@@ -86,15 +86,18 @@ The site makes the small versions for phones itself.
 
 The site needs one running Node process, a disk that survives restarts for the leads, and a mail server login. A static-only host cannot receive the forms. The SEO checker needs outgoing access to ports 80 and 443, without a proxy.
 
-`deploy/` holds the setup for an Ubuntu server:
+### Hostinger web hosting
 
-1. Install Node.js 22 or newer, then run `deploy/setup.sh` as root. It adds a user, a service on port 3100 and an nginx site, and leaves other sites alone.
-2. Fill in `/etc/nexven-seo.env`.
-3. Run `/srv/nexven-seo/source/deploy/deploy.sh`. Run it again for every update. Add a branch name to use one other than `main`.
+Hostinger builds the site itself and runs it with Node.js. A failed build leaves the live version alone, and hPanel can go back to an earlier one.
 
-`deploy.sh` builds and tries the new version next to the running one. It also makes every picture size in advance, so no visitor waits for one. If the build, the launch check, the mail login or the start fails, the live site stays as it was. If the new version fails after the switch, the old one comes back.
+1. In hPanel, add a website, choose to deploy from GitHub and pick this repository and the branch `main`. Every push to that branch goes live, so merge only what is approved.
+2. Framework Next.js, Node.js 22 or 24, package manager npm, build command `build`.
+3. Add the settings from `.env.example` with `SITE_ENV=production`. `LEADS_DIR` must be outside `hbuilds` and `public_html`, because both are replaced with every version. The site refuses to save there.
+4. Add `UV_THREADPOOL_SIZE=2` and `NODE_OPTIONS=--v8-pool-size=2`, so the site uses fewer of the plan's processes.
+5. After each deploy, run `node scripts/warm-images.mjs https://nexvenseo.com` from any computer. It makes every picture size, so no visitor waits for one.
+6. Send a test lead, then deploy again and check that the lead is still in the folder. Hostinger does not say in writing that other folders are kept.
 
-Leads are in `/var/lib/nexven-seo/leads`. Back that folder up. Run one process only, because the spam limit is held in memory.
+Hostinger stops the site when nobody visits and starts it with the next visit. Old form messages are therefore deleted at every start, and once a day while it runs. Spam limits are held in memory and start again with it. Back up the folder for leads.
 
 ## Add a language
 

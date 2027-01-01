@@ -1,4 +1,4 @@
-import { appendFile, mkdir, readdir, readFile, unlink } from "node:fs/promises";
+import { access, appendFile, constants, mkdir, readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { leadRetentionMonths } from "../config/facts.ts";
 
@@ -10,7 +10,16 @@ import { leadRetentionMonths } from "../config/facts.ts";
 function directory() {
   const dir = process.env.LEADS_DIR;
   if (!dir) throw new Error("LEADS_DIR is not set");
+  // Hostinger replaces both folders with every new version of the site.
+  if (/(^|\/)(hbuilds|public_html)(\/|$)/.test(path.resolve(dir))) throw new Error("LEADS_DIR is in a folder that is replaced with every new version");
   return dir;
+}
+
+/** Fails when leads could not be saved, so the log says so before a visitor finds out. */
+export async function checkFolder() {
+  const dir = directory();
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  await access(dir, constants.W_OK);
 }
 
 const day = (date: Date) => date.toISOString().slice(0, 10);
@@ -32,7 +41,7 @@ export async function deleteOldLeads(now = new Date()): Promise<string[]> {
     throw error;
   });
   const old = names.filter((name) => /^leads-\d{4}-\d{2}-\d{2}\.jsonl$/.test(name) && name < oldest);
-  for (const name of old) await unlink(path.join(directory(), name));
+  for (const name of old) await rm(path.join(directory(), name), { force: true });
   return old;
 }
 

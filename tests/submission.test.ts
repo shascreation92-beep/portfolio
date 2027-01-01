@@ -88,3 +88,10 @@ test("allows eight sends in ten minutes, then allows more once the time has pass
   assert.equal(tooManySends("b", now), false);
   assert.equal(tooManySends("a", now + 10 * 60 * 1000), false);
 });
+
+test("all senders together have a limit, for each kind of form", () => {
+  const start = now + 10_000_000;
+  for (let sender = 0; sender < 150; sender++) assert.equal(tooManySends(`together 10.2.0.${sender}`, start), false);
+  assert.equal(tooManySends("together 10.3.0.1", start), true);
+  assert.equal(tooManySends("other 10.3.0.1", start), false);
+});

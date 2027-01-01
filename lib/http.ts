@@ -19,7 +19,8 @@ export async function readForm(request: Request, limit = "send"): Promise<URLSea
   if (Number(request.headers.get("content-length") ?? 0) > maximumBody) return 413;
   const body = await request.text();
   if (body.length > maximumBody) return 413;
-  const address = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
+  // The whole chain, because the host may put more than one proxy in front and the last entry would then be the same for everybody.
+  const address = request.headers.get("x-forwarded-for") || "unknown";
   if (tooManySends(`${limit} ${address}`)) return 429;
   return new URLSearchParams(body);
 }
