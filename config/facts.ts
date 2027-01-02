@@ -55,12 +55,12 @@ export const team: { name: string; role: string; photo?: string; linkedin?: stri
  * Brands Faizan worked on, and the work, from his messages of 2 January 2027.
  * The work came through other companies, so never call them clients of this agency.
  * The name is written the way the company writes it. No results or dates, because he gave none.
- * Set confirmed to true once he has said that the brand may be named.
- * `open` is one more question to settle before that.
+ * He chose to show the real names. Set confirmed to false to take a brand off the live site.
+ * Signature Nails says "Website work" because its site credits ZOTA as the designer.
  */
-export const brands: { name: string; trade: string; work: { label: string; path?: string }[]; open?: string; confirmed: boolean }[] = [
-  { name: "Arhaus", trade: "Furniture", work: [{ label: "Website updates" }], confirmed: false },
-  { name: "LINLEY", trade: "Furniture", work: [{ label: "Meta ads", path: "/services/facebook-instagram-ads/" }], confirmed: false },
+export const brands: { name: string; trade: string; work: { label: string; path?: string }[]; confirmed: boolean }[] = [
+  { name: "Arhaus", trade: "Furniture", work: [{ label: "Website updates" }], confirmed: true },
+  { name: "LINLEY", trade: "Furniture", work: [{ label: "Meta ads", path: "/services/facebook-instagram-ads/" }], confirmed: true },
   {
     name: "NY Roofing",
     trade: "Roofing, Brooklyn",
@@ -68,7 +68,7 @@ export const brands: { name: string; trade: string; work: { label: string; path?
       { label: "Website build", path: "/services/web-development/" },
       { label: "Local SEO", path: "/services/local-seo/" },
     ],
-    confirmed: false,
+    confirmed: true,
   },
   {
     name: "Rivera Construction LLC",
@@ -77,7 +77,7 @@ export const brands: { name: string; trade: string; work: { label: string; path?
       { label: "Google Business Profile", path: "/services/google-business-profile-optimization/" },
       { label: "Google Ads", path: "/services/google-ads-management/" },
     ],
-    confirmed: false,
+    confirmed: true,
   },
   {
     name: "Signature Nails",
@@ -86,8 +86,7 @@ export const brands: { name: string; trade: string; work: { label: string; path?
       { label: "Website work", path: "/services/web-development/" },
       { label: "Local SEO", path: "/services/local-seo/" },
     ],
-    open: "the site footer says “Designed by ZOTA”, so what was your part?",
-    confirmed: false,
+    confirmed: true,
   },
 ];
 

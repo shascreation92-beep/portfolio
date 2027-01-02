@@ -105,7 +105,6 @@ export function BlockView({ block }: { block: Block }) {
                       <li key={job.label}>{job.path ? <a href={job.path}>{job.label}</a> : job.label}</li>
                     ))}
                   </ul>
-                  {!brand.confirmed && brand.open && <Pending what={brand.open} />}
                 </li>
               ))}
             </ul>
