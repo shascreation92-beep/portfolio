@@ -6,6 +6,14 @@ h1: Marketing for online stores
 form: store-review
 needs: a real store result with written permission, for example from your furniture store client
 crumb: Online stores
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - Best practices for ecommerce sites, Google Search Central | https://developers.google.com/search/docs/specialty/ecommerce
 related:

@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: Shopify SEO for Australian Stores
 description: Shopify SEO for Australian stores: prices with GST, opposite seasons, local words and delivery. What we do, and what we cannot show yet.
 h1: Shopify SEO agency for Australian stores
 path: /australia/shopify-seo-agency/
 form: store-review
-needs: your yes to serving Australia, and how you would handle calls with the time difference
 crumb: Australia
 hreflang: en-AU
 sources:

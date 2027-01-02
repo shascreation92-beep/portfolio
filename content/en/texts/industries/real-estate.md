@@ -1,11 +1,18 @@
 ---
-status: draft
+status: live
 title: Real Estate Marketing for Agents and Teams
 description: Real estate marketing that builds your own source of sellers and buyers: local pages, follow-up for months and ads inside fair housing rules.
 h1: Marketing for real estate agents
 form: site-review
-needs: a real result from an agent or team with written permission, or your yes to show the page without one
 crumb: Real estate
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - Discriminatory housing advertisements, 24 CFR 100.75 | https://www.ecfr.gov/current/title-24/subtitle-B/chapter-I/part-100/subpart-B/section-100.75
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category

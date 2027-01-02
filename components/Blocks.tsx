@@ -12,6 +12,7 @@ import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
 import { CardPicture, MosaicPicture, PagePicture } from "./Picture";
 import { LeadCalculator } from "./LeadCalculator";
+import { ResultCard } from "./ResultCard";
 import { SampleBlock } from "./Sample";
 import { SelfCheck } from "./SelfCheck";
 import { SeoChecker } from "./SeoChecker";
@@ -527,6 +528,19 @@ export function BlockView({ block }: { block: Block }) {
           </div>
         </section>
       ) : null;
+
+    case "result":
+      if (!block.result && !isPreview) return null;
+      return (
+        <section className="block result-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <ResultCard result={block.result} />
+          </div>
+        </section>
+      );
 
     case "faq": {
       const items = block.items

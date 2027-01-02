@@ -67,6 +67,8 @@ The other tools run in the browser and send nothing. Calculators are in `lib/cal
 
 Each one is a text file in `content/en/texts/`. Copy an existing file to add a page. The lines at the top set the title, description, sources and related pages. `status: draft` shows the page in the preview only. Change it to `status: live` to put it on the live site, and every list and link follows. `needs` says what a draft is waiting for.
 
+An industry page has an empty `result` list at the top. The preview shows it as a sample, and the live site shows nothing. To publish a real result, fill in all six lines and write `permission: yes` once the client has agreed in writing. Then change the sentences that say there is no result to show. The build stops on a half-filled result, a placeholder or a missing permission.
+
 ## Pictures
 
 Every page has one picture in `images/`, listed in `content/images.ts`. The pictures there now are artwork drawn for this site, so they need no license. An earlier set of Pexels photos is in commit 3a3637c. For a stock photo, put the page it came from in `source`. Cards that link to a page show the same picture.

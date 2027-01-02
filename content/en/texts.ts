@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseTextFile, type TextFile } from "../../lib/markdown.ts";
+import { parseResult, type Result } from "../../lib/result.ts";
 
 /**
  * Guides, industry pages and country pages are text files in content/en/texts.
@@ -37,6 +38,8 @@ export interface TextPage extends Omit<TextFile, "fields"> {
   /** Extra line under the title of a draft: what it needs before it can go live. */
   needs?: string;
   hreflang?: string;
+  /** Industry pages: a real client result, or null while there is none to show. */
+  result?: Result | null;
   sources: { label: string; url: string }[];
   related: string[];
 }
@@ -81,6 +84,7 @@ function load(kind: TextKind, file: string): TextPage {
         return { label, url };
       }),
       related: list("related"),
+      result: fields.result ? (parseResult(list("result"), [intro, ...sections.map(({ body }) => body)].join("\n")) ?? null) : undefined,
       intro,
       sections,
     };

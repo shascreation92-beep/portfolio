@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: SEO Services for Businesses in the UAE
 description: SEO services for businesses in Dubai and the UAE: English work now, Arabic only with a native writer, and what to settle before you sell online.
 h1: SEO services in the UAE
 path: /uae/seo-services/
 form: site-review
-needs: your yes to serving the UAE, and an Arabic speaker before we sell Arabic work
 crumb: United Arab Emirates
 sources:
 - Ecommerce in the UAE, official portal | https://u.ae/en/information-and-services/business/ecommerce

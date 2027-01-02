@@ -42,6 +42,10 @@ function toPage(text: TextPage): Page {
   const blocks = text.sections.map(({ heading, body }): Block =>
     heading === questionsHeading ? { kind: "faq", heading, items: parseQuestions(body) } : { kind: "prose", heading, body: <Markdown source={body} /> },
   );
+  if (text.result !== undefined) {
+    const end = blocks.findIndex((block) => block.kind === "faq");
+    blocks.splice(end < 0 ? blocks.length : end, 0, { kind: "result", heading: "A client result", result: text.result });
+  }
   return {
     path: text.path,
     parent: parents[text.kind],

@@ -4,6 +4,7 @@ import type { IconName } from "@/components/Icon";
 import type { CheckQuestion } from "@/components/SelfCheck";
 import type { AddedServiceId, FormId } from "@/lib/forms";
 import type { CatalogId, ExtraId } from "./en/catalog";
+import type { Result } from "@/lib/result";
 import type { SampleId } from "./samples";
 import type { Ui } from "./en/ui";
 
@@ -75,6 +76,8 @@ export type Block =
   | { kind: "self-check"; heading: string; intro: string; items: CheckQuestion[] }
   | { kind: "prices"; heading: string; intro?: string; ids: ServiceId[]; currency: Currency | "both"; after?: ReactNode }
   | { kind: "proof"; heading: string; samples: SampleId[] }
+  /** One client result. Null shows an empty sample in the preview and nothing on the live site. */
+  | { kind: "result"; heading: string; result: Result | null }
   /** Short row of links. Drafts are left out of the live site. */
   | { kind: "related"; heading: string; paths: { label: string; path: string }[] }
   | { kind: "downloads"; heading: string; items: { title: string; text: string; file: string; use: { label: string; path: string } }[] }

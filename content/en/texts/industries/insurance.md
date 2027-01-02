@@ -7,6 +7,14 @@ path: /insurance/
 form: site-review
 needs: a real agency result with written permission or your yes to show it without one, and a check by someone who knows US insurance rules
 crumb: Insurance
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - FCC opt-out rules of September 2026 explained, McGuireWoods | https://www.mcguirewoods.com/client-resources/alerts/2026/10/the-fccs-new-tcpa-rules-give-businesses-opt-out-control/
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category

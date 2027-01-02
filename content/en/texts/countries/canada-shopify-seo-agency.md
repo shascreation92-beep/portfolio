@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: Shopify SEO for Canadian Stores
 description: Shopify SEO for stores in Canada: English and French, sales tax by province, honest prices and how to sell to US buyers as well.
 h1: Shopify SEO agency for Canadian stores
 path: /canada/shopify-seo-agency/
 form: store-review
-needs: your yes to serving Canada, and a French speaker before we sell French work
 crumb: Canada
 hreflang: en-CA
 sources:

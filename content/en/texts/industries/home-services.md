@@ -1,11 +1,18 @@
 ---
-status: draft
+status: live
 title: Home Services Marketing: Calls, Not Clicks
 description: Marketing for plumbers, roofers, electricians and cleaners: map listing, service pages, ads and a quick reply to every call. No lead selling.
 h1: Marketing for home service companies
 form: site-review
-needs: a real result from a home service company with written permission, or your yes to show the page without one
 crumb: Home services
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - Improve your local ranking, Google | https://support.google.com/business/answer/7091
 related:

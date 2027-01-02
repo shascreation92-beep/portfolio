@@ -1,11 +1,18 @@
 ---
-status: draft
+status: live
 title: Law Firm Marketing: SEO and Google Ads
 description: Law firm marketing with clear practice pages, local search and ads that respect advertising rules. What we do, what we do not promise and why.
 h1: Marketing for law firms
 form: site-review
-needs: a real result from a law firm with written permission, or your yes to show the page without one
 crumb: Lawyers
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - Rule 7.2 on lawyers' communications, Massachusetts, as an example | https://www.mass.gov/supreme-judicial-court-rules/rules-of-professional-conduct-rule-72-communications-concerning-a-lawyers-services-specific-rules
 related:

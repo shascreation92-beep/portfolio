@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: SEO Services for Singapore Businesses
 description: SEO services for firms in Singapore: what we do, what local offers cost, how GST changes prices and why we do not claim a local office.
 h1: SEO services in Singapore
 path: /singapore/seo-services/
 form: site-review
-needs: your yes to serving Singapore, and your hours for calls
 crumb: Singapore
 sources:
 - Displaying and quoting prices, IRAS | https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/charging-gst-(output-tax)/displaying-and-quoting-prices

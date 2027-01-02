@@ -1,11 +1,18 @@
 ---
-status: draft
+status: live
 title: Dental Marketing: SEO and Ads for Dentists
 description: Dental marketing that brings patients who book: local search, reviews, ads and a page for each treatment. With the privacy rule for replies.
 h1: Marketing for dentists
 form: site-review
-needs: a real result from a dental practice with written permission, or your yes to show the page without one
 crumb: Dentists
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - HHS settlement with a dental practice over online replies, 2022 | https://www.hhs.gov/about/news/2022/12/14/hhs-civil-rights-office-enters-settlement-with-dental-practice-over-disclosures-of-patients-protected-health-information.html
 - Improve your local ranking, Google | https://support.google.com/business/answer/7091

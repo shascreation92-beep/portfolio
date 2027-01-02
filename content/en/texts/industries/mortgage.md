@@ -7,6 +7,14 @@ path: /mortgage/
 form: site-review
 needs: a real broker result with written permission or your yes to show it without one, and a check by someone who knows US mortgage rules
 crumb: Mortgage
+result:
+- client:
+- problem:
+- work:
+- before:
+- after:
+- period:
+- permission:
 sources:
 - Regulation N, mortgage advertising, eCFR | https://www.ecfr.gov/current/title-12/chapter-X/part-1014
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category

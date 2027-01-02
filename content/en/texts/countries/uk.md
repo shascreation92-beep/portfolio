@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: SEO and Marketing for UK Businesses
 description: What we do for businesses in the UK, how we work from abroad and the UK rules on prices, emails and cookies to settle first.
 h1: SEO and marketing for UK businesses
 path: /locations/uk/
 form: site-review
-needs: your yes to serving UK businesses beyond online stores
 crumb: United Kingdom
 sources:
 - Electronic mail marketing, ICO | https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/
