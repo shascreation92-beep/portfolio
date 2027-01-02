@@ -1,12 +1,25 @@
-import type { DirectoryGroup } from "@/content/types";
+import type { DirectoryCards, DirectoryGroup } from "@/content/types";
 import type { Ui } from "@/content/en/ui";
 import { isDraftPath, isVisiblePath } from "@/lib/visible";
 import { isPreview } from "@/config/site";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 import { StartDirectory } from "./StartDirectory";
 
-/** A long list of links in groups, with a filter. Groups are either open, with jump links, or folded. */
-export function Directory({ groups, filter, folded, text }: { groups: DirectoryGroup[]; filter: string; folded?: boolean; text: Ui["directory"] }) {
+function CardFace({ icon, count, unit, title, text }: { icon?: IconName; count: number; unit: string; title: string; text?: string }) {
+  return (
+    <>
+      {icon && <Icon name={icon} />}
+      <span className="topic-count">
+        <b>{count}</b> {unit}
+      </span>
+      <h3>{title}</h3>
+      {text && <span className="topic-text">{text}</span>}
+    </>
+  );
+}
+
+/** A long list of links in groups, with a filter. Groups are either open, with jump links, or cards that open below their row. */
+export function Directory({ groups, filter, cards, text }: { groups: DirectoryGroup[]; filter: string; cards?: DirectoryCards; text: Ui["directory"] }) {
   const shown = groups.map((group) => ({ ...group, items: group.items.filter((item) => isVisiblePath(item.path)) })).filter((group) => group.items.length > 0);
   const list = (group: DirectoryGroup) => (
     <ul className="directory-list">
@@ -23,7 +36,7 @@ export function Directory({ groups, filter, folded, text }: { groups: DirectoryG
   );
   return (
     <div className="directory" data-directory>
-      {!folded && (
+      {!cards && (
         <ul className="tags also">
           {shown.map((group) => (
             <li key={group.id}>
@@ -39,25 +52,30 @@ export function Directory({ groups, filter, folded, text }: { groups: DirectoryG
         <input id="directory-filter" type="search" autoComplete="off" />
         <p role="status" data-none={text.none} data-found={text.found} />
       </div>
-      {shown.map((group) =>
-        folded ? (
-          <details key={group.id} id={group.id} className="directory-group" data-group>
-            <summary>
-              {group.icon && <Icon name={group.icon} />}
-              <span>
-                <h3>{group.title}</h3>
-                {group.text}
-              </span>
-              <span className="count">{group.items.length}</span>
-            </summary>
-            {list(group)}
-          </details>
-        ) : (
+      {cards ? (
+        <div className="topics">
+          {shown.map((group) => (
+            <details key={group.id} className="topic" data-group>
+              <summary id={group.id} className="topic-card">
+                <CardFace icon={group.icon} count={group.items.length} unit={cards.unit[group.items.length === 1 ? 0 : 1]} title={group.title} text={group.text} />
+              </summary>
+              <div className="topic-list">
+                <p className="topic-name">{group.title}</p>
+                {list(group)}
+              </div>
+            </details>
+          ))}
+          <a className="topic-card topic-extra" href={cards.extra.path}>
+            <CardFace {...cards.extra} />
+          </a>
+        </div>
+      ) : (
+        shown.map((group) => (
           <section key={group.id} id={group.id} data-group>
             <h3>{group.title}</h3>
             {list(group)}
           </section>
-        ),
+        ))
       )}
       <StartDirectory />
     </div>

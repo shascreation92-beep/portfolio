@@ -1,5 +1,6 @@
 import type { Page } from "../types";
 import { catalog, mainServices, serviceGroups } from "./catalog";
+import { toolsCard } from "./tools";
 import { countryTexts, industryTexts, type TextPage } from "./texts";
 
 const slug = (title: string) => title.toLowerCase().replaceAll(" ", "-");
@@ -24,9 +25,9 @@ export const allServices: Page = {
     {
       kind: "directory",
       heading: "Find any service",
-      intro: "Open a group, or type what you need.",
+      intro: "Pick a group, or type what you need.",
       filter: "Search the services",
-      folded: true,
+      cards: { unit: ["service", "services"], extra: toolsCard },
       groups: serviceGroups.map(({ title, icon, text }) => ({
         id: slug(title),
         title,

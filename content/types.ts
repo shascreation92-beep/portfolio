@@ -26,6 +26,14 @@ export interface DirectoryGroup {
   items: { title: string; text: string; path: string }[];
 }
 
+/** Shows the groups as cards that open their list below the row. */
+export interface DirectoryCards {
+  /** What the number on a card counts: one, and more than one. */
+  unit: [string, string];
+  /** A last card that leads to another page. */
+  extra: { title: string; text: string; icon: IconName; path: string; count: number; unit: string };
+}
+
 export type Block =
   /** Set ready to false to keep a section off the live site until the facts behind it are supplied. */
   | { kind: "prose"; heading: string; body: ReactNode; ready?: boolean }
@@ -58,7 +66,7 @@ export type Block =
   /** Smaller services without a page. Drafts are left out of the live site. */
   | { kind: "extras"; heading: string; intro?: string; ids: ExtraId[] }
   /** A long list of links in groups, with a filter. Links to drafts show in the preview only. */
-  | { kind: "directory"; heading: string; intro?: string; filter: string; folded?: boolean; groups: DirectoryGroup[] }
+  | { kind: "directory"; heading: string; intro?: string; filter: string; cards?: DirectoryCards; groups: DirectoryGroup[] }
   /** A calculator or generator from lib/tool-specs.ts, by id. */
   | { kind: "tool"; heading: string; intro: string; id: string }
   | { kind: "speed-checker"; heading: string; intro: string }

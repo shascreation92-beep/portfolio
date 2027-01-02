@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/Icon";
-import type { Page } from "../types";
+import type { DirectoryCards, Page } from "../types";
 
 export const leadCalculator: Page = {
   path: "/tools/lead-generation-roi-calculator/",
@@ -625,6 +625,16 @@ const [seoRoi, ppcRoi, adsBudget, automationRoi, websiteCost, seoCost, schema, m
 export const tools = [seoChecker, shopifyAudit, localAudit, profileCheck, speedChecker, leadCalculator, ...sums];
 
 const card = (page: Page, text: string, icon: IconName) => ({ title: page.h1, text, path: page.path, icon });
+
+/** The last card on the guides and services pages. */
+export const toolsCard: DirectoryCards["extra"] = {
+  title: "Free tools",
+  text: "Check your site or your numbers. No email needed",
+  icon: "tool",
+  path: "/tools/",
+  count: tools.filter((tool) => tool.path !== "/tools/templates/").length,
+  unit: "tools",
+};
 
 export const toolsHub: Page = {
   path: "/tools/",

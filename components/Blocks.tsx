@@ -364,7 +364,7 @@ export function BlockView({ block }: { block: Block }) {
           </h2>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
-            <Directory groups={block.groups} filter={block.filter} folded={block.folded} text={ui.directory} />
+            <Directory groups={block.groups} filter={block.filter} cards={block.cards} text={ui.directory} />
           </div>
         </section>
       );

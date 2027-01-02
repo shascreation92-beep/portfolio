@@ -51,7 +51,7 @@ function splitLines(heading: HTMLElement): { lines: HTMLElement[]; restore: () =
 export function startReveal(): () => void {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
 
-  const waiting = [...document.querySelectorAll<HTMLElement>(".blocks h2, .form-band h2, .cards > li")].filter(
+  const waiting = [...document.querySelectorAll<HTMLElement>(".blocks h2, .form-band h2, .cards > li, .topic-card")].filter(
     (element) => element.getBoundingClientRect().top > innerHeight,
   );
   const show = (element: HTMLElement) => {

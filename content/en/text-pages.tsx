@@ -10,7 +10,7 @@ import { articles } from "./guides";
 import { productUpload } from "./product-upload";
 import { shopifySeo } from "./shopify-seo";
 import { countryTexts, guideTexts, guideTopics, industryTexts, textPages, type GuideTopic, type TextPage } from "./texts";
-import { tools } from "./tools";
+import { tools, toolsCard } from "./tools";
 import { ukShopifySeo } from "./uk-shopify-seo";
 import { whiteLabel } from "./white-label";
 
@@ -97,10 +97,25 @@ const topicIcons: Record<GuideTopic, IconName> = {
   measure: "chart",
 };
 
+const topicLines: Record<GuideTopic, string> = {
+  cost: "What SEO, ads and websites cost, and why",
+  choose: "Compare your options before you pay anyone",
+  local: "Show up on Google Maps and near you",
+  shopify: "Get more buyers to your store pages",
+  seo: "Fix and improve your pages step by step",
+  ai: "How AI answers pick who to mention",
+  leads: "Get inquiries and answer them faster",
+  automation: "Let software do the repeat work",
+  crm: "Pick one, set it up and keep it clean",
+  website: "Plan, build or move your site safely",
+  measure: "See what your marketing brings in",
+};
+
 const groups: DirectoryGroup[] = (Object.keys(guideTopics) as GuideTopic[]).map((topic) => ({
   id: topic,
   title: guideTopics[topic],
   icon: topicIcons[topic],
+  text: topicLines[topic],
   items: allGuides.filter((guide) => guide.topic === topic).map(({ page }) => ({ title: page.h1, text: page.description, path: page.path })),
 }));
 
@@ -113,7 +128,7 @@ export const guidesHub: Page = {
   crumb: "Guides",
   answer: <p>Short, plain guides for store owners, local firms and agencies. Each one starts with the answer and says when the facts were checked.</p>,
   blocks: [
-    { kind: "directory", heading: "Find a guide", intro: "Open a subject, or type what you want to know.", filter: "Search the guides", folded: true, groups },
+    { kind: "directory", heading: "Find a guide", intro: "Pick a subject, or type what you want to know.", filter: "Search the guides", cards: { unit: ["guide", "guides"], extra: toolsCard }, groups },
     {
       kind: "prose",
       heading: "How we write them",
