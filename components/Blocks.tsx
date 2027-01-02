@@ -10,7 +10,7 @@ import { confirmedPrice, isDraft, isExtraShown, shownProblems, shownServices } f
 import { Pending, Price } from "./gates";
 import { GradientText } from "./Heading";
 import { Icon } from "./Icon";
-import { CardPicture, PagePicture } from "./Picture";
+import { CardPicture, MosaicPicture, PagePicture } from "./Picture";
 import { LeadCalculator } from "./LeadCalculator";
 import { SampleBlock } from "./Sample";
 import { SelfCheck } from "./SelfCheck";
@@ -91,10 +91,10 @@ export function BlockView({ block }: { block: Block }) {
           </h2>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
-            <ul className="cards">
-              {block.items.filter((item) => isVisiblePath(item.path)).map((item) => (
+            <ul className={block.mosaic ? "cards mosaic" : "cards"}>
+              {block.items.filter((item) => isVisiblePath(item.path)).map((item, index) => (
                 <li key={item.path}>
-                  {!block.plain && <CardPicture path={item.path} />}
+                  {block.mosaic ? <MosaicPicture path={item.path} index={index} /> : !block.plain && <CardPicture path={item.path} />}
                   <Icon name={item.icon} />
                   <h3>
                     <a href={item.path}>{item.title}</a>

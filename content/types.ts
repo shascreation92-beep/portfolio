@@ -37,7 +37,7 @@ export interface DirectoryCards {
 export type Block =
   /** Set ready to false to keep a section off the live site until the facts behind it are supplied. */
   | { kind: "prose"; heading: string; body: ReactNode; ready?: boolean }
-  | { kind: "links"; heading: string; intro?: string; /** No pictures, for lists where only some pages have one. */ plain?: boolean; items: { title: string; text: string; path: string; icon: IconName; price?: ServiceId }[] }
+  | { kind: "links"; heading: string; intro?: string; /** Six cards of different sizes, the first one big. */ mosaic?: boolean; /** No pictures, for lists where only some pages have one. */ plain?: boolean; items: { title: string; text: string; path: string; icon: IconName; price?: ServiceId }[] }
   | {
       kind: "cards";
       heading: string;

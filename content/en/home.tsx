@@ -29,13 +29,13 @@ export const home: Page = {
     {
       kind: "links",
       heading: "Who we help",
+      mosaic: true,
       items: [
         {
           title: "Shopify stores in the USA",
           text: "Technical fixes, collection pages and product pages, priced in dollars.",
           path: "/services/shopify-seo/",
           icon: "bag",
-          price: "shopify-seo",
         },
         {
           title: "Shopify stores in the UK",
@@ -48,7 +48,6 @@ export const home: Page = {
           text: "We do the audits, content and reports under your name. Your client stays your client.",
           path: "/services/white-label-seo/",
           icon: "people",
-          price: "white-label",
         },
         {
           title: "Local service businesses",
