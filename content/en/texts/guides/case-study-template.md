@@ -3,7 +3,10 @@ status: live
 topic: measure
 title: Case Study Template With Permission Form
 description: A case study template with seven parts, questions for the client and a permission text. Shows how to write an honest case without big numbers.
+checked: 2027-01-02
 h1: Case study template for small firms
+sources:
+- Rule on reviews and testimonials: questions and answers, FTC | https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers
 related:
 - /tools/templates/
 - /guides/e-e-a-t/
@@ -37,7 +40,7 @@ A case study tells one true story: who had which problem, what you did, what cha
 | Huge growth | 11 more orders a month than the same months last year |
 | Best agency ever | Quote with name, role and date |
 
-Large percentages from tiny numbers look bad as soon as someone asks.
+Large percentages from tiny numbers look bad as soon as someone asks. In the USA, a federal rule also bans testimonials that you know, or should know, are false.
 
 ## Permission text
 

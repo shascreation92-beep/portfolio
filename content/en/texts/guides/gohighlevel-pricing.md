@@ -3,6 +3,7 @@ status: live
 topic: crm
 title: GoHighLevel Pricing: The Real Monthly Cost
 description: GoHighLevel costs $97, $297 or $497 a month, plus texts, calls and AI. See an example bill with published usage prices and who needs which plan.
+reviewed: 2027-01-01
 h1: GoHighLevel pricing and usage costs
 sources:
 - GoHighLevel pricing, checked January 2027 | https://www.gohighlevel.com/pricing

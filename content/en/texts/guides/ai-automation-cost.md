@@ -3,6 +3,7 @@ status: live
 topic: cost
 title: AI Automation Cost: Published Prices in 2026
 description: What agencies and freelancers publish for AI automation, what tools cost each month and how to read a quote. With sources and dates.
+reviewed: 2027-01-01
 h1: What AI automation costs
 sources:
 - Cost of AI automation experts, Fiverr, August 2026 | https://www.fiverr.com/resources/guides/costs/ai-automation-experts

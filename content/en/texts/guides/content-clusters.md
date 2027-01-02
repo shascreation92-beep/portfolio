@@ -3,6 +3,7 @@ status: live
 topic: seo
 title: Content Clusters Explained With an Example
 description: A content cluster is one main page with helpful pages around it. See an example, how many pages you need and the mistakes that waste months of writing.
+reviewed: 2027-01-01
 h1: Content clusters: how to plan them
 sources:
 - Creating helpful, reliable, people-first content, Google Search Central | https://developers.google.com/search/docs/fundamentals/creating-helpful-content

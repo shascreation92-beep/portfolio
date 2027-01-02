@@ -3,6 +3,7 @@ status: live
 topic: seo
 title: Schema Markup: What to Add and What to Skip
 description: Which schema markup is worth adding in 2027, which types no longer show in Google and how to test yours. With a free generator.
+reviewed: 2027-01-01
 h1: Schema markup for small websites
 sources:
 - Introduction to structured data, Google Search Central | https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data

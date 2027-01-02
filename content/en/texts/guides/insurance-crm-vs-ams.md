@@ -3,7 +3,10 @@ status: live
 topic: crm
 title: Insurance CRM vs AMS: What Is the Difference?
 description: A CRM wins and keeps customers. An AMS looks after policies. See which tasks belong where, how to connect them and which one to buy first.
+checked: 2027-01-02
 h1: Insurance CRM vs AMS
+sources:
+- Insurance CRM and agency management system compared, Vertafore, which sells an AMS | https://www.vertafore.com/resources/blog/insurance-crms-vs-agency-management-systems-ultimate-guide
 related:
 - /guides/best-crm-for-insurance-agents/
 - /insurance/

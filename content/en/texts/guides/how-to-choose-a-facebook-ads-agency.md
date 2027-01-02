@@ -3,7 +3,10 @@ status: live
 topic: choose
 title: How to Choose a Facebook Ads Agency
 description: How to choose a Facebook ads agency: who makes the pictures, who owns the account, what to ask about results and a fair test for one month.
+checked: 2027-01-02
 h1: How to choose a Facebook ads agency
+sources:
+- How the Meta attribution setting works, Jon Loomer | https://www.jonloomer.com/meta-ads-attribution-setting-a-complete-guide/
 related:
 - /services/facebook-instagram-ads/
 - /guides/meta-ads-for-local-businesses/
@@ -23,7 +26,7 @@ On Facebook and Instagram, the picture and the offer do most of the work. Choose
 
 ## Why question four matters
 
-Facebook counts a sale if somebody saw or clicked an ad within a set time. Google may count the same sale. Add both together and you can have more sales than your shop. A good agency looks at total sales, total ad cost and new customers as well.
+By default, Facebook counts a sale if somebody clicked an ad in the last 7 days or only saw it in the last day. Google may count the same sale. Add both together and you can have more sales than your shop. A good agency looks at total sales, total ad cost and new customers as well.
 
 ## Ownership
 

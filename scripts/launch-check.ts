@@ -23,6 +23,8 @@ need(contact.email, "business email");
 need(contact.bookingUrl, "booking link");
 need(business.publicName, "public name");
 need(business.publicRole, "public role");
+need(business.publicBio, "two or three true sentences about the founder");
+need(business.publicProfiles.length, "the founder's own profile links, such as LinkedIn");
 need(business.city, "city");
 need(business.registeredName, "registered business name");
 need(business.privacyAndTermsReviewed, "legal review of the privacy policy and terms");

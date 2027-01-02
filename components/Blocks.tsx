@@ -76,7 +76,7 @@ export function BlockView({ block }: { block: Block }) {
     case "prose":
       if (block.ready === false && !isPreview) return null;
       return (
-        <section className="block prose">
+        <section className="block prose" id={block.id}>
           <h2>
             <GradientText text={block.heading} />
           </h2>

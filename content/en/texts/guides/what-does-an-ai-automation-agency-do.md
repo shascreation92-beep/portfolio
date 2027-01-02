@@ -3,6 +3,7 @@ status: live
 topic: choose
 title: What Does an AI Automation Agency Do?
 description: What an AI automation agency does all day, what it should hand over, eight questions to ask and the signs of one that only sells demos.
+checked: 2027-01-02
 h1: What an AI automation agency does
 related:
 - /services/ai-automation/
@@ -54,7 +55,7 @@ An AI automation agency connects the tools you use and builds workflows, so rout
 A freelancer is fine for one clear workflow. An agency makes sense when several systems and ongoing care are involved.
 
 ### How long does a first project take?
-Often one to three weeks for one workflow. Waiting for access and decisions is the usual delay.
+It depends on the number of tools and odd cases, and on how soon you give access and answers. Ask for the date of the first test version.
 
 ### Can they work with my industry software?
 Ask for the exact program. If it has no interface for other tools, the answer may be no or only with a workaround.

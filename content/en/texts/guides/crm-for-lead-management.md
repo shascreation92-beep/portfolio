@@ -3,6 +3,7 @@ status: live
 topic: crm
 title: CRM for Lead Management: Set Up in a Day
 description: How to set up a CRM so no lead gets lost: five stages, eight fields, three automations and a ten-minute daily routine. Works in any CRM.
+reviewed: 2027-01-01
 h1: CRM for lead management
 related:
 - /services/crm-setup/

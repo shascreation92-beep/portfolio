@@ -3,6 +3,7 @@ status: live
 topic: shopify
 title: SEO for Furniture Stores: What Is Different
 description: Furniture buyers search by room, size and material, and take their time. How to build collections, product pages and guides for that, with examples.
+reviewed: 2027-01-01
 h1: SEO for furniture stores
 sources:
 - Best practices for ecommerce sites, Google Search Central | https://developers.google.com/search/docs/specialty/ecommerce

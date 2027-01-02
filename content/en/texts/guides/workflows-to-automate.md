@@ -3,7 +3,10 @@ status: live
 topic: automation
 title: 10 Workflows to Automate First in a Small Firm
 description: Ten workflows small firms can automate, sorted by effort, with the trigger, the steps and the point where a person should check.
+checked: 2027-01-02
 h1: Ten workflows to automate first
+sources:
+- Error Trigger, n8n documentation | https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/
 related:
 - /services/ai-automation/
 - /tools/ai-automation-roi-calculator/
@@ -35,7 +38,7 @@ Multiply minutes by times per week. Under an hour a week, leave it. Over three h
 ## Three rules
 
 1. Draw it on paper first. If you cannot, the process is not clear
-2. Every workflow tells somebody when it fails
+2. Every workflow tells somebody when it fails. In n8n, for example, the Error Trigger starts a second workflow for that
 3. One person owns it, by name
 
 ## Common questions

@@ -3,7 +3,10 @@ status: live
 topic: choose
 title: What Does Social Media Management Include?
 description: What is normally included in social media management, what costs extra, who does what each week and a list to compare two offers.
+checked: 2027-01-02
 h1: What social media management includes
+sources:
+- Rule on fake reviews and fake followers: questions and answers, FTC | https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers
 related:
 - /services/social-media-management/
 - /guides/social-media-management-cost/
@@ -49,7 +52,7 @@ Send photos, say what is new, approve on time and answer questions about product
 
 ## What it does not do
 
-It cannot repair a weak product or replace a sales person. Nobody can promise followers who buy. Bought followers are fake, and they make your real numbers worse.
+It cannot repair a weak product or replace a sales person. Nobody can promise followers who buy. Bought followers are often fake, and they make your real numbers worse. In the USA, a federal rule bans buying fake ones to look more important than you are.
 
 ## Common questions
 

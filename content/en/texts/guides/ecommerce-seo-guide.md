@@ -3,6 +3,7 @@ status: live
 topic: shopify
 title: Ecommerce SEO Guide: Where to Start
 description: An ecommerce SEO guide for small stores: which pages to fix first, how to handle filters and sold-out products, and what to do in the first 90 days.
+reviewed: 2027-01-01
 h1: Ecommerce SEO guide
 sources:
 - Best practices for ecommerce sites, Google Search Central | https://developers.google.com/search/docs/specialty/ecommerce

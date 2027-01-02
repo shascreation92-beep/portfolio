@@ -3,7 +3,11 @@ status: live
 topic: seo
 title: SEO Audit Report Template That Gets Read
 description: A simple SEO audit report template: one page for the owner, a list for the developer and examples of findings that lead to action. Free sheet.
+checked: 2027-01-02
 h1: SEO audit report template
+sources:
+- Link best practices, Google Search Central | https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Decorative images, W3C | https://www.w3.org/WAI/tutorials/images/decorative/
 related:
 - /tools/templates/
 - /guides/seo-audit-guide/
@@ -38,7 +42,7 @@ Put the answer on page one: what is wrong, what it costs and what to do first. T
 | Weak | Strong |
 |---|---|
 | Improve page speed | The banner on the home page is 3.8 MB. Save it as WebP at 1600 pixels |
-| Missing alt text on 240 images | 30 product photos have no description. The other 210 are decoration |
+| Missing alt text on 240 images | 30 product photos have no description. The other 210 are decoration and need an empty description |
 | Low authority | Four suppliers list dealers, and you are missing on all four |
 
 ## Before you send it

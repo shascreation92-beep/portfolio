@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Lead Follow-Up Template: 14 Days, 7 Contacts
 description: A lead follow-up plan for two weeks with the words for each text, call and email, and clear rules for when to stop. Free sheet included.
+reviewed: 2027-01-01
 h1: A 14-day lead follow-up template
 sources:
 - CAN-SPAM Act: a compliance guide for business, FTC | https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business

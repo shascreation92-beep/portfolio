@@ -3,7 +3,10 @@ status: live
 topic: leads
 title: Lead Qualification: 5 Questions That Work
 description: How to find out in five questions whether a lead is right for you, what to ask in the form and what on the phone, and how to say no politely.
+checked: 2027-01-02
 h1: Lead qualification without annoying people
+sources:
+- About qualified and converted leads, Google Ads Help | https://support.google.com/google-ads/answer/11459091?hl=en
 related:
 - /services/lead-generation/
 - /guides/appointment-setting/
@@ -41,12 +44,12 @@ You need no score from 0 to 100 until you have more leads than you can call.
 
 ## Tell your ads what you learn
 
-Mark good and bad leads in your CRM and send that back to Google or Meta. Otherwise the ads keep looking for people who fill in forms, and not for people who buy.
+Mark good and bad leads in your CRM and send that back to Google or Meta. Google calls these qualified and converted leads, and its automatic bidding can then aim at people who buy, and not only at people who fill in forms.
 
 ## Common questions
 
 ### What is BANT?
-An old sales list: budget, authority, need and time. The five questions above cover it and add the place.
+A well-known sales list: budget, authority, need and time. The five questions above cover it and add the place.
 
 ### Should AI qualify my leads?
 It can ask the first questions in a chat and pass on the answers. Let a person decide whom you turn away.

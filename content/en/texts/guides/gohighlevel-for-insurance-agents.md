@@ -3,6 +3,7 @@ status: live
 topic: crm
 title: GoHighLevel for Insurance Agents: Setup Guide
 description: How an insurance agency can use GoHighLevel for quotes, renewals and missed calls, what belongs in the AMS instead and what to check first.
+reviewed: 2027-01-01
 h1: GoHighLevel for insurance agents
 sources:
 - GoHighLevel pricing, checked January 2027 | https://www.gohighlevel.com/pricing

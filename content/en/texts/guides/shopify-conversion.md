@@ -3,6 +3,7 @@ status: live
 topic: shopify
 title: Shopify Conversion Rate: 12 Fixes to Try
 description: Twelve fixes for a store that gets visits and few orders, in the order we would try them. No promised uplift, and how to tell if a change worked.
+reviewed: 2027-01-01
 h1: How to raise your Shopify conversion rate
 sources:
 - Shopify help: online store conversion over time | https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports

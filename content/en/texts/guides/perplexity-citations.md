@@ -3,6 +3,7 @@ status: live
 topic: ai
 title: Perplexity SEO: How Pages Get Cited
 description: Perplexity shows its sources next to each answer. Learn which bot to allow, what its sources have in common and how to study them for your market.
+reviewed: 2027-01-01
 h1: How to get cited by Perplexity
 sources:
 - Perplexity crawlers, Perplexity docs | https://docs.perplexity.ai/docs/resources/perplexity-crawlers

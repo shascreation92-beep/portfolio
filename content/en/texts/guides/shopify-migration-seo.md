@@ -3,6 +3,7 @@ status: live
 topic: shopify
 title: Shopify Migration SEO: Keep Your Traffic
 description: Moving to Shopify changes your addresses. A plan for redirects, texts, launch day and the first six weeks, so you lose as little traffic as possible.
+reviewed: 2027-01-01
 h1: Shopify migration and SEO
 sources:
 - Site moves with URL changes, Google Search Central | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes

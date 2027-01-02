@@ -3,6 +3,7 @@ status: live
 topic: seo
 title: How to Do an SEO Audit in One Day
 description: An SEO audit you can do in one day: what to check first, which free tools to use and how to turn the findings into a short list of work.
+reviewed: 2027-01-01
 h1: How to do an SEO audit
 sources:
 - SEO Starter Guide, Google Search Central | https://developers.google.com/search/docs/fundamentals/seo-starter-guide

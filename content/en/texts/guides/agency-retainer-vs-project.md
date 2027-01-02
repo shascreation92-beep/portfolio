@@ -3,7 +3,10 @@ status: live
 topic: choose
 title: Agency Retainer vs Project: What to Choose
 description: Monthly retainer or fixed project? See what suits each job, how to avoid paying for nothing and which contract lines to ask for.
+checked: 2027-01-02
 h1: Agency retainer vs project
+sources:
+- Tips for hiring an SEO, Google Search Central | https://developers.google.com/search/docs/fundamentals/do-i-need-seo
 related:
 - /guides/how-to-choose-an-seo-agency/
 - /pricing/
@@ -56,7 +59,7 @@ So ask for the list of work for month four before you sign. If nobody can write 
 ## Common questions
 
 ### Is a six-month minimum normal?
-It is common for SEO, because results take time. Ask for a way out if agreed work is not done.
+Some SEO firms ask for it, because results take time. Before you agree, ask which results to expect and by when, as Google suggests, and for a way out if agreed work is not done.
 
 ### Can I buy a bundle of hours?
 Yes. It suits small, mixed jobs. Ask whether unused hours move to the next month.

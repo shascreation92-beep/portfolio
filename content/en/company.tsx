@@ -170,7 +170,10 @@ export const about: Page = {
         <p>I am Faizan. I run a small team in Pakistan. We do SEO for online stores and for agencies abroad. We work remotely, and we say so.</p>
       </Claim>
     ) : (
-      <p>This page says what we do, how we work and what we will not do.</p>
+      <p>
+        {business.publicName && business.publicRole && `${site.name} is run by ${business.publicName}, ${business.publicRole}. `}
+        This page says what we do, how we work and what we will not do.
+      </p>
     ),
   form: "call",
   blocks: [
@@ -210,14 +213,12 @@ export const about: Page = {
         <>
           <p>These come from your earlier site. They stay off the live site until you confirm them.</p>
           <ul>
-            <li>Founder and CEO: Faizan Cheena</li>
             <li>Founded in 2021, starting with SEO</li>
             <li>2023: added Google Ads, Meta Ads and web development</li>
             <li>2024: added AI automation, AEO and GEO</li>
             <li>2026: added calling agents and virtual assistants</li>
-            <li>Based in Lahore, Pakistan, with a remote team</li>
           </ul>
-          <Pending what="founder name, dates and city" />
+          <Pending what="these dates" />
         </>
       ),
     },
@@ -232,6 +233,35 @@ export const about: Page = {
           <li>We report bad months as well as good ones.</li>
           <li>We never buy links, write fake reviews or promise a position.</li>
         </ul>
+      ),
+    },
+    {
+      kind: "prose",
+      heading: "Who is behind Nexven SEO",
+      id: "founder",
+      ready: Boolean(business.publicName),
+      body: (
+        <>
+          <p>
+            <strong>{business.publicName}</strong>, {business.publicRole}
+            {business.city && `, based in ${business.city}, ${business.country.name}`}
+          </p>
+          {business.publicBio ? <p>{business.publicBio}</p> : <Pending what="two or three true sentences about your work, and since when you do it" />}
+          <p>When a guide on this site says &ldquo;Reviewed by {business.publicName}&rdquo;, that means the full text was read before it went live.</p>
+          {business.publicProfiles.length > 0 ? (
+            <ul>
+              {business.publicProfiles.map((profile) => (
+                <li key={profile.url}>
+                  <a href={profile.url} rel="me">
+                    {profile.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Pending what="your LinkedIn address" />
+          )}
+        </>
       ),
     },
     {
@@ -280,7 +310,7 @@ export const contactPage: Page = {
       { label: "Email", ready: Boolean(contact.email), value: contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending what="business email" /> },
       { label: "Phone", ready: Boolean(contact.phone), value: contact.phone ? <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a> : <Pending what="phone number" /> },
       { label: "Languages", value: "We answer in English" },
-      { label: "How we work", value: "Remotely" },
+      { label: "How we work", value: business.city ? `Remotely, based in ${business.city}, ${business.country.name}` : "Remotely" },
     ],
   },
   blocks: [],

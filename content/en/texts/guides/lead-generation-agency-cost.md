@@ -3,6 +3,7 @@ status: live
 topic: cost
 title: Lead Generation Agency Cost: Published Prices
 description: Published prices for lead generation agencies: monthly fees, setup and price per meeting, with sources and a quick sum to see if it pays for you.
+reviewed: 2027-01-01
 h1: What a lead generation agency costs
 sources:
 - Lead generation pricing, Belkins, updated February 2026 | https://belkins.io/blog/lead-generation-pricing

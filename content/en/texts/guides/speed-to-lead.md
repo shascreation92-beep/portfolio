@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Speed to Lead: Why the First Hour Counts
 description: Speed to lead is the time until a new lead hears from you. What the best known study found, how to measure yours and how to cut it this week.
+reviewed: 2027-01-01
 h1: Speed to lead
 sources:
 - HubSpot on the Harvard Business Review study of lead response | https://blog.hubspot.com/sales/how-to-handle-the-ticking-time-bomb-that-is-an-inbound-lead

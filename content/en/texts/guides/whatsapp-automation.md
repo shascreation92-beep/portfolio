@@ -3,6 +3,7 @@ status: live
 topic: automation
 title: WhatsApp Automation for Small Business
 description: What you can automate on WhatsApp, when messages cost money, the 24-hour rule and how to avoid a blocked number. Based on Meta's own pages.
+reviewed: 2027-01-01
 h1: WhatsApp automation for small firms
 sources:
 - Pricing on the WhatsApp Business Platform, Meta | https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing

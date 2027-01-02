@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Meta Ads for Local Businesses: A Start Plan
 description: Facebook and Instagram ads for a local firm: offer, area, budget, pictures and follow-up, plus the special rules for housing, loans and jobs.
+reviewed: 2027-01-01
 h1: Meta ads for local businesses
 sources:
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category

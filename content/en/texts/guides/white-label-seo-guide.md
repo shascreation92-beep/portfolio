@@ -3,7 +3,11 @@ status: live
 topic: choose
 title: White Label SEO Guide for Agencies
 description: How white label SEO works for agencies: who talks to the client, how to price it, what to put in the contract and how to test a partner.
+checked: 2027-01-02
 h1: White label SEO: a guide for agencies
+sources:
+- Spam policies, link spam, Google Search Central | https://developers.google.com/search/docs/essentials/spam-policies
+- Tips for hiring an SEO, Google Search Central | https://developers.google.com/search/docs/fundamentals/do-i-need-seo
 related:
 - /services/white-label-seo/
 - /guides/agency-retainer-vs-project/
@@ -26,7 +30,7 @@ White label SEO means that another team does the SEO work and your agency delive
 1. Ask for a fixed price for each piece of work
 2. Add your own hours for talks, checks and changes
 3. Add a margin that survives a bad month
-4. Never promise a ranking to close the sale
+4. Never promise a ranking to close the sale. Google says that nobody can guarantee first place
 
 An example: the partner costs $800, your four hours cost $320 and you want 30% of the price left. Then the client price is $1,600.
 
@@ -41,7 +45,7 @@ An example: the partner costs $800, your four hours cost $320 and you want 30% o
 
 - They do not contact your client
 - Your agency or the client owns all work
-- No links are bought without written consent, and better none at all
+- No links are bought to improve rankings, because Google treats that as spam
 - They tell you before they use another subcontractor
 - Both sides can end it in 30 days, with a handover
 

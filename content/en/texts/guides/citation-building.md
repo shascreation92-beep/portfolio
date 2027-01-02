@@ -3,6 +3,7 @@ status: live
 topic: local
 title: Citation Building: Which Listings Matter
 description: Citations are listings of your name, address and phone. See which ones to claim first, how to clean up old ones and when to stop paying for more.
+reviewed: 2027-01-01
 h1: Citation building for local businesses
 sources:
 - Improve your local ranking, Google | https://support.google.com/business/answer/7091

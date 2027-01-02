@@ -3,6 +3,7 @@ status: live
 topic: cost
 title: Ecommerce Customer Support Outsourcing Costs
 description: What outsourced support costs per hour, person and ticket, when a store should hand it over and how to do it in four weeks. With sources.
+reviewed: 2027-01-01
 h1: Outsourcing ecommerce customer support
 sources:
 - Cost to outsource ecommerce support, Ringly | https://www.ringly.io/blog/cost-to-outsource-customer-service-ecommerce

@@ -2,7 +2,8 @@
 status: live
 topic: leads
 title: Lead Generation Funnel: A Simple Example
-description: A lead generation funnel has five steps. See a full example with numbers, where most firms lose people and which step to repair first.
+description: A lead generation funnel has five steps. See a full example with numbers, what each step needs and which one to repair first.
+checked: 2027-01-02
 h1: A lead generation funnel that fits on one page
 related:
 - /services/lead-generation/
@@ -27,7 +28,7 @@ Here, half of the inquiries are never reached. Doubling the ads would double the
 
 1. **Visit:** the right searches and audience. A cheap visitor who will never buy is expensive
 2. **Inquiry:** one page, one offer and a short form or a phone number
-3. **Talk:** a reply within minutes and several tries
+3. **Talk:** a quick reply and several tries. Our guide to [speed to lead](/guides/speed-to-lead/) has the numbers and their source
 4. **Offer:** a clear price, soon after the talk
 5. **Customer:** a follow-up two days later and a simple way to say yes
 

@@ -3,13 +3,16 @@ status: live
 topic: crm
 title: CRM Migration Checklist: Move Without Loss
 description: A checklist to move from one CRM to another: what to clean, how to test, what does not move and what to do in the first week. Free sheet included.
+checked: 2027-01-02
 h1: CRM migration checklist
+sources:
+- What the HubSpot import tool can take, HubSpot | https://knowledge.hubspot.com/import-and-export/understand-the-import-tool
 related:
 - /tools/templates/
 - /services/crm-setup/
 - /guides/crm-for-lead-management/
 ---
-Clean the data, map every field, move twenty records as a test and then pick one day for the switch. Keep the old CRM readable for at least three months. Emails, files and automations usually do not move by themselves.
+Clean the data, map every field, move twenty records as a test and then pick one day for the switch. Keep the old CRM readable for at least three months. Plan extra time for emails, files and automations.
 
 ## Two weeks before
 
@@ -28,7 +31,7 @@ Our [free checklist](/tools/templates/) has these steps with room for a name and
 | Contacts and companies | Moves by file |
 | Deals and stages | Moves, if the stages are mapped |
 | Notes | Often, as plain text |
-| Emails and call records | Needs a connection or an extra tool |
+| Emails and call records | Depends on the new CRM. HubSpot can import emails from a file |
 | Files | By hand or with a script |
 | Automations and reports | Must be built again |
 | Consent and opt-outs | Moves, but check every one |

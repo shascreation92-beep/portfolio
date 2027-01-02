@@ -3,6 +3,7 @@ status: live
 topic: shopify
 title: Shopify Collection Page SEO With Examples
 description: How to choose, write and link Shopify collection pages so they match real searches. With a text example and what to do about tags and filters.
+reviewed: 2027-01-01
 h1: Shopify collection page SEO
 sources:
 - Shopify help: search engine listings | https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords

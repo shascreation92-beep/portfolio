@@ -3,7 +3,11 @@ status: live
 topic: choose
 title: How to Choose a Google Ads Agency: 10 Questions
 description: Ten questions to ask a Google Ads agency, good and bad answers, and who should own the account. Written so you can use it against us too.
+checked: 2027-01-02
 h1: How to choose a Google Ads agency
+sources:
+- How to become a Google Partner, Google Ads Help | https://support.google.com/google-ads/answer/9702452?hl=en
+- Policy for agencies and other third parties, Google | https://support.google.com/adspolicy/answer/6086450?hl=en-GB
 related:
 - /services/google-ads-management/
 - /guides/google-ads-management-pricing/
@@ -34,12 +38,12 @@ Ask for a look at your current account with three findings. Someone good finds s
 
 - They promise a number of leads before they know your margin
 - They show clicks and views, and avoid customers
-- They want the clicks paid to them, without a bill from Google
+- They will not tell you what Google charged and what their own fee is. Google's policy for agencies asks for both
 - Every answer is the algorithm needs time
 
 ## Is a badge enough?
 
-Google's partner badge shows that a firm manages a certain amount of spend and has people with certificates. It does not show that they suit your business.
+Google's partner badge needs about $10,000 of managed ad spend in 90 days, an optimization score of at least 70% and certificates for half of the people who plan the ads. It does not show that they suit your business.
 
 ## Common questions
 

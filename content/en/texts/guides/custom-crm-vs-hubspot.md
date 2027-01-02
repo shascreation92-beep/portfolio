@@ -3,6 +3,7 @@ status: live
 topic: crm
 title: Custom CRM vs HubSpot: Which One to Choose?
 description: Custom CRM or HubSpot? Compare published HubSpot prices, the cost of owning software, speed and risk, with clear cases for each choice.
+reviewed: 2027-01-01
 h1: Custom CRM vs HubSpot
 sources:
 - HubSpot pricing, checked January 2027 | https://www.hubspot.com/pricing/suite

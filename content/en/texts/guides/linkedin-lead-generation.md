@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: LinkedIn Lead Generation Without Bots
 description: A weekly LinkedIn routine for small firms: profile, posts, comments and messages. Plus why automation tools can cost you the account.
+reviewed: 2027-01-01
 h1: LinkedIn lead generation without bots
 sources:
 - Prohibited software and extensions, LinkedIn Help | https://www.linkedin.com/help/linkedin/answer/a1341387

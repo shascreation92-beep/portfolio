@@ -3,6 +3,7 @@ status: live
 topic: ai
 title: How to Track AI Overviews and AI Answers
 description: How to measure AI visibility without an expensive tool: Search Console, a fixed list of questions and visits from AI tools. With a free sheet.
+reviewed: 2027-01-01
 h1: How to track AI answers about your brand
 sources:
 - Optimizing your website for generative AI features, Google Search Central | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

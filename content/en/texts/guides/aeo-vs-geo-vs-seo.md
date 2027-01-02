@@ -3,6 +3,7 @@ status: live
 topic: ai
 title: AEO vs GEO vs SEO: What Is the Difference?
 description: AEO, GEO and SEO in plain English: what each name means, where they overlap and which one to pay for first. Based on what Google itself says.
+reviewed: 2027-01-01
 h1: AEO vs GEO vs SEO
 sources:
 - Optimizing your website for generative AI features, Google Search Central | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

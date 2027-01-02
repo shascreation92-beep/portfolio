@@ -91,12 +91,24 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
             {isPreview && isDraftPath(page.path) && <Pending what={page.needs ?? (service ? ui.draftPage : ui.draftText)} />}
             {page.article && (
               <p className="byline">
-                {ui.writtenBy} {business.publicName ?? site.name}
-                {business.publicName && business.publicRole && `, ${business.publicRole}`}. {ui.updated}{" "}
+                {ui.publishedBy} <a href="/about/">{site.name}</a>.{" "}
+                {page.article.reviewed && business.publicName && (
+                  <>
+                    {ui.reviewedBy} <a href="/about/#founder">{business.publicName}</a>
+                    {business.publicRole && `, ${business.publicRole}`}.{" "}
+                  </>
+                )}
+                {ui.updated}{" "}
                 <time dateTime={page.article.checked}>
                   {new Date(page.article.checked).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
                 </time>
-                . {!business.publicName && <Pending what="author name and role" />}
+                . {page.parent === "/guides/" && <a href="/guides/#how">{ui.howGuides}</a>}
+                {page.parent === "/guides/" && !page.article.reviewed && (
+                  <>
+                    {" "}
+                    <Pending what="read this guide again, then your name appears here as reviewer" />
+                  </>
+                )}
               </p>
             )}
             {formText && !page.article && (
@@ -169,13 +181,17 @@ export function PageView({ page, locale }: { page: Page; locale: Locale }) {
         {page.article && (
           <section className="block">
             <h2>{ui.sources}</h2>
-            <ul className="body">
-              {page.article.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url}>{source.label}</a>
-                </li>
-              ))}
-            </ul>
+            {page.article.sources.length > 0 ? (
+              <ul className="body">
+                {page.article.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url}>{source.label}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="body">{ui.ownAdvice}</p>
+            )}
           </section>
         )}
       </div>

@@ -3,6 +3,7 @@ status: live
 topic: seo
 title: Link Building Without Buying Links
 description: Seven honest ways to earn links, sorted by effort, and why paid links are a risk you carry alone. With an email you can send this week.
+reviewed: 2027-01-01
 h1: Link building without buying links
 sources:
 - Spam policies, link spam, Google Search Central | https://developers.google.com/search/docs/essentials/spam-policies

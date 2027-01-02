@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Missed Call Text Back: How to Set It Up
 description: Missed call text back sends a short text when you cannot answer. See good wording, US consent points, costs and a setup in six steps.
+reviewed: 2027-01-01
 h1: Missed call text back: a setup guide
 sources:
 - FCC opt-out rules of September 2026 explained, McGuireWoods | https://www.mcguirewoods.com/client-resources/alerts/2026/10/the-fccs-new-tcpa-rules-give-businesses-opt-out-control/

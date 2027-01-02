@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: page.title,
     description: page.description,
     alternates: { canonical: page.path, languages: versionsOf(page) },
-    robots: isPreview ? { index: false, follow: false } : undefined,
+    robots: isPreview ? { index: false, follow: false } : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       type: page.article ? "article" : "website",
       siteName: site.name,

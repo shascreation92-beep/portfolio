@@ -21,9 +21,15 @@ interface Contact {
 export const contact: Contact = { whatsapp: null, phone: null, email: null, bookingUrl: null };
 
 interface Business {
+  /** Faizan confirmed the name and role on 2 January 2027. It matches the LinkedIn profile. */
   publicName: string | null;
   publicRole: string | null;
+  /** Two or three true sentences: what this person has done and since when. */
+  publicBio: string | null;
+  /** This person's own profiles, such as LinkedIn. Company pages go in socialProfiles. */
+  publicProfiles: { label: string; url: string }[];
   city: string | null;
+  country: { name: string; code: string };
   registeredName: string | null;
   /** Real profile addresses only, never a network's home page. */
   socialProfiles: { label: string; url: string }[];
@@ -31,11 +37,14 @@ interface Business {
 }
 
 export const business: Business = {
-  publicName: null,
-  publicRole: null,
-  city: null,
+  publicName: "Faizan Muhammad",
+  publicRole: "Founder and CEO",
+  publicBio: null,
+  publicProfiles: [{ label: "Faizan Muhammad on LinkedIn", url: "https://www.linkedin.com/in/faizan-muhammad-b214a0362/" }],
+  city: "Islamabad",
+  country: { name: "Pakistan", code: "PK" },
   registeredName: null,
-  socialProfiles: [],
+  socialProfiles: [{ label: "Instagram", url: "https://www.instagram.com/nexvenseo" }],
   privacyAndTermsReviewed: false,
 };
 
@@ -195,6 +204,7 @@ export const claims = {
   specialistPerSkill: false,
   founderStory: false,
   ownSiteAuditPublic: false,
+  guidesDraftedWithAi: false,
 };
 
 export const claimLabels: Record<keyof typeof claims, string> = {
@@ -211,6 +221,7 @@ export const claimLabels: Record<keyof typeof claims, string> = {
   specialistPerSkill: "a specialist looks after each service",
   founderStory: "the short About story",
   ownSiteAuditPublic: "publishing the audit of your own old site",
+  guidesDraftedWithAi: "telling readers that AI helps to draft the guides and a person reads each one",
 };
 
 export type AnswerId = keyof typeof answers;

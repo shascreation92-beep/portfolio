@@ -3,7 +3,10 @@ status: live
 topic: seo
 title: SEO Content Brief Template With an Example
 description: A one-page SEO content brief: reader, question, facts only you have, outline and links. With a filled example and a free template.
+checked: 2027-01-02
 h1: SEO content brief template
+sources:
+- Creating helpful, reliable, people-first content, Google Search Central | https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 related:
 - /tools/templates/
 - /services/seo-content-writing/
@@ -48,7 +51,7 @@ Read the three best pages for the search and write down what they all answer. Th
 ## Common questions
 
 ### How long should the text be?
-Until the question is answered. For a stain, that is 400 words. For choosing a kitchen, it can be 2,000.
+Until the question is answered. A stain needs a short page, and choosing a kitchen needs a long one. Google warns against writing to a word count because you heard that it prefers one.
 
 ### Can AI fill in the brief?
 It can suggest an outline. The part only from us has to come from you.

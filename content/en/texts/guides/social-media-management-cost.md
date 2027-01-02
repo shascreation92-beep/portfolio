@@ -3,6 +3,7 @@ status: live
 topic: cost
 title: Social Media Management Cost: Real Ranges
 description: What social media management costs per hour and month, from published price lists, with what is included and what you usually pay on top.
+reviewed: 2027-01-01
 h1: Social media management cost
 sources:
 - Social media management cost, Sprout Social, April 2026 | https://sproutsocial.com/insights/social-media-management-cost/

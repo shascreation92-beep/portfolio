@@ -44,12 +44,11 @@ export function Footer({ ui }: { ui: Ui }) {
           <Logo id="logo-foot" />
           <p>{site.summary}</p>
           {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending what="business email" />}
-          {business.registeredName && business.city ? (
+          {business.registeredName ? <p>{business.registeredName}</p> : <Pending what="registered business name" />}
+          {business.city && (
             <p>
-              {business.registeredName}, {business.city}
+              {footer.basedIn} {business.city}, {business.country.name}
             </p>
-          ) : (
-            <Pending what="registered business name and city" />
           )}
           {business.socialProfiles.length > 0 && (
             <ul>

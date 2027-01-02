@@ -3,6 +3,7 @@ status: live
 topic: automation
 title: AI Voice Agents: When They Help, When Not
 description: What AI voice agents can do on the phone, the US consent rules for AI voices, good first uses and a test plan before real callers hear it.
+reviewed: 2027-01-01
 h1: AI voice agents for small firms
 sources:
 - FCC ruling on AI voices explained, Orrick | https://www.orrick.com/en/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply

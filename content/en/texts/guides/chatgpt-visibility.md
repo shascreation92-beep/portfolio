@@ -3,6 +3,7 @@ status: live
 topic: ai
 title: ChatGPT Visibility: How Brands Get Named
 description: How ChatGPT finds websites, which bot to allow and what makes a page worth naming. With the robots.txt rule and a simple monthly test.
+reviewed: 2027-01-01
 h1: How to get found in ChatGPT
 sources:
 - Overview of OpenAI crawlers, OpenAI | https://developers.openai.com/api/docs/bots

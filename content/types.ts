@@ -37,7 +37,7 @@ export interface DirectoryCards {
 
 export type Block =
   /** Set ready to false to keep a section off the live site until the facts behind it are supplied. */
-  | { kind: "prose"; heading: string; body: ReactNode; ready?: boolean }
+  | { kind: "prose"; heading: string; /** Lets other pages link to this section. */ id?: string; body: ReactNode; ready?: boolean }
   | { kind: "links"; heading: string; intro?: string; /** Six cards of different sizes, the first one big. */ mosaic?: boolean; /** No pictures, for lists where only some pages have one. */ plain?: boolean; items: { title: string; text: string; path: string; icon: IconName; price?: ServiceId }[] }
   | {
       kind: "cards";
@@ -116,7 +116,8 @@ export interface Page {
   service?: { name: string; area: string } & ({ id: ServiceId; currency: Currency } | { id: AddedServiceId; covers: string });
   /** A second part of the opening answer that waits for a promise. */
   answerMore?: Gated;
-  article?: { checked: string; sources: { label: string; url: string }[] };
+  /** reviewed: the day the founder read the full text. Left out while a change is still unread. */
+  article?: { checked: string; reviewed?: string; sources: { label: string; url: string }[] };
   legalDraft?: boolean;
   /** What a draft needs before it can go live, if that is more than a yes. */
   needs?: string;

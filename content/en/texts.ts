@@ -34,6 +34,8 @@ export interface TextPage extends Omit<TextFile, "fields"> {
   crumb: string;
   form: string;
   checked: string;
+  /** The day the founder read the full text. Remove the line when you change what a guide says, until it is read again. */
+  reviewed?: string;
   topic?: GuideTopic;
   /** Extra line under the title of a draft: what it needs before it can go live. */
   needs?: string;
@@ -75,6 +77,7 @@ function load(kind: TextKind, file: string): TextPage {
       crumb: text("crumb", h1),
       form: text("form", "site-review"),
       checked: text("checked", "2027-01-01"),
+      reviewed: fields.reviewed as string | undefined,
       topic,
       needs: fields.needs as string | undefined,
       hreflang: fields.hreflang as string | undefined,

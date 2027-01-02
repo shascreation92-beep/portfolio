@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Appointment Setting: How It Works, What It Costs
 description: What appointment setters do, published prices per meeting and per month, and the questions to ask before you sign. With sources.
+reviewed: 2027-01-01
 h1: Appointment setting explained
 sources:
 - Lead generation pricing, Belkins, updated February 2026 | https://belkins.io/blog/lead-generation-pricing

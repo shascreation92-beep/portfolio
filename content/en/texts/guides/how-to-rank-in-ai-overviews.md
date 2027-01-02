@@ -3,6 +3,7 @@ status: live
 topic: ai
 title: How to Show Up in Google AI Overviews
 description: What Google requires before a page can appear in AI Overviews, what you can skip and a page checklist. No tricks and no promise of a mention.
+reviewed: 2027-01-01
 h1: How to show up in AI Overviews
 sources:
 - Optimizing your website for generative AI features, Google Search Central | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

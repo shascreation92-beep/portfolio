@@ -3,7 +3,10 @@ status: live
 topic: measure
 title: Marketing ROI: How to Work It Out Honestly
 description: The formula for marketing ROI, an example with profit and not turnover, and three mistakes that make bad marketing look good. Free calculators.
+checked: 2027-01-02
 h1: Marketing ROI: how to work it out
+sources:
+- About return on investment, Google Ads Help | https://support.google.com/google-ads/answer/1722066?hl=en
 related:
 - /tools/seo-roi-calculator/
 - /tools/ppc-roi-calculator/
@@ -14,6 +17,8 @@ Marketing ROI is the profit your marketing brought, minus what it cost, divided 
 ## The formula
 
 ROI = (profit from new customers − marketing cost) ÷ marketing cost
+
+Google describes it in the same way: net profit compared with costs.
 
 ## An example
 
@@ -33,7 +38,7 @@ If you only compare turnover with ad cost, you get 4.4 and everybody is happy. T
 ## Three mistakes
 
 1. **Turnover instead of profit.** See above
-2. **Counting a sale twice.** Google and Facebook both claim it. Check against your bank account
+2. **Counting a sale twice.** Google and Facebook can both claim it. Check against your bank account
 3. **Counting your own customers.** Ads on your own name catch people who already wanted you
 
 ## What about SEO?

@@ -3,6 +3,7 @@ status: live
 topic: website
 title: Core Web Vitals: Fix a Slow Site Step by Step
 description: Core Web Vitals in plain English: what LCP, INP and CLS mean, the limits Google uses and the fixes that help most on Shopify and WordPress.
+reviewed: 2027-01-01
 h1: Core Web Vitals: how to fix a slow site
 crumb: Core Web Vitals
 sources:

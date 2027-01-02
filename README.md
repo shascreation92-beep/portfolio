@@ -65,7 +65,7 @@ The other tools run in the browser and send nothing. Calculators are in `lib/cal
 
 ## Guides, industry pages and country pages
 
-Each one is a text file in `content/en/texts/`. Copy an existing file to add a page. The lines at the top set the title, description, sources and related pages. `status: draft` shows the page in the preview only. Change it to `status: live` to put it on the live site, and every list and link follows. `needs` says what a draft is waiting for.
+Each one is a text file in `content/en/texts/`. Copy an existing file to add a page. The lines at the top set the title, description, sources and related pages. `status: draft` shows the page in the preview only. Change it to `status: live` to put it on the live site, and every list and link follows. `needs` says what a draft is waiting for. `reviewed` is the day the founder read the full text. It puts "Reviewed by" and the name from `config/facts.ts` on the page. When you change what a guide says, remove that line until the founder has read it again, and set `checked` to the day you checked the facts.
 
 An industry page has an empty `result` list at the top. The preview shows it as a sample, and the live site shows nothing. To publish a real result, fill in all six lines and write `permission: yes` once the client has agreed in writing. Then change the sentences that say there is no result to show. The build stops on a half-filled result, a placeholder or a missing permission.
 

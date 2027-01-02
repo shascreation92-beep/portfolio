@@ -3,7 +3,11 @@ status: live
 topic: website
 title: Landing Page Checklist: 15 Checks Before Ads
 description: Fifteen checks for a landing page before you pay for visitors: message, form, trust, speed and tracking. With an example of a good first screen.
+checked: 2027-01-02
 h1: Landing page checklist
+sources:
+- How the thresholds were defined, web.dev | https://web.dev/articles/defining-core-web-vitals-thresholds
+- Block a page with noindex, Google Search Central | https://developers.google.com/search/docs/crawling-indexing/block-indexing
 related:
 - /services/ecommerce-cro/
 - /tools/google-ads-budget-calculator/
@@ -37,7 +41,7 @@ An example: "Boiler repair in Leeds, same day if you call before noon. $95 for t
 
 ## Behind the page
 
-14. Main content appears within 2.5 seconds on a phone
+14. Main content appears within 2.5 seconds on a phone, which is Google's limit for good
 15. A test lead reaches your inbox, your CRM and your ad account
 
 ## After launch

@@ -3,6 +3,7 @@ status: live
 topic: leads
 title: Cold Email Deliverability: Stay Out of Spam
 description: Why cold emails land in spam and what Google asks of senders: SPF, DKIM, DMARC, low complaints and slow growth. With the US legal basics.
+reviewed: 2027-01-01
 h1: Cold email deliverability
 sources:
 - Email sender guidelines, Google | https://support.google.com/a/answer/81126

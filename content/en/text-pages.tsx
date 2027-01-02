@@ -1,3 +1,4 @@
+import { Claim } from "@/components/gates";
 import type { IconName } from "@/components/Icon";
 import { Markdown } from "@/components/Markdown";
 import { isFormId } from "@/lib/forms";
@@ -58,7 +59,7 @@ function toPage(text: TextPage): Page {
     answer: <Markdown source={text.intro} />,
     form: text.form,
     needs: text.needs,
-    article: text.sources.length > 0 || text.kind === "guides" ? { checked: text.checked, sources: text.sources } : undefined,
+    article: text.sources.length > 0 || text.kind === "guides" ? { checked: text.checked, reviewed: text.reviewed, sources: text.sources } : undefined,
     blocks: [...blocks, { kind: "related", heading: text.kind === "guides" ? "Read next" : "Useful next", paths: related(text) }],
   };
 }
@@ -127,7 +128,7 @@ export const guidesHub: Page = {
   path: "/guides/",
   lang: "en",
   title: "SEO, Ads, CRM and Shopify Guides - Nexven SEO",
-  description: "Plain English guides about costs, choosing an agency, SEO, AI search, ads, CRMs and Shopify. Each one starts with the answer and lists its sources.",
+  description: "Plain English guides about costs, choosing an agency, SEO, AI search, ads, CRMs and Shopify. Each one starts with the answer and links to its sources.",
   h1: "Guides",
   crumb: "Guides",
   answer: <p>Short, plain guides for store owners, local firms and agencies. Each one starts with the answer and says when the facts were checked.</p>,
@@ -135,10 +136,24 @@ export const guidesHub: Page = {
     { kind: "directory", heading: "Find a guide", intro: "Pick a subject, or type what you want to know.", filter: "Search the guides", cards: { unit: ["guide", "guides"], extra: toolsCard }, groups },
     {
       kind: "prose",
-      heading: "How we write them",
+      heading: "How we make our guides",
+      id: "how",
       body: (
         <>
-          <p>We link to the official source where there is one. If we have not tested something, the guide says so.</p>
+          <ul>
+            <li>The answer comes first, and the details follow.</li>
+            <li>Rules, prices and survey numbers link to their source. A guide without sources is our own advice, and it says so.</li>
+            <li>Numbers in our examples show how a sum works. They are invented and are not client results.</li>
+            <li>If we have not tested something, we say so.</li>
+            <li>The date shows when we last checked the facts.</li>
+            <li>&ldquo;Reviewed by&rdquo; means that the named person read the full text.</li>
+          </ul>
+          <Claim id="guidesDraftedWithAi">
+            <p>We use AI tools to help with research and first drafts. A person reads each guide before it goes live.</p>
+          </Claim>
+          <p>
+            Did you find a mistake? <a href="/contact/">Tell us</a>, and we correct the page and its date.
+          </p>
           <p>
             Have a question we should answer? <a href="/contact/">Send it to us</a>. Want to do it yourself? Try the <a href="/tools/">free tools</a>.
           </p>

@@ -3,6 +3,7 @@ status: live
 topic: cost
 title: Shopify SEO Cost: Published Prices for 2027
 description: What Shopify SEO costs by month, hour and project, from Shopify's own guide and a survey of 250 stores, and what each budget can really buy.
+reviewed: 2027-01-01
 h1: How much does Shopify SEO cost?
 sources:
 - How much does SEO cost, Shopify, December 2025 | https://www.shopify.com/blog/how-much-does-seo-cost
