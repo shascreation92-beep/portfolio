@@ -99,10 +99,16 @@ export function BlockView({ block }: { block: Block }) {
                 <li key={brand.name}>
                   <strong>{brand.name}</strong>
                   <span>{brand.trade}</span>
+                  <ul>
+                    {brand.work.map((job) => (
+                      <li key={job.label}>{job.path ? <a href={job.path}>{job.label}</a> : job.label}</li>
+                    ))}
+                  </ul>
+                  {!brand.confirmed && brand.open && <Pending what={brand.open} />}
                 </li>
               ))}
             </ul>
-            {waiting > 0 && <Pending what={`your work for each brand, and that we may name it (${waiting} open)`} />}
+            {waiting > 0 && <Pending what={`direct or through another company, and that we may name the brand (${waiting} open)`} />}
           </div>
         </section>
       );

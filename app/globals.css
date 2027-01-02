@@ -2655,7 +2655,7 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
   list-style: none;
 }
 
-.body .brands li {
+.body .brands > li {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2677,4 +2677,16 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
 .brands span {
   color: var(--soft);
   font-size: 0.92rem;
+}
+
+.body .brands ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body .brands ul li {
+  margin: 0;
+  padding-block: 4px;
+  font-size: 0.95rem;
 }

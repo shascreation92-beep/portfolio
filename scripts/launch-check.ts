@@ -29,7 +29,7 @@ need(business.city, "city");
 need(business.registeredName, "registered business name");
 need(business.privacyAndTermsReviewed, "legal review of the privacy policy and terms");
 need(business.socialProfiles.length, "real social profile links");
-for (const brand of brands) need(brand.confirmed, `${brand.name}: what the work was, and permission to name the company`);
+for (const brand of brands) need(brand.confirmed, `${brand.name}: direct or through another company, and permission to name it`);
 need(team.length, "team members who agreed to be shown");
 for (const service of Object.values(services)) {
   block(service.deliverable, `${service.name}: confirm you can deliver the scope and timeline on the page`);

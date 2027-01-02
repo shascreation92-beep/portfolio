@@ -52,15 +52,42 @@ export const business: Business = {
 export const team: { name: string; role: string; photo?: string; linkedin?: string }[] = [];
 
 /**
- * Companies Faizan says he has worked with. The name is written the way the company writes it.
- * Set confirmed to true once he has said what the work was and that the company may be named.
+ * Companies Faizan worked with, and the work, from his message of 2 January 2027.
+ * The name is written the way the company writes it. No results or dates, because he gave none.
+ * Set confirmed to true once he has said whether the job was direct or through another company,
+ * and that the company may be named. `open` is one more question to settle before that.
  */
-export const brands: { name: string; trade: string; confirmed: boolean }[] = [
-  { name: "Arhaus", trade: "Furniture", confirmed: false },
-  { name: "LINLEY", trade: "Furniture", confirmed: false },
-  { name: "NY Roofing", trade: "Roofing, Brooklyn", confirmed: false },
-  { name: "Rivera Construction LLC", trade: "Roofing, Washington State", confirmed: false },
-  { name: "Signature Nails", trade: "Nail salon, Texas", confirmed: false },
+export const brands: { name: string; trade: string; work: { label: string; path?: string }[]; open?: string; confirmed: boolean }[] = [
+  { name: "Arhaus", trade: "Furniture", work: [{ label: "Website updates" }], confirmed: false },
+  { name: "LINLEY", trade: "Furniture", work: [{ label: "Meta ads", path: "/services/facebook-instagram-ads/" }], confirmed: false },
+  {
+    name: "NY Roofing",
+    trade: "Roofing, Brooklyn",
+    work: [
+      { label: "Website build", path: "/services/web-development/" },
+      { label: "Local SEO", path: "/services/local-seo/" },
+    ],
+    confirmed: false,
+  },
+  {
+    name: "Rivera Construction LLC",
+    trade: "Roofing, Washington State",
+    work: [
+      { label: "Google Business Profile", path: "/services/google-business-profile-optimization/" },
+      { label: "Google Ads", path: "/services/google-ads-management/" },
+    ],
+    confirmed: false,
+  },
+  {
+    name: "Signature Nails",
+    trade: "Nail salon, Texas",
+    work: [
+      { label: "Website build", path: "/services/web-development/" },
+      { label: "Local SEO", path: "/services/local-seo/" },
+    ],
+    open: "the site footer says “Designed by ZOTA”, so what was your part?",
+    confirmed: false,
+  },
 ];
 
 interface Service {
