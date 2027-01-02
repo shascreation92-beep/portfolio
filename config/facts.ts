@@ -51,6 +51,18 @@ export const business: Business = {
 /** Only people who agreed to be shown. */
 export const team: { name: string; role: string; photo?: string; linkedin?: string }[] = [];
 
+/**
+ * Companies Faizan says he has worked with. The name is written the way the company writes it.
+ * Set confirmed to true once he has said what the work was and that the company may be named.
+ */
+export const brands: { name: string; trade: string; confirmed: boolean }[] = [
+  { name: "Arhaus", trade: "Furniture", confirmed: false },
+  { name: "LINLEY", trade: "Furniture", confirmed: false },
+  { name: "NY Roofing", trade: "Roofing, Brooklyn", confirmed: false },
+  { name: "Rivera Construction LLC", trade: "Roofing, Washington State", confirmed: false },
+  { name: "Signature Nails", trade: "Nail salon, Texas", confirmed: false },
+];
+
 interface Service {
   name: string;
   /** True once Faizan confirms the team can deliver this page's scope and timeline today. */

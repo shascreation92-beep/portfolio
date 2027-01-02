@@ -2644,3 +2644,37 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
 .result-card.sample dl {
   margin-top: 18px;
 }
+
+/* Company names in plain text. No logos. */
+.body .brands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 22px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body .brands li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--line);
+}
+
+.body .brands li::before {
+  content: none;
+}
+
+.brands strong {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.brands span {
+  color: var(--soft);
+  font-size: 0.92rem;
+}

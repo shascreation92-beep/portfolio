@@ -47,6 +47,8 @@ export type Block =
       intro?: string;
       items: { title: string; text: string; icon: IconName; id?: string; path?: string; points?: string[]; tools?: string[] }[];
     }
+  /** Names from config/facts.ts. The live site shows confirmed ones only. */
+  | { kind: "brands"; heading: string }
   | { kind: "table"; heading: string; intro?: ReactNode; head: string[]; rows: ReactNode[][]; after?: ReactNode }
   | { kind: "scope"; heading: string; included: Gated[]; excluded: string[] }
   /** A short price list, with the remaining services as plain links under it. */

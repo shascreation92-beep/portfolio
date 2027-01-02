@@ -97,11 +97,12 @@ export const work: Page = {
   answer: (
     <p>
       Nexven SEO case studies go here once a client agrees in writing and the numbers can be checked. We would rather show you a short page than fill it with
-      logos and claims you cannot verify.
+      claims you cannot verify.
     </p>
   ),
   form: "call",
   blocks: [
+    { kind: "brands", heading: "Brands we’ve worked with" },
     { kind: "proof", heading: "Client case studies", samples: ["case-1", "case-2", "logos", "numbers"] },
     {
       kind: "prose",

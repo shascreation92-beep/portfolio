@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { claimLabels, claims, answerLabels, answers, services } from "@/config/facts";
+import { answerLabels, answers, brands, claimLabels, claims, services } from "@/config/facts";
 import { isPreview } from "@/config/site";
 import { catalog, extras, type ExtraId } from "@/content/en/catalog";
 import type { Block, Gated, Question } from "@/content/types";
@@ -83,6 +83,30 @@ export function BlockView({ block }: { block: Block }) {
           <div className="body">{block.body}</div>
         </section>
       );
+
+    case "brands": {
+      const shown = brands.filter((brand) => brand.confirmed || isPreview);
+      if (shown.length === 0) return null;
+      const waiting = shown.filter((brand) => !brand.confirmed).length;
+      return (
+        <section className="block brands-block">
+          <h2>
+            <GradientText text={block.heading} />
+          </h2>
+          <div className="body">
+            <ul className="brands">
+              {shown.map((brand) => (
+                <li key={brand.name}>
+                  <strong>{brand.name}</strong>
+                  <span>{brand.trade}</span>
+                </li>
+              ))}
+            </ul>
+            {waiting > 0 && <Pending what={`your work for each brand, and that we may name it (${waiting} open)`} />}
+          </div>
+        </section>
+      );
+    }
 
     case "links":
       return (
