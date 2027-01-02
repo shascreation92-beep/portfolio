@@ -2,7 +2,7 @@
 
 export type Inline = string | { bold: Inline[] } | { link: string; text: string };
 
-export type Node =
+type Node =
   | { kind: "p"; text: Inline[] }
   | { kind: "h3"; text: Inline[] }
   | { kind: "ul" | "ol"; items: Inline[][] }

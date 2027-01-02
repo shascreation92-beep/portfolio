@@ -91,3 +91,10 @@ test("follows the robots.txt rules of Google", () => {
   assert.equal(isBlockedByRobots("User-agent: *\nDisallow: /*.pdf$", "/file.pdf?x"), false);
   assert.equal(isBlockedByRobots("User-agent: *\nDisallow: /a$", "/a/b"), false);
 });
+
+test("a hostile robots.txt cannot keep the server busy", async () => {
+  const started = performance.now();
+  assert.equal(isBlockedByRobots(`${"\n".repeat(400_000)}user-agent: *\ndisallow:${" ".repeat(50_000)}/bad`, "/bad"), true);
+  assert.equal(isBlockedByRobots(`user-agent: *\ndisallow: ${"*a".repeat(20_000)}$`, `/${"a".repeat(300)}`), false);
+  assert.ok(performance.now() - started < 1000);
+});

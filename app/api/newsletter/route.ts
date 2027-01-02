@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!isEmail(email)) return reply(request, 422, ui.form.errors.email, { fields: { email: "email" } });
 
   try {
-    // The same answer for a new and a known address, so nobody can test who is on the list.
+    // The same answer for a new and a known address, so the page does not say who is on the list.
     if (!(await isSubscribed(email))) {
       const receivedAt = new Date().toISOString();
       await emailOwner({ subject: "New guide subscriber", text: `email: ${email}\nreceivedAt: ${receivedAt}`, replyTo: email });

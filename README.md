@@ -14,7 +14,18 @@ npm run build          # production build
 npm start              # serve the last build
 ```
 
-Before each pull request: `npm test && npm run typecheck && npm run lint && npm run build`.
+## Tests
+
+GitHub runs all of these on every pull request and every push to `main` (`.github/workflows/check.yml`). A red mark means something broke: do not merge.
+
+```
+npm run lint && npm run typecheck && npm test   # code and rules, a few seconds
+npm run build && npm run test:site              # the finished site in a real browser
+```
+
+`test:site` starts the production build with a stand-in mail server and CRM, so no message leaves the computer. It sends every form, tries to break in to the forms and saved leads, opens every page on a phone-sized screen, runs the accessibility check, and uses the menu, filters, calculators and forms like a visitor. The first time, run `npx playwright install chromium`, or set `CHROME_PATH` to a Chrome you already have.
+
+When you add or remove a page on purpose, run `npm run build && npm run test:addresses` and commit `tests/site/addresses.txt`. Never change a test only to make it pass.
 
 ## Preview and production
 
@@ -37,6 +48,7 @@ In production, samples and unconfirmed facts are left out. The build fails if on
 | Services added after launch, the menu and the "What is going wrong?" links | `content/en/catalog.ts` |
 | Sample content | `content/samples.ts` |
 | Form fields and rules | `lib/forms.ts` |
+| Security headers | `next.config.ts` |
 
 ## Put a draft service live
 

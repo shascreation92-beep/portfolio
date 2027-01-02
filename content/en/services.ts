@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/Icon";
 
-export interface ServiceCard {
+interface ServiceCard {
   id: string;
   icon: IconName;
   title: string;

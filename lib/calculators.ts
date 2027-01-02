@@ -27,7 +27,7 @@ function calculator(id: string, fields: ToolField[], sum: (n: Record<string, num
   };
 }
 
-export const seoRoi = calculator(
+const seoRoi = calculator(
   "seo-roi",
   [
     number("cost", "SEO cost per month", "1500"),
@@ -59,7 +59,7 @@ export const seoRoi = calculator(
   },
 );
 
-export const ppcRoi = calculator(
+const ppcRoi = calculator(
   "ppc-roi",
   [
     number("spend", "Ad spend per month", "3000"),
@@ -88,7 +88,7 @@ export const ppcRoi = calculator(
   },
 );
 
-export const adsBudget = calculator(
+const adsBudget = calculator(
   "google-ads-budget",
   [
     number("customers", "New customers you want per month", "10"),
@@ -120,7 +120,7 @@ export const adsBudget = calculator(
   },
 );
 
-export const automationRoi = calculator(
+const automationRoi = calculator(
   "ai-automation-roi",
   [
     number("minutes", "Minutes the task takes", "12"),
@@ -147,7 +147,7 @@ export const automationRoi = calculator(
   },
 );
 
-export const websiteCost = calculator(
+const websiteCost = calculator(
   "website-cost",
   [
     number("templates", "Different page layouts", "5", "Home, service, article, contact and so on."),
@@ -173,7 +173,7 @@ export const websiteCost = calculator(
   },
 );
 
-export const seoCost = calculator(
+const seoCost = calculator(
   "seo-cost",
   [
     number("fix", "Pages to improve per month", "4"),

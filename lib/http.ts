@@ -1,6 +1,21 @@
-import { tooManySends } from "./rate-limit";
+import { tooManySends } from "./rate-limit.ts";
 
 const maximumBody = 20_000;
+
+/** The body as text, or null once it is too long. It stops reading there, so a huge upload cannot fill the memory. */
+async function readBody(request: Request) {
+  if (Number(request.headers.get("content-length") ?? 0) > maximumBody) return null;
+  if (!request.body) return "";
+  const decoder = new TextDecoder();
+  let text = "";
+  let size = 0;
+  for await (const chunk of request.body as unknown as AsyncIterable<Uint8Array>) {
+    size += chunk.length;
+    if (size > maximumBody) return null;
+    text += decoder.decode(chunk, { stream: true });
+  }
+  return text + decoder.decode();
+}
 
 /** Reads a form post. Returns a status code when the request should be refused. Each limit name is counted on its own. */
 export async function readForm(request: Request, limit = "send"): Promise<URLSearchParams | 403 | 413 | 415 | 429> {
@@ -16,12 +31,11 @@ export async function readForm(request: Request, limit = "send"): Promise<URLSea
     if (originHost !== host) return 403;
   }
   if (!request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) return 415;
-  if (Number(request.headers.get("content-length") ?? 0) > maximumBody) return 413;
-  const body = await request.text();
-  if (body.length > maximumBody) return 413;
   // The whole chain, because the host may put more than one proxy in front and the last entry would then be the same for everybody.
   const address = request.headers.get("x-forwarded-for") || "unknown";
   if (tooManySends(`${limit} ${address}`)) return 429;
+  const body = await readBody(request);
+  if (body === null) return 413;
   return new URLSearchParams(body);
 }
 

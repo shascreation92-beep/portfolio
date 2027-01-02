@@ -9,7 +9,7 @@ import { isVisiblePath } from "@/lib/visible";
  * start with /<code>/, and add it here. Routes, sitemap, hreflang and <html lang> follow from it.
  * Publish only text that a native speaker has checked.
  */
-export const locales: Record<string, Locale> = { en };
+const locales: Record<string, Locale> = { en };
 
 export const pages: Page[] = Object.values(locales).flatMap((locale) => locale.pages).filter((page) => isVisiblePath(page.path));
 

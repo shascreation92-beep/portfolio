@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/Icon";
 import type { DirectoryCards, Page } from "../types";
 
-export const leadCalculator: Page = {
+const leadCalculator: Page = {
   path: "/tools/lead-generation-roi-calculator/",
   parent: "/tools/",
   lang: "en",
@@ -75,7 +75,7 @@ export const leadCalculator: Page = {
   ],
 };
 
-export const seoChecker: Page = {
+const seoChecker: Page = {
   path: "/tools/seo-checker/",
   parent: "/tools/",
   lang: "en",
@@ -139,7 +139,7 @@ export const seoChecker: Page = {
   ],
 };
 
-export const profileCheck: Page = {
+const profileCheck: Page = {
   path: "/tools/google-business-profile-audit/",
   parent: "/tools/",
   lang: "en",

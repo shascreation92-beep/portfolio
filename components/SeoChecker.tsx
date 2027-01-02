@@ -1,60 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Ui } from "@/content/en/ui";
 import type { Level, Report } from "@/lib/seo-check";
-
-interface Answer {
-  message: string;
-  report?: Report;
-}
+import { CheckerForm, useChecker } from "./useChecker";
 
 const levels: Level[] = ["fix", "look", "fine"];
 
 export function SeoChecker({ text }: { text: Ui["checker"] }) {
-  const [busy, setBusy] = useState(false);
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const result = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (answer?.report) result.current?.focus();
-  }, [answer]);
-
-  async function check(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    const body = new URLSearchParams({ url: String(new FormData(event.currentTarget).get("url") ?? "") });
-    setBusy(true);
-    setAnswer(null);
-    let next: Answer;
-    try {
-      const response = await fetch("/api/seo-check/", { method: "POST", headers: { accept: "application/json" }, body, signal: AbortSignal.timeout(30_000) });
-      next = (await response.json()) as Answer;
-    } catch {
-      next = { message: text.problems.unreachable };
-    }
-    setBusy(false);
-    setAnswer(next);
-  }
-
-  const report = answer?.report;
+  const { busy, check, result, report, message } = useChecker<Report>("/api/seo-check/", 30, text.problems.unreachable);
   return (
     <div className="checker">
-      <form className="checker-form" onSubmit={check} noValidate>
-        <div className="field">
-          <label htmlFor="checker-url">{text.label}</label>
-          <input id="checker-url" name="url" type="text" inputMode="url" autoComplete="url" maxLength={300} required placeholder={text.placeholder} />
-        </div>
-        <button type="submit" className="button" aria-disabled={busy}>
-          {busy ? text.checking : text.button}
-        </button>
-        <p className="form-status" role="alert">
-          {!report && answer?.message}
-        </p>
+      <CheckerForm id="checker-url" label={text.label} placeholder={text.placeholder} button={text.button} busyButton={text.checking} busy={busy} message={message} onSubmit={check}>
         <noscript>
           <p>{text.needsScript}</p>
         </noscript>
-      </form>
+      </CheckerForm>
       {report && (
         <div className="checker-report" ref={result} tabIndex={-1}>
           <h3>{text.resultFor}</h3>

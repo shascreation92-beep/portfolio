@@ -48,7 +48,8 @@ export async function deleteOldLeads(now = new Date()): Promise<string[]> {
 export async function isSubscribed(email: string) {
   try {
     const text = await readFile(path.join(directory(), "subscribers.jsonl"), "utf8");
-    return text.split("\n").some((line) => line && JSON.parse(line).email === email && JSON.parse(line).type === "active");
+    // Compared as text, so one damaged line cannot stop every new sign-up.
+    return text.split("\n").some((line) => line.includes(`"email":${JSON.stringify(email)}`) && line.includes('"type":"active"'));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
     throw error;

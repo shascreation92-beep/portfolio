@@ -25,7 +25,7 @@ export function isPublicAddress(address: string) {
   return version === 6 && publicV6.check(address, "ipv6") && !blocked.check(address, "ipv6");
 }
 
-export type FetchProblem = "address" | "private" | "timeout" | "redirects" | "unreachable";
+type FetchProblem = "address" | "private" | "timeout" | "redirects" | "unreachable";
 
 export class FetchError extends Error {
   readonly problem: FetchProblem;

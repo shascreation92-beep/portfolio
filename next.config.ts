@@ -1,11 +1,28 @@
 import type { NextConfig } from "next";
+import { analyticsId } from "./config/analytics";
 import { site } from "./config/site";
+
+// Scripts, pictures and data come from this site only. Google joins the list when an analytics ID is set.
+// Next.js writes small scripts into each static page, which is why inline scripts stay allowed.
+const google = analyticsId ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}${google}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob:${google}`,
+  `connect-src 'self'${google}`,
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
 

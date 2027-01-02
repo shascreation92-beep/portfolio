@@ -30,7 +30,7 @@ function clean(value: unknown): unknown {
 
 const kind = (...is: string[]) => ({ only: { field: "type", is } });
 
-export const schemaGenerator: ToolSpec = {
+const schemaGenerator: ToolSpec = {
   id: "schema",
   fields: [
     field("type", "What is on the page?", "select", "LocalBusiness", {
@@ -101,7 +101,7 @@ export const schemaGenerator: ToolSpec = {
   },
 };
 
-export const metaGenerator: ToolSpec = {
+const metaGenerator: ToolSpec = {
   id: "meta-tags",
   fields: [
     field("title", "Page title", "text", "Emergency Plumber in Austin - Example Plumbing"),
@@ -143,7 +143,7 @@ export const metaGenerator: ToolSpec = {
 const aiSearchBots = ["OAI-SearchBot", "PerplexityBot"];
 const aiTrainingBots = ["GPTBot", "Google-Extended", "CCBot"];
 
-export const robotsGenerator: ToolSpec = {
+const robotsGenerator: ToolSpec = {
   id: "robots",
   fields: [
     field("platform", "What does the site run on?", "select", "other", {
@@ -179,7 +179,7 @@ export const robotsGenerator: ToolSpec = {
 
 const maxAddresses = 50_000;
 
-export const sitemapGenerator: ToolSpec = {
+const sitemapGenerator: ToolSpec = {
   id: "sitemap",
   fields: [
     field("urls", "Page addresses, one per line", "textarea", "https://example.com/\nhttps://example.com/services/\nhttps://example.com/contact/"),

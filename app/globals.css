@@ -1,3 +1,44 @@
+/* System fonts scaled to the width of Syne and Inter, so nothing moves when the real fonts arrive. */
+@font-face {
+  font-family: "Body stand-in";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 100 599;
+  size-adjust: 107.77%;
+  ascent-override: 89.89%;
+  descent-override: 22.38%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Body stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 600 900;
+  size-adjust: 101.49%;
+  ascent-override: 95.45%;
+  descent-override: 23.77%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Heading stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 400 700;
+  size-adjust: 115.32%;
+  ascent-override: 80.21%;
+  descent-override: 23.85%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Heading stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 800;
+  size-adjust: 165.36%;
+  ascent-override: 55.94%;
+  descent-override: 16.63%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ground: #07080c;
   --surface: #0f1118;
@@ -31,7 +72,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 17px/1.65 var(--font-body), system-ui, sans-serif;
+  font: 17px/1.65 var(--font-body), "Body stand-in", system-ui, sans-serif;
   letter-spacing: -0.005em;
   overflow-wrap: break-word;
   overflow-x: clip;
@@ -47,7 +88,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -799,7 +840,7 @@ a:hover {
   padding: 0;
   list-style: none;
   color: #c9cdd7;
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-weight: 700;
 }
 
@@ -1433,7 +1474,7 @@ ul.body {
 }
 
 .quote-price {
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
   font-weight: 700;
   line-height: 1.25;
@@ -2006,7 +2047,7 @@ td .price {
   display: block;
   height: 0.8em;
   color: #12151e;
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-size: min(9.6vw, 9.5rem);
   white-space: nowrap;
   font-weight: 800;
@@ -2549,7 +2590,7 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
 .body .topic-name {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -2669,7 +2710,7 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
 }
 
 .brands strong {
-  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading), "Heading stand-in", sans-serif;
   font-size: 1.1rem;
   line-height: 1.3;
 }

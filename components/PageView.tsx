@@ -23,7 +23,7 @@ function WhatsApp({ label }: { label: string }) {
   );
 }
 
-export function crumbs(page: Page): Page[] {
+function crumbs(page: Page): Page[] {
   if (page.path === "/") return [];
   const home = pageAt("/")!;
   const parent = page.parent ? pageAt(page.parent) : undefined;

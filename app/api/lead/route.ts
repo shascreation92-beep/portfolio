@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { after } from "next/server";
 import { ui } from "@/content/en/ui";
 import { isFormId } from "@/lib/forms";
 import { readForm, reply } from "@/lib/http";
@@ -43,27 +44,31 @@ export async function POST(request: Request) {
     return reply(request, 503, text.failed);
   }
 
-  const [email, crm] = await Promise.allSettled([
-    emailOwner({
-      subject: `New ${form} request${service ? `, ${service},` : ""} from ${checked.values.name}`,
-      replyTo: checked.values.email,
-      text: Object.entries(lead)
-        .map(([key, value]) => `${key}: ${value}`)
-        .join("\n"),
-    }),
-    sendToCrm(lead),
-  ]);
-  if (email.status === "rejected") console.error("Lead saved, email failed", { id, error: email.reason });
-  if (crm.status === "rejected") console.error("Lead saved, CRM failed", { id, error: crm.reason });
+  const crmSent = sendToCrm(lead).catch((error) => {
+    console.error("Lead saved, CRM failed", { id, error });
+    return "failed";
+  });
+  const emailSent = await emailOwner({
+    subject: `New ${form} request${service ? `, ${service},` : ""} from ${checked.values.name}`,
+    replyTo: checked.values.email,
+    text: Object.entries(lead)
+      .map(([key, value]) => `${key}: ${value}`)
+      .join("\n"),
+  }).then(
+    () => true,
+    (error) => {
+      console.error("Lead saved, email failed", { id, error });
+      return false;
+    },
+  );
 
-  await saveRecord("leads", {
-    type: "delivery",
-    id,
-    email: email.status === "fulfilled" ? "sent" : "failed",
-    crm: crm.status === "fulfilled" ? crm.value : "failed",
-  }).catch((error) => console.error("Delivery status not saved", { id, error }));
+  // The answer does not depend on the CRM, so a slow one must not keep the visitor waiting.
+  after(async () => {
+    const status = { type: "delivery", id, email: emailSent ? "sent" : "failed", crm: await crmSent };
+    await saveRecord("leads", status).catch((error) => console.error("Delivery status not saved", { id, error }));
+  });
 
   // Without the email nobody knows about the lead, so the visitor must not be told it arrived.
-  if (email.status === "rejected") return reply(request, 502, text.failed);
+  if (!emailSent) return reply(request, 502, text.failed);
   return reply(request, 200, text.sent);
 }

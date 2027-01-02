@@ -5,7 +5,7 @@ const symbols: Record<Currency, string> = { usd: "$", gbp: "£" };
 
 export const priceIsVisible = (id: ServiceId) => isPreview || services[id].priceConfirmed;
 
-export function amount(id: ServiceId, currency: Currency) {
+function amount(id: ServiceId, currency: Currency) {
   return `${symbols[currency]}${services[id][currency].toLocaleString("en-US")}`;
 }
 

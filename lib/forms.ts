@@ -64,7 +64,7 @@ export const addedServiceIds = [
 
 export type AddedServiceId = (typeof addedServiceIds)[number];
 
-export const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "ads", "web", "content", "assistants", "calling", ...addedServiceIds, "not-sure"] as const;
+const planOptions = ["shopify-seo", "white-label", "audit", "ai-search", "product-upload", "ads", "web", "content", "assistants", "calling", ...addedServiceIds, "not-sure"] as const;
 
 export const forms = {
   "site-review": [name, email, url, optionalMessage],

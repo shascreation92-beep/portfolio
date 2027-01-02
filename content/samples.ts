@@ -2,7 +2,7 @@
  * Placeholders from the "Sample Content" sheet. They show in the preview with a "Sample" label.
  * SampleBlock throws in production, so a sample can never be built into the live site.
  */
-export interface Sample {
+interface Sample {
   isSample: true;
   kind: "review" | "case" | "logos" | "numbers" | "person" | "report";
   text: string;

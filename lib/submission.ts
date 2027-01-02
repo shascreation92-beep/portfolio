@@ -1,8 +1,8 @@
 import { forms, isEmail, normaliseUrl, startedField, trapField, type FieldRule, type FormId } from "./forms.ts";
 
-export type FieldError = "required" | "email" | "url" | "too-long" | "choice";
+type FieldError = "required" | "email" | "url" | "too-long" | "choice";
 
-export type Checked =
+type Checked =
   | { ok: true; values: Record<string, string> }
   | { ok: false; reason: "spam" }
   | { ok: false; reason: "consent" }

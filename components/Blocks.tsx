@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { answerLabels, answers, brands, claimLabels, claims, services } from "@/config/facts";
 import { isPreview } from "@/config/site";
 import { catalog, extras, type ExtraId } from "@/content/en/catalog";
@@ -39,6 +39,17 @@ const resolveAnswer = ({ a, claim }: Question) => resolve(typeof a === "string" 
 /** Production leaves out everything that still waits for an answer. */
 const canShow = (item: Resolved) => isPreview || !item.pending;
 
+function Section({ className, id, heading, children }: { className: string; id?: string; heading: string; children: ReactNode }) {
+  return (
+    <section className={`block ${className}`} id={id}>
+      <h2>
+        <GradientText text={heading} />
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 function GatedList({ items, className }: { items: Gated[]; className: string }) {
   return (
     <ul className={className}>
@@ -76,12 +87,9 @@ export function BlockView({ block }: { block: Block }) {
     case "prose":
       if (block.ready === false && !isPreview) return null;
       return (
-        <section className="block prose" id={block.id}>
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="prose" id={block.id} heading={block.heading}>
           <div className="body">{block.body}</div>
-        </section>
+        </Section>
       );
 
     case "brands": {
@@ -89,10 +97,7 @@ export function BlockView({ block }: { block: Block }) {
       if (shown.length === 0) return null;
       const waiting = shown.filter((brand) => !brand.confirmed).length;
       return (
-        <section className="block brands-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="brands-block" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <ul className="brands">
@@ -110,16 +115,13 @@ export function BlockView({ block }: { block: Block }) {
             </ul>
             {waiting > 0 && <Pending what={`that we may name each brand (${waiting} open)`} />}
           </div>
-        </section>
+        </Section>
       );
     }
 
     case "links":
       return (
-        <section className="block links-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="links-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className={block.mosaic ? "cards mosaic" : "cards"}>
@@ -141,15 +143,12 @@ export function BlockView({ block }: { block: Block }) {
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       );
 
     case "cards":
       return (
-        <section className="block cards-block" id={block.id}>
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="cards-block" id={block.id} heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className="cards">
@@ -176,29 +175,23 @@ export function BlockView({ block }: { block: Block }) {
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       );
 
     case "table":
       return (
-        <section className="block table-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="table-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <Table head={block.head} rows={block.rows} />
             {block.after}
           </div>
-        </section>
+        </Section>
       );
 
     case "scope":
       return (
-        <section className="block scope-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="scope-block" heading={block.heading}>
           <div className="body scope">
             <div>
               <h3>{ui.included}</h3>
@@ -213,15 +206,12 @@ export function BlockView({ block }: { block: Block }) {
               </ul>
             </div>
           </div>
-        </section>
+        </Section>
       );
 
     case "steps":
       return (
-        <section className={block.picture ? "block steps-block with-picture" : "block steps-block"}>
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className={block.picture ? "steps-block with-picture" : "steps-block"} heading={block.heading}>
           {block.picture && <PagePicture path={block.picture} place="side" early={false} />}
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
@@ -239,15 +229,12 @@ export function BlockView({ block }: { block: Block }) {
                 ))}
             </ol>
           </div>
-        </section>
+        </Section>
       );
 
     case "jobs":
       return (
-        <section className="block jobs-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="jobs-block" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <ul className="jobs">
@@ -278,16 +265,13 @@ export function BlockView({ block }: { block: Block }) {
               </>
             )}
           </div>
-        </section>
+        </Section>
       );
 
     case "services": {
       const ids = shownServices(block.ids);
       return ids.length > 0 ? (
-        <section className="block cards-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="cards-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className="cards">
@@ -308,17 +292,14 @@ export function BlockView({ block }: { block: Block }) {
               })}
             </ul>
           </div>
-        </section>
+        </Section>
       ) : null;
     }
 
     case "extras": {
       const ids = block.ids.filter(canShowExtra);
       return ids.length > 0 ? (
-        <section className="block cards-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="cards-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className="cards">
@@ -329,16 +310,13 @@ export function BlockView({ block }: { block: Block }) {
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       ) : null;
     }
 
     case "problems":
       return (
-        <section className="block problems-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="problems-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <ul className="problems">
@@ -352,15 +330,12 @@ export function BlockView({ block }: { block: Block }) {
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       );
 
     case "quote":
       return (
-        <section className="block prices-block quote-block" id="prices">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="prices-block quote-block" id="prices" heading={block.heading}>
           <div className="body">
             <p className="quote-price">{confirmedPrice(block.id) ?? ui.getQuote}</p>
             <p>{block.dependsOn}</p>
@@ -384,54 +359,42 @@ export function BlockView({ block }: { block: Block }) {
               {ui.getQuote}
             </a>
           </div>
-        </section>
+        </Section>
       );
 
     case "directory":
       return (
-        <section className="block directory-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="directory-block" heading={block.heading}>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
             <Directory groups={block.groups} filter={block.filter} cards={block.cards} text={ui.directory} />
           </div>
-        </section>
+        </Section>
       );
 
     case "tool":
       return (
-        <section className="block calculator-block" id="tool">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="calculator-block" id="tool" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <ToolForm id={block.id} text={ui.toolForm} />
           </div>
-        </section>
+        </Section>
       );
 
     case "speed-checker":
       return (
-        <section className="block checker-block" id="checker">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="checker-block" id="checker" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <SpeedChecker text={ui.speed} label={ui.checker.label} placeholder={ui.checker.placeholder} />
           </div>
-        </section>
+        </Section>
       );
 
     case "downloads":
       return (
-        <section className="block jobs-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="jobs-block" heading={block.heading}>
           <ul className="body jobs downloads">
             {block.items.map((item) => (
               <li key={item.file}>
@@ -451,16 +414,13 @@ export function BlockView({ block }: { block: Block }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       );
 
     case "related": {
       const items = block.paths.filter((item) => isVisiblePath(item.path));
       return items.length > 0 ? (
-        <section className="block related-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="related-block" heading={block.heading}>
           <ul className="body tags also">
             {items.map((item) => (
               <li key={item.path}>
@@ -468,47 +428,38 @@ export function BlockView({ block }: { block: Block }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       ) : null;
     }
 
     case "calculator":
       return (
-        <section className="block calculator-block" id="calculator">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="calculator-block" id="calculator" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <LeadCalculator text={ui.calculator} />
           </div>
-        </section>
+        </Section>
       );
 
     case "seo-checker":
       return (
-        <section className="block checker-block" id="checker">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="checker-block" id="checker" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <SeoChecker text={ui.checker} />
           </div>
-        </section>
+        </Section>
       );
 
     case "self-check":
       return (
-        <section className="block checker-block" id="checker">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="checker-block" id="checker" heading={block.heading}>
           <div className="body">
             <p>{block.intro}</p>
             <SelfCheck items={block.items} text={ui.selfCheck} />
           </div>
-        </section>
+        </Section>
       );
 
     case "prices": {
@@ -516,10 +467,7 @@ export function BlockView({ block }: { block: Block }) {
       const both = block.currency === "both";
       const currency = block.currency === "gbp" ? "gbp" : "usd";
       return (
-        <section className="block prices-block" id="prices">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="prices-block" id="prices" heading={block.heading}>
           <div className="body">
             {visible.length > 0 ? (
               <>
@@ -540,36 +488,30 @@ export function BlockView({ block }: { block: Block }) {
             )}
             {block.after}
           </div>
-        </section>
+        </Section>
       );
     }
 
     case "proof":
       // There is no verified proof yet, so the live site has no proof section.
       return isPreview ? (
-        <section className="block proof-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="proof-block" heading={block.heading}>
           <div className="body samples">
             {block.samples.map((id) => (
               <SampleBlock key={id} id={id} />
             ))}
           </div>
-        </section>
+        </Section>
       ) : null;
 
     case "result":
       if (!block.result && !isPreview) return null;
       return (
-        <section className="block result-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="result-block" heading={block.heading}>
           <div className="body">
             <ResultCard result={block.result} />
           </div>
-        </section>
+        </Section>
       );
 
     case "faq": {
@@ -577,10 +519,7 @@ export function BlockView({ block }: { block: Block }) {
         .map((item) => ({ q: item.q, ...resolveAnswer(item) }))
         .filter(canShow);
       return items.length > 0 ? (
-        <section className="block faq-block">
-          <h2>
-            <GradientText text={block.heading} />
-          </h2>
+        <Section className="faq-block" heading={block.heading}>
           <div className="body faq">
             {items.map((item, index) => (
               <details key={item.q} open={index === 0}>
@@ -592,7 +531,7 @@ export function BlockView({ block }: { block: Block }) {
               </details>
             ))}
           </div>
-        </section>
+        </Section>
       ) : null;
     }
   }

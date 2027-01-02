@@ -14,7 +14,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:site": "playwright test --trace off",
+    "test:addresses": "node scripts/save-addresses.mjs"
   },
   "dependencies": {
     "@types/node": "^26.6.12",
@@ -29,6 +31,8 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3"
   }

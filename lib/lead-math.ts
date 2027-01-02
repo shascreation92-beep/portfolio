@@ -4,7 +4,7 @@ export const leadFields = ["adSpend", "fee", "leads", "closeRate", "profit"] as 
 export type LeadField = (typeof leadFields)[number];
 export type LeadInput = Record<LeadField, number>;
 
-export interface LeadResult {
+interface LeadResult {
   totalCost: number;
   customers: number;
   /** Null when there is nothing to divide by. */

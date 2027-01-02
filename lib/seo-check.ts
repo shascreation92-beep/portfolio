@@ -92,14 +92,20 @@ export function readPage(html: string): PageFacts {
   return facts;
 }
 
+/** The "name: value" lines of a robots.txt file. No regular expression on the whole line, because a stranger writes the file and could make one run for minutes. */
+function* robotsLines(robots: string) {
+  for (const raw of robots.split("\n")) {
+    const line = raw.split("#", 1)[0];
+    const colon = line.indexOf(":");
+    if (colon > 0) yield { field: line.slice(0, colon).trim().toLowerCase(), value: line.slice(colon + 1).trim() };
+  }
+}
+
 /** Follows Google's rules: the group for Googlebot, else the one for everybody. The longest match wins, and allow wins a tie. */
 export function isBlockedByRobots(robots: string, path: string) {
   const groups: { agents: string[]; rules: { allow: boolean; path: string }[] }[] = [];
   let lastWasAgent = false;
-  for (const line of robots.split(/\r?\n/)) {
-    const [, key, value] = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(line.replace(/#.*/, "")) ?? [];
-    if (!key) continue;
-    const field = key.toLowerCase();
+  for (const { field, value } of robotsLines(robots)) {
     if (field === "user-agent") {
       if (!lastWasAgent) groups.push({ agents: [], rules: [] });
       groups.at(-1)!.agents.push(value.toLowerCase());
@@ -144,7 +150,7 @@ const isValidJson = (text: string) => {
 const shorten = (text: string) => (text.length > 120 ? `${text.slice(0, 117)}...` : text);
 const isHtml = (page: Fetched) => /html/i.test(String(page.headers["content-type"] ?? "html"));
 
-export function judge(page: Fetched, robots: Fetched | null, sitemapFound: boolean | null): Finding[] {
+function judge(page: Fetched, robots: Fetched | null, sitemapFound: boolean | null): Finding[] {
   const url = new URL(page.url);
   const facts = readPage(page.body);
   const findings: Finding[] = [];
@@ -240,7 +246,7 @@ export async function checkSite(address: string, options: FetchOptions & { orHtt
   const optional = (url: string) => safeFetch(url, { ...options, signal, maxBytes: 500_000 }).catch(() => null);
 
   const robots = await optional(new URL("/robots.txt", page.url).href);
-  const listed = robots?.status === 200 ? /^\s*sitemap\s*:\s*(\S+)/im.exec(robots.body)?.[1] : undefined;
+  const listed = robots?.status === 200 ? [...robotsLines(robots.body)].find((line) => line.field === "sitemap" && line.value)?.value : undefined;
   let sitemapUrl = new URL("/sitemap.xml", page.url).href;
   if (listed && URL.canParse(listed, page.url)) sitemapUrl = new URL(listed, page.url).href;
   const sitemap = await optional(sitemapUrl);
