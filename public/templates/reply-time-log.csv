@@ -1,0 +1,2 @@
+﻿Lead came in (date and time),Source,First reply (date and time),Minutes to first reply,Channel of first reply,Talked to them? (yes or no),Became a customer? (yes or no),Reason if not
+2027-01-04 09:12,Website form,2027-01-04 09:19,"=ROUND((C2-A2)*1440,0)",Call,Yes,No,Price

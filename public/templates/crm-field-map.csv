@@ -1,0 +1,5 @@
+﻿Old field,Example value,New field,Type in the new CRM,Needed?,Clean up first,Who decides
+Full Name,Sam Example,"First name, Last name",Text,Yes,Split into two,Sales lead
+Lead Status,Hot!!,Stage,List,Yes,Agree on five stages,Sales lead
+Notes 2,,,,No,Leave behind,Owner
+Text consent,"Yes, 2026-05-02",Text consent and date,"Yes or no, and date",Yes,Keep the proof,Owner

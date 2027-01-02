@@ -1,0 +1,3 @@
+﻿Priority,Problem,Where (example address),How many pages,Why it matters,Fix,Who does it,Hours,Status
+1,Collection pages have noindex,https://example.com/collections/tables,14,Google cannot show them,Remove the tag in the theme,Developer,2,Open
+2,Same title on many products,https://example.com/products/a,60,Hard to tell apart in results,Write titles for the 20 best sellers first,Writer,5,Open

@@ -1,0 +1,9 @@
+﻿Day,When,Channel,Message,Stop if
+0,Within minutes,Text or email,"Hi [name], thanks for asking about [service]. This is [your name] at [company]. Is today or tomorrow better for a short call?",They reply
+0,Within the hour,Call,"Call once. If nobody answers, leave a short voicemail with your name and number.",They answer
+1,Morning,Email,Answer the question in their form. Add the price range and one next step.,They reply
+3,Afternoon,Call,Call at a different time of day.,They answer
+5,Morning,Text or email,Did you get what you needed on [service]? Happy to answer one question here.,They reply
+8,Morning,Email,"Send one useful thing: a checklist, a photo of similar work or a short answer.",They reply
+14,Morning,Email,I will close your request for now. Reply any time and I will pick it up again.,Always stop here
+Note,,,Text only people who agreed to texts. Stop at once when somebody asks you to.,
