@@ -9,18 +9,21 @@ export const home: Page = {
   lang: "en",
   title: "SEO for Online Stores and Agencies - Nexven SEO",
   description: "Nexven SEO helps Shopify and e-commerce stores get found, and does white label work for agencies. See what is included, how it works and what it costs.",
-  h1: "SEO for online stores and the agencies that serve them",
+  h1: "You run it. We grow it.",
   crumb: "Home",
   answer: (
-    <p>
-      We fix Shopify and e-commerce sites, write the pages buyers search for and show you the Search Console numbers each month. We do not guarantee
-      rankings, because nobody honestly can.
-    </p>
+    <>
+      <p className="lead-line">SEO for online stores and the agencies that serve them.</p>
+      <p>
+        We fix Shopify and e-commerce sites, write the pages buyers search for and show you the Search Console numbers each month. We do not guarantee
+        rankings, because nobody honestly can.
+      </p>
+    </>
   ),
   form: "site-review",
   secondLink: { label: "See prices", path: "/pricing/" },
   formFirst: true,
-  h1Phrase: "online stores",
+  h1Phrase: "We grow it.",
   tagline: "Shopify SEO and white label SEO",
   strip: { label: "Where your buyers look", names: ["Google Search", "AI Overviews", "ChatGPT", "Gemini", "Perplexity"] },
   blocks: [

@@ -638,6 +638,11 @@ a:hover {
     align-items: center;
   }
 
+  /* The form is tall, so the headline and the buttons start at its top and not at its middle. */
+  .hero > .wrap:has(.hero-form) {
+    align-items: start;
+  }
+
   .hero > .wrap:has(.picture) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 56px;
@@ -677,6 +682,14 @@ a:hover {
   color: #c9cdd7;
   font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
   line-height: 1.6;
+}
+
+.answer .lead-line {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .actions {
