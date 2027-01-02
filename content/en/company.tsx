@@ -102,7 +102,7 @@ export const work: Page = {
   ),
   form: "call",
   blocks: [
-    { kind: "brands", heading: "Brands we’ve worked with" },
+    { kind: "brands", heading: "Brands we’ve worked on", intro: "Work delivered through other companies." },
     { kind: "proof", heading: "Client case studies", samples: ["case-1", "case-2", "logos", "numbers"] },
     {
       kind: "prose",

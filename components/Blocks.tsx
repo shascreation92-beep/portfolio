@@ -94,6 +94,7 @@ export function BlockView({ block }: { block: Block }) {
             <GradientText text={block.heading} />
           </h2>
           <div className="body">
+            <p>{block.intro}</p>
             <ul className="brands">
               {shown.map((brand) => (
                 <li key={brand.name}>
@@ -108,7 +109,7 @@ export function BlockView({ block }: { block: Block }) {
                 </li>
               ))}
             </ul>
-            {waiting > 0 && <Pending what={`direct or through another company, and that we may name the brand (${waiting} open)`} />}
+            {waiting > 0 && <Pending what={`that we may name each brand (${waiting} open)`} />}
           </div>
         </section>
       );

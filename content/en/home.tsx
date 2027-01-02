@@ -69,7 +69,7 @@ export const home: Page = {
         },
       ],
     },
-    { kind: "brands", heading: "Brands we’ve worked with" },
+    { kind: "brands", heading: "Brands we’ve worked on", intro: "Work delivered through other companies." },
     { kind: "problems", heading: "What is going wrong?", intro: "Pick the line that sounds like you." },
     {
       kind: "steps",

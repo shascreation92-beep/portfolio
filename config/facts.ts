@@ -52,10 +52,11 @@ export const business: Business = {
 export const team: { name: string; role: string; photo?: string; linkedin?: string }[] = [];
 
 /**
- * Companies Faizan worked with, and the work, from his message of 2 January 2027.
+ * Brands Faizan worked on, and the work, from his messages of 2 January 2027.
+ * The work came through other companies, so never call them clients of this agency.
  * The name is written the way the company writes it. No results or dates, because he gave none.
- * Set confirmed to true once he has said whether the job was direct or through another company,
- * and that the company may be named. `open` is one more question to settle before that.
+ * Set confirmed to true once he has said that the brand may be named.
+ * `open` is one more question to settle before that.
  */
 export const brands: { name: string; trade: string; work: { label: string; path?: string }[]; open?: string; confirmed: boolean }[] = [
   { name: "Arhaus", trade: "Furniture", work: [{ label: "Website updates" }], confirmed: false },
@@ -82,7 +83,7 @@ export const brands: { name: string; trade: string; work: { label: string; path?
     name: "Signature Nails",
     trade: "Nail salon, Texas",
     work: [
-      { label: "Website build", path: "/services/web-development/" },
+      { label: "Website work", path: "/services/web-development/" },
       { label: "Local SEO", path: "/services/local-seo/" },
     ],
     open: "the site footer says “Designed by ZOTA”, so what was your part?",

@@ -2650,7 +2650,7 @@ fieldset:has([value="yes"]:checked) .self-check-ok {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   gap: 22px 24px;
-  margin: 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
