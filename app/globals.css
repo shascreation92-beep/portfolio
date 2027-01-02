@@ -936,13 +936,13 @@ ul.body {
 
 /* Four cards make one row or two, never three and one. */
 @media (min-width: 641px) {
-  .cards:not(.bento):has(> :nth-child(4):last-child) {
+  .cards:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1100px) {
-  .cards:not(.bento):has(> :nth-child(4):last-child) {
+  .cards:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -1060,38 +1060,6 @@ ul.body {
   font-size: 0.84rem;
 }
 
-@media (min-width: 800px) {
-  .bento {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .bento > li {
-    grid-column: span 2;
-  }
-
-  .bento > :first-child,
-  .bento > :nth-child(3) {
-    grid-column: span 3;
-  }
-
-  /* Both cards in a row end at the same height, and the picture takes up what is left. */
-  .bento > li {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .bento .card-picture {
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .bento > :first-child .card-picture,
-  .bento > :nth-child(3) .card-picture {
-    flex-grow: 0;
-    aspect-ratio: 5 / 2;
-  }
-}
-
 /* On phones a card with a picture becomes a short row. */
 @media (max-width: 640px) {
   .cards:has(> li > .card-picture) {
@@ -1132,19 +1100,6 @@ ul.body {
     font-size: 0.97rem;
     line-height: 1.5;
   }
-}
-
-.bento > :first-child {
-  background: radial-gradient(120% 120% at 0% 0%, #2a1f66 0%, #0f1118 60%);
-}
-
-.bento > :nth-child(3) {
-  background: radial-gradient(120% 160% at 100% 0%, #0b4c58 0%, #0f1118 60%);
-}
-
-.bento > :first-child p,
-.bento > :nth-child(3) p {
-  color: #c9cdd7;
 }
 
 /* Price list of small jobs */

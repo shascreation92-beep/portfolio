@@ -23,13 +23,12 @@ export const home: Page = {
   secondLink: { label: "See prices", path: "/pricing/" },
   formFirst: true,
   h1Phrase: "We grow it.",
-  tagline: "Shopify SEO and white label SEO",
+  tagline: "For stores, agencies and local firms",
   strip: { label: "Where your buyers look", names: ["Google Search", "AI Overviews", "ChatGPT", "Gemini", "Perplexity"] },
   blocks: [
     {
       kind: "links",
       heading: "Who we help",
-      wideFirst: true,
       items: [
         {
           title: "Shopify stores in the USA",
@@ -57,6 +56,18 @@ export const home: Page = {
           path: "/services/local-seo/",
           icon: "shield",
         },
+        {
+          title: "Businesses that need leads",
+          text: "Google, Facebook and Instagram ads, the page they lead to, and a quick reply to every inquiry.",
+          path: "/services/lead-generation/",
+          icon: "megaphone",
+        },
+        {
+          title: "Teams buried in repeat work",
+          text: "We connect your forms, email and CRM, so reminders, follow-ups and data entry run by themselves.",
+          path: "/services/ai-automation/",
+          icon: "bolt",
+        },
       ],
     },
     { kind: "problems", heading: "What is going wrong?", intro: "Pick the line that sounds like you." },
@@ -65,10 +76,10 @@ export const home: Page = {
       heading: "How it works",
       picture: "/",
       steps: [
-        { when: "First", title: "We check your site and your competitors", text: "We read your site the way Google does and look at who ranks for the things you sell." },
-        { when: "Then", title: "You get a fix list in order of value", text: "Each item says what is wrong, where it is and why it comes before the next one." },
-        { when: "Next", title: "We do the work", text: "Technical fixes come first. Collection pages, product pages and guides follow." },
-        { when: "Every month", title: "You get one clear report", text: "It shows what we did, what changed in Search Console and what we plan to do next." },
+        { when: "First", title: "We look at what you have", text: "Your website, your ads, your leads and the tasks that eat your time. We also check what your competitors do." },
+        { when: "Then", title: "You get a plan in order of value", text: "Each item says what we would do, why it matters and why it comes before the next one." },
+        { when: "Next", title: "We do the work", text: "SEO, ads, web pages or automation, whichever you chose. The most useful job comes first." },
+        { when: "Every month", title: "You get one clear report", text: "It shows what we did, what changed in your traffic, leads or sales, and what we plan to do next." },
       ],
     },
     {
@@ -77,7 +88,7 @@ export const home: Page = {
       intro: "You do not have to sign up for monthly work. These three stand on their own.",
       items: [
         { title: "SEO audit", text: "A ranked fix list your developer can use.", path: "/services/seo-audit/", price: "audit" },
-        { title: "Answer engine optimization", text: "We work on getting you named by ChatGPT, Gemini, Perplexity and Google.", path: "/services/ai-search-optimization/", price: "ai-search" },
+        { title: "AI chatbot", text: "It answers common questions from your own pages and passes hard ones to you.", path: "/services/ai-chatbot-development/" },
         { title: "Shopify product upload", text: "Send a sheet and images. We check, format and import the products.", path: "/services/shopify-product-upload/", price: "product-upload" },
       ],
       also: { label: "We also do this work", items: [...serviceLines.map(({ id, title }) => ({ title, path: `/about/#${id}` })), { title: "See all services", path: "/services/" }] },

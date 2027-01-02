@@ -91,7 +91,7 @@ export function BlockView({ block }: { block: Block }) {
           </h2>
           <div className="body">
             {block.intro && <p>{block.intro}</p>}
-            <ul className={block.wideFirst ? "cards bento" : "cards"}>
+            <ul className="cards">
               {block.items.filter((item) => isVisiblePath(item.path)).map((item) => (
                 <li key={item.path}>
                   {!block.plain && <CardPicture path={item.path} />}
