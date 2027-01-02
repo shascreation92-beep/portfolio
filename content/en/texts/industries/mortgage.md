@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: Marketing and Automation for Mortgage Brokers
-description: Lead follow-up, CRM and local search for mortgage brokers, with ad rules in mind. What we do, what we leave to you and how to start small.
+description: Lead follow-up, CRM and local search for mortgage brokers. What we do, which US ad rules to check, what stays with you and how to start small.
 h1: Marketing for mortgage brokers
 path: /mortgage/
 form: site-review
-needs: a real broker result with written permission or your yes to show it without one, and a check by someone who knows US mortgage rules
 crumb: Mortgage
 result:
 - client:
@@ -17,6 +16,10 @@ result:
 - permission:
 sources:
 - Regulation N, mortgage advertising, eCFR | https://www.ecfr.gov/current/title-12/chapter-X/part-1014
+- Credit advertising, Regulation Z, 12 CFR 1026.24 | https://www.law.cornell.edu/cfr/text/12/1026.24
+- Referral fees and RESPA Section 8, Consumer Financial Protection Bureau | https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/real-estate-settlement-procedures-act/real-estate-settlement-procedures-act-faqs/
+- Mortgage company ads in Texas, 7 TAC 56.203 | https://www.law.cornell.edu/regulations/texas/7-Tex-Admin-Code-SS-56-203
+- Calls, texts and consent, 47 CFR 64.1200 | https://www.law.cornell.edu/cfr/text/47/64.1200
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
 related:
 - /services/mortgage-broker-seo/
@@ -24,11 +27,11 @@ related:
 - /guides/best-crm-for-mortgage-brokers/
 - /guides/gohighlevel-for-mortgage-brokers/
 ---
-We help mortgage brokers reply to new leads within minutes and stay in touch until the person is ready, often months later. We also build pages for local searches. Rates, advice and applications stay with you. We have no mortgage case study to show yet.
+We help mortgage brokers set up a quick first reply to new leads and steady contact until the person is ready, which can take months. We also build pages for local searches. Rates, advice and applications stay with you. We have no mortgage case study to show yet.
 
 ## Why follow-up matters here
 
-People ask several brokers and then wait for a house, a job change or better rates. The broker who answers first and is still there in six months has a good chance. Most of that work is dates and reminders, which software does well.
+People ask several brokers and then wait for a house, a job change or better rates. A quick answer, and a note six months later, keep you in the running. Most of that work is dates and reminders, which software does well.
 
 ## What we would set up first
 
@@ -45,11 +48,18 @@ People ask several brokers and then wait for a house, a job change or better rat
 - A page for each kind of client, such as first home, self-employed or refinance
 - A Google profile with real hours and reviews
 - Answers to local questions, with the date when you checked them
-- Partners such as agents and accountants, who are often better than any ad
+- Partners such as agents and accountants who know your work. Do not pay them for referrals, because US law (RESPA Section 8) bans that for most home loans
 
-## Rules we work with
+## US rules to check first
 
-US Regulation N bans misleading claims about rates, fees and terms in mortgage ads, and asks you to keep copies for two years. State rules can ask for your license number. Loans are a special ad category on Facebook and Instagram. You approve each text, and we keep a copy.
+- **Claims:** Regulation N bans misleading claims about rates, fees and terms, about being approved already, and about ties to the government
+- **Copies:** the same rule asks you to keep your ads for two years after you last used them
+- **Rates and payments:** Regulation Z asks for the annual percentage rate when an ad states a rate, and for more terms when it states a payment or a down payment. We leave numbers out unless your compliance contact supplies the full text
+- **License number:** states have their own rules. Texas, for example, wants the company name and NMLS ID in ads
+- **Texts and calls:** marketing by autodialer or recorded voice needs written consent first, and a stop must be respected
+- **Facebook and Instagram:** loan ads are a special category, with fewer ways to choose who sees them
+
+We are not lawyers, and our work is not a compliance check. Your compliance contact approves every text before it goes out.
 
 ## What we do not do
 

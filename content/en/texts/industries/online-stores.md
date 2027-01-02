@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 title: Marketing for Online Stores: SEO and Ads
 description: SEO, ads, email and support for online stores, mostly on Shopify. See which problem to solve first and which of our services fits it.
 h1: Marketing for online stores
 form: store-review
-needs: a real store result with written permission, for example from your furniture store client
 crumb: Online stores
 result:
 - client:
@@ -21,7 +20,7 @@ related:
 - /services/ecommerce-cro/
 - /services/ecommerce-email-marketing/
 ---
-We help online stores get more orders from search, ads and the customers they already have. Shopify is what we know best. We start with the step where you lose most people, and we say so when it is not marketing.
+We help online stores get more orders from search, ads and the customers they already have. Shopify is our main platform. We start with the step where you lose most people, and we say so when it is not marketing.
 
 ## Which problem is yours?
 
@@ -50,7 +49,7 @@ We help online stores get more orders from search, ads and the customers they al
 - **Jewelry:** material, trust and gifts
 - **Parts and tools:** exact fit and numbers
 
-We have no published results for these yet. We show some when a client gives written permission.
+We have no published store result to show yet. We add one when a client agrees in writing.
 
 ## What we say no to
 

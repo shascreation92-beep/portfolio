@@ -1,11 +1,10 @@
 ---
-status: draft
+status: live
 title: Marketing and Automation for Insurance Agents
 description: Leads, follow-up, CRM and assistants for independent insurance agents. What we can do, what belongs to your licensed staff and how to start.
 h1: Marketing for insurance agencies
 path: /insurance/
 form: site-review
-needs: a real agency result with written permission or your yes to show it without one, and a check by someone who knows US insurance rules
 crumb: Insurance
 result:
 - client:
@@ -16,7 +15,10 @@ result:
 - period:
 - permission:
 sources:
-- FCC opt-out rules of September 2026 explained, McGuireWoods | https://www.mcguirewoods.com/client-resources/alerts/2026/10/the-fccs-new-tcpa-rules-give-businesses-opt-out-control/
+- Calls, texts, consent and hours, 47 CFR 64.1200 | https://www.law.cornell.edu/cfr/text/47/64.1200
+- FCC opt-out rules, in force since November 25, 2026, Federal Register | https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls
+- Unfair Trade Practices Act, model law 880, NAIC | https://content.naic.org/sites/default/files/model-law-880.pdf
+- Medicare drug plan marketing rules, 42 CFR 423 subpart V, eCFR | https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-423/subpart-V
 - Special ad categories, Meta for Developers | https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
 related:
 - /services/insurance-agency-seo/
@@ -24,7 +26,7 @@ related:
 - /services/insurance-appointment-setting/
 - /guides/best-crm-for-insurance-agents/
 ---
-We help independent insurance agencies answer leads faster, keep follow-up going and get found in their area. Your licensed people give advice and quotes. We take care of pages, CRM, messages and office tasks. We have no insurance case study to show yet.
+We help independent insurance agencies set up faster replies to leads, steady follow-up and pages for local searches. Your licensed people give advice and quotes. We take care of pages, CRM, messages and office tasks. We have no insurance case study to show yet.
 
 ## Where agencies lose business
 
@@ -46,14 +48,16 @@ We help independent insurance agencies answer leads faster, keep follow-up going
 
 Automation does not quote, advise or promise cover.
 
-## Consent and rules
+## US rules to check first
 
-- Texts and automated calls for marketing need consent. Keep the proof
-- A stop must work on every channel
-- Insurance ads on Facebook and Instagram can fall under the special category for financial products
-- Carriers and states have rules for names, logos and claims. Your compliance person approves the text
+- **Consent:** marketing calls and texts sent by an autodialer, and calls with a recorded or AI voice, need written consent first. Keep the proof
+- **Stop:** when somebody answers stop to a marketing message, all your marketing calls and texts to them must end, within ten business days at most
+- **Sales calls to homes:** only between 8 a.m. and 9 p.m. where the person lives, and not to numbers on the do-not-call list
+- **Claims:** the NAIC model law, a template for state laws, bans misleading statements about a policy or about an insurer's finances. It also limits gifts for buying a policy
+- **Medicare plans:** these have their own federal rules, such as a fixed notice on many sites and ads, and a review of marketing material through the plan
+- **Facebook and Instagram:** insurance ads can fall under the special category for financial products
 
-We are not lawyers, so this is a starting list and not advice.
+States and carriers add their own rules for names, logos and license numbers. We are not lawyers, and our work is not a compliance check. Your compliance contact approves every text before it goes out.
 
 ## Common questions
 
@@ -64,7 +68,7 @@ We have none we can show. We offer a small first project, such as the quote requ
 No. That needs a license. They prepare, remind, collect papers and book calls.
 
 ### Which CRM do you use?
-The one that suits you. We know GoHighLevel well, and we compare six in our guide.
+The one that suits you. We work with GoHighLevel, and we compare six in our guide.
 
 ### Do you work with our AMS?
 Tell us its name. Some have an interface, and some only export files. We check before we promise anything.

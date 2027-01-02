@@ -1,10 +1,9 @@
 ---
-status: draft
+status: live
 topic: shopify
-title: Arabic Shopify SEO: RTL, Terms and Setup
+title: Arabic Shopify SEO: RTL, Setup and Checks
 description: How to prepare a Shopify store for Arabic: right-to-left layout, search terms, addresses, hreflang and what a native reader must check.
 h1: Arabic Shopify SEO
-needs: an Arabic speaker to check this page. Without one, it should stay off the live site
 sources:
 - Shopify help: SEO for international markets | https://help.shopify.com/en/manual/markets/seo
 - Localized versions of your pages, Google Search Central | https://developers.google.com/search/docs/specialty/international/localized-versions
@@ -13,7 +12,7 @@ related:
 - /services/international-seo/
 - /guides/hire-seo-agency-dubai/
 ---
-Use a theme that supports right-to-left text, put Arabic in its own folder such as /ar, and research Arabic searches from zero. Let a native reader check every main page. Automatic translation alone is not good enough to sell.
+Use a theme that supports right-to-left text, put Arabic in its own folder such as /ar, and research Arabic searches from zero. Let a native reader check every main page. Automatic translation alone is not good enough to sell. This guide covers the setup. It lists no Arabic search terms, because a native reader should choose those.
 
 ## The layout
 

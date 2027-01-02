@@ -1070,7 +1070,7 @@ export const added: Record<AddedServiceId, AddedService> = {
   "international-seo": {
     name: "International SEO",
     path: "/services/international-seo/",
-    status: "draft",
+    status: "live",
     icon: "globe",
     keyword: "international seo services",
     line: "The right page for each country and language",
@@ -1080,10 +1080,10 @@ export const added: Record<AddedServiceId, AddedService> = {
     priceDependsOn: "The price depends on how many countries and languages you serve and how much text each one needs.",
     priceContext: seoProjectPrices,
     title: "International SEO Services",
-    description: "Country and language pages, hreflang, local currency and local keywords, with text checked by someone who speaks the language.",
+    description: "Country and language pages, hreflang, local currency and local keywords. We agree before the quote who checks the text in each language.",
     h1: "International SEO services",
     answer:
-      "International SEO helps each visitor find the page made for their country and language. We plan the addresses, set up hreflang, research local searches and have the text checked by someone who speaks the language.",
+      "International SEO helps each visitor find the page made for their country and language. We plan the addresses, set up hreflang, research local searches and agree with you who checks the text in each language.",
     whoFor: [
       "Stores that ship to more than one country",
       "Firms whose UK buyers land on the US page",
@@ -1094,10 +1094,10 @@ export const added: Record<AddedServiceId, AddedService> = {
       "Hreflang setup and testing",
       "Local keyword research for each market",
       "Advice on currency, delivery and return details",
-      "A native check of the text",
+      "A check of the text by a reader of that language, agreed before we start",
       "A report by country",
     ],
-    excluded: ["Languages that nobody on our team can check", "Legal or tax advice for each country", "Paid translation software", "Local offices or addresses you do not have"],
+    excluded: ["Languages for which we have no reader, yours or ours", "Legal or tax advice for each country", "Paid translation software", "Local offices or addresses you do not have"],
     sections: [
       {
         heading: "How to set up the addresses",
@@ -1123,8 +1123,8 @@ export const added: Record<AddedServiceId, AddedService> = {
         ],
       },
       {
-        heading: "Languages we can check",
-        parts: [{ title: "Only what we can read", text: "We do not publish text in a language that nobody on the team can check. A page with odd wording costs you more trust than no page." }],
+        heading: "Who checks the text?",
+        parts: [{ title: "No reader, no page", text: "We work in English. For any other language, we agree before the quote who reads and corrects the text, on your side or ours. Without a reader, we leave that language out. A page with odd wording costs you more trust than no page." }],
       },
     ],
     steps: [
@@ -1139,7 +1139,7 @@ export const added: Record<AddedServiceId, AddedService> = {
       { q: "What are international SEO services?", a: "Work that helps search engines show each visitor the version of your site made for their country or language." },
       { q: "Do I need a separate domain for each country?", a: "Usually not. Folders on one domain are easier to run. A country domain makes sense when you have a team and budget for that market." },
       { q: "Can I use automatic translation?", a: "As a first draft at most. A person who speaks the language has to correct it before it goes live." },
-      { q: "Which languages can you work in?", a: { needs: "nativeLanguages", text: (value) => `We can check text in ${value}.` } },
+      { q: "Which languages can you work in?", a: "English. For any other language, tell us which one you need, and we agree on a reader before we quote. If we cannot find one, we say so." },
       { q: "Do I need hreflang for the UK and the USA?", a: "If you have a page for each, yes. Both are in English, so the tags help Google tell them apart." },
     ],
     related: ["ecommerce-seo", "technical-seo", "shopify-seo", "audit"],
