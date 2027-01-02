@@ -685,6 +685,7 @@ a:hover {
 }
 
 .answer .lead-line {
+  text-wrap: balance;
   margin-bottom: 10px;
   color: var(--ink);
   font-size: 1.15em;

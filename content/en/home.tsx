@@ -7,16 +7,15 @@ import { serviceLines } from "./services";
 export const home: Page = {
   path: "/",
   lang: "en",
-  title: "SEO for Online Stores and Agencies - Nexven SEO",
-  description: "Nexven SEO helps Shopify and e-commerce stores get found, and does white label work for agencies. See what is included, how it works and what it costs.",
+  title: "SEO, Ads, Websites and AI Automation - Nexven SEO",
+  description: "One team for SEO, Google and Facebook ads, Shopify and websites, CRM and AI automation. See what we do, how it works and get a quote.",
   h1: "You run it. We grow it.",
   crumb: "Home",
   answer: (
     <>
-      <p className="lead-line">SEO for online stores and the agencies that serve them.</p>
+      <p className="lead-line">SEO, Ads, Websites and AI Automation for Growing Businesses</p>
       <p>
-        We fix Shopify and e-commerce sites, write the pages buyers search for and show you the Search Console numbers each month. We do not guarantee
-        rankings, because nobody honestly can.
+        Get found on Google, turn visitors into buyers and let automation handle the repeat work. One team for all of it, with clear monthly reports.
       </p>
     </>
   ),

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: page.title,
       description: page.description,
       url: page.path,
-      images: [{ url: "/share.png", width: 1200, height: 630, alt: `${site.name}: You run it. We grow it. SEO for online stores and the agencies that serve them` }],
+      images: [{ url: "/share.png", width: 1200, height: 630, alt: `${site.name}: You run it. We grow it. SEO, Ads, Websites and AI Automation for Growing Businesses` }],
     },
     twitter: { card: "summary_large_image" },
   };
